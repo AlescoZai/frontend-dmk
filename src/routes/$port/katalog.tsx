@@ -1,8 +1,24 @@
-import type * as React from "react"
+import * as React from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { PlusIcon } from "lucide-react"
+import { Controller, useForm } from "react-hook-form"
+import { z } from "zod"
 
+import { ComboboxFK } from "@/components/combobox-fk"
+import { FormSheet } from "@/components/form-sheet"
+import { HalamanList, TanpaAkses } from "@/components/halaman-list"
+import { InputTanggal } from "@/components/input-tanggal"
+import { Isian } from "@/components/isian"
+import { Konfirmasi } from "@/components/konfirmasi"
 import { STATUS, StatusBadge, type Status } from "@/components/status-badge"
+import {
+  KotakCari,
+  kolomUntuk,
+  Paginasi,
+  TabelData,
+  type Urut,
+} from "@/components/tabel-data"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -20,7 +36,9 @@ import {
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
+import { Switch } from "@/components/ui/switch"
 import { toast } from "@/components/ui/toast"
+import { formatTanggal, tanggalOpsional, uraiTanggal } from "@/lib/format"
 
 export const Route = createFileRoute("/$port/katalog")({
   staticData: { title: "Katalog Komponen" },
@@ -47,7 +65,42 @@ const TOAST = [
   { label: "Gagal", type: "error", title: "Gagal menyimpan" },
 ]
 
+type Contoh = {
+  id: number
+  kode: string
+  nama: string
+  nilai: string
+  aktif: boolean
+}
+const CONTOH: Contoh[] = Array.from({ length: 23 }, (_, i) => ({
+  id: i + 1,
+  kode: `C${String(i + 1).padStart(3, "0")}`,
+  nama: `Contoh ${["Alfa", "Beta", "Gama", "Delta"][i % 4]} ${i + 1}`,
+  nilai: (1234567.89 * (i + 1)).toLocaleString("id-ID", {
+    minimumFractionDigits: 2,
+  }),
+  aktif: i % 5 !== 0,
+}))
+const kolom = kolomUntuk<Contoh>()
+const KOLOM = kolom.columns([
+  kolom.accessor("kode", { header: "Kode" }),
+  kolom.accessor("nama", { header: "Nama" }),
+  kolom.accessor("nilai", {
+    header: "Nilai",
+    cell: (c) => (
+      <span className="block text-right tabular-nums">{c.getValue()}</span>
+    ),
+  }),
+  kolom.accessor("aktif", {
+    header: "Status",
+    cell: (c) => <StatusBadge status={c.getValue() ? "Aktif" : "Nonaktif"} />,
+  }),
+])
+const KEADAAN = ["Normal", "Memuat", "Kosong", "Gagal"] as const
+
 function Katalog() {
+  const [tanggal, setTanggal] = React.useState("")
+
   return (
     <div className="flex max-w-4xl flex-col gap-8">
       <h1 className="text-lg font-semibold">Katalog Komponen</h1>
@@ -118,6 +171,40 @@ function Katalog() {
         </div>
       </Bagian>
 
+      <Bagian judul="Input Tanggal">
+        <div className="grid max-w-md gap-2">
+          <Isian
+            id="k-tanggal"
+            label="Tanggal"
+            galat={
+              tanggal && !uraiTanggal(tanggal)
+                ? { type: "format", message: "Format tanggal dd/mm/yyyy" }
+                : undefined
+            }
+          >
+            <InputTanggal
+              id="k-tanggal"
+              value={tanggal}
+              onChange={setTanggal}
+              invalid={Boolean(tanggal && !uraiTanggal(tanggal))}
+            />
+          </Isian>
+          <p className="text-xs text-muted-foreground">
+            Dikirim ke API: {uraiTanggal(tanggal) ?? "—"} · ditampilkan:{" "}
+            {formatTanggal(uraiTanggal(tanggal)) || "—"}
+          </p>
+          <InputTanggal
+            id="k-tanggal-nonaktif"
+            value="11/12/2026"
+            onChange={() => {}}
+            disabled
+          />
+        </div>
+      </Bagian>
+
+      <ContohTabel />
+      <ContohForm />
+
       <Bagian judul="Keadaan">
         <div className="grid gap-6 md:grid-cols-3">
           <div className="flex flex-col gap-2">
@@ -138,17 +225,7 @@ function Katalog() {
               </Button>
             </EmptyContent>
           </Empty>
-          <Empty className="border">
-            <EmptyHeader>
-              <EmptyTitle>Gagal memuat data</EmptyTitle>
-              <EmptyDescription>
-                Periksa koneksi lalu coba lagi.
-              </EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              <Button variant="outline">Coba lagi</Button>
-            </EmptyContent>
-          </Empty>
+          <TanpaAkses nama="Audit Log" />
         </div>
       </Bagian>
 
@@ -166,6 +243,223 @@ function Katalog() {
         </div>
       </Bagian>
     </div>
+  )
+}
+
+function ContohTabel() {
+  const [keadaan, setKeadaan] =
+    React.useState<(typeof KEADAAN)[number]>("Normal")
+  const [q, setQ] = React.useState("")
+  const [urut, setUrut] = React.useState<Urut>({ sort: "kode", order: "asc" })
+  const [page, setPage] = React.useState(1)
+  const cari = React.useCallback((v: string) => {
+    setQ(v)
+    setPage(1)
+  }, [])
+
+  const tersaring = CONTOH.filter((c) =>
+    c.nama.toLowerCase().includes(q.toLowerCase())
+  ).sort((a, b) => {
+    const k = urut.sort as "kode" | "nama"
+    return (a[k] < b[k] ? -1 : 1) * (urut.order === "asc" ? 1 : -1)
+  })
+  const limit = 10
+  const meta = {
+    page,
+    limit,
+    total: tersaring.length,
+    totalPages: Math.max(1, Math.ceil(tersaring.length / limit)),
+  }
+  const data =
+    keadaan === "Kosong"
+      ? []
+      : tersaring.slice((page - 1) * limit, page * limit)
+
+  return (
+    <Bagian judul="Tabel Data (contoh data fiktif)">
+      <div className="flex flex-wrap gap-2">
+        {KEADAAN.map((k) => (
+          <Button
+            key={k}
+            size="sm"
+            variant={keadaan === k ? "default" : "outline"}
+            onClick={() => setKeadaan(k)}
+          >
+            {k}
+          </Button>
+        ))}
+      </div>
+      <HalamanList
+        judul="Daftar Contoh"
+        aksi={
+          <Button>
+            <PlusIcon />
+            Tambah Contoh
+          </Button>
+        }
+        filter={<KotakCari nilai={q} onCari={cari} placeholder="Cari nama…" />}
+      >
+        <TabelData
+          kolom={KOLOM}
+          data={keadaan === "Memuat" ? undefined : data}
+          status={
+            keadaan === "Memuat"
+              ? "pending"
+              : keadaan === "Gagal"
+                ? "error"
+                : "success"
+          }
+          onCobaLagi={() => setKeadaan("Normal")}
+          urut={urut}
+          urutBisa={["kode", "nama"]}
+          onUrut={(k) =>
+            setUrut((u) => ({
+              sort: k,
+              order: u.sort === k && u.order === "asc" ? "desc" : "asc",
+            }))
+          }
+          onBaris={(c) => toast.add({ title: `Baris ${c.kode} dibuka` })}
+          kosong={
+            <Empty className="border">
+              <EmptyHeader>
+                <EmptyTitle>Belum ada data</EmptyTitle>
+                <EmptyDescription>
+                  Data yang ditambahkan akan muncul di sini.
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          }
+        />
+        {keadaan === "Normal" && <Paginasi meta={meta} onHalaman={setPage} />}
+      </HalamanList>
+    </Bagian>
+  )
+}
+
+const skemaContoh = z.object({
+  nama: z.string().trim().min(1, "Nama wajib diisi"),
+  tanggal: tanggalOpsional,
+  atasan: z.number().nullable(),
+  aktif: z.boolean(),
+})
+
+function ContohForm() {
+  const [buka, setBuka] = React.useState(false)
+  const [tanyaHapus, setTanyaHapus] = React.useState(false)
+  const form = useForm<
+    z.input<typeof skemaContoh>,
+    unknown,
+    z.output<typeof skemaContoh>
+  >({
+    resolver: zodResolver(skemaContoh),
+    defaultValues: { nama: "", tanggal: "", atasan: null, aktif: true },
+  })
+  const { errors, isDirty } = form.formState
+
+  function tutup() {
+    setBuka(false)
+    form.reset()
+  }
+
+  return (
+    <Bagian judul="Form Sheet & Konfirmasi">
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" onClick={() => setBuka(true)}>
+          Buka form contoh
+        </Button>
+        <Button variant="destructive" onClick={() => setTanyaHapus(true)}>
+          Konfirmasi hapus
+        </Button>
+      </div>
+      <FormSheet
+        open={buka}
+        onTutup={tutup}
+        judul="Tambah Contoh"
+        deskripsi="Klik Simpan dengan Nama kosong untuk melihat error; ubah isian lalu Batal untuk konfirmasi buang perubahan."
+        kotor={isDirty}
+        menyimpan={false}
+        bisaSimpan
+        onSubmit={form.handleSubmit((d) => {
+          toast.add({
+            title: `Tersimpan (contoh): ${d.nama}, ${d.tanggal ?? "tanpa tanggal"}`,
+            type: "success",
+          })
+          tutup()
+        })}
+      >
+        <Isian id="k-nama" label="Nama" wajib galat={errors.nama}>
+          <Input
+            id="k-nama"
+            aria-invalid={Boolean(errors.nama)}
+            {...form.register("nama")}
+          />
+        </Isian>
+        <Isian id="k-tgl" label="Tanggal" galat={errors.tanggal}>
+          <Controller
+            control={form.control}
+            name="tanggal"
+            render={({ field }) => (
+              <InputTanggal
+                id="k-tgl"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                invalid={Boolean(errors.tanggal)}
+              />
+            )}
+          />
+        </Isian>
+        <Isian
+          id="k-atasan"
+          label="Atasan (data karyawan sungguhan)"
+          galat={errors.atasan}
+        >
+          <Controller
+            control={form.control}
+            name="atasan"
+            render={({ field }) => (
+              <ComboboxFK<{ id: number; nik: string; nama: string }>
+                id="k-atasan"
+                slug="employee"
+                nilai={field.value}
+                onUbah={field.onChange}
+                label={(k) => `${k.nik} — ${k.nama}`}
+              />
+            )}
+          />
+        </Isian>
+        <Field orientation="horizontal">
+          <Controller
+            control={form.control}
+            name="aktif"
+            render={({ field }) => (
+              <Switch
+                id="k-aktif"
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
+            )}
+          />
+          <FieldLabel htmlFor="k-aktif">Aktif</FieldLabel>
+        </Field>
+      </FormSheet>
+      <Konfirmasi
+        open={tanyaHapus}
+        judul="Hapus contoh?"
+        deskripsi={
+          <>
+            <strong>Contoh Alfa 1</strong> akan dihapus permanen.
+          </>
+        }
+        aksi="Hapus"
+        destruktif
+        onYa={() => {
+          setTanyaHapus(false)
+          toast.add({ title: "Terhapus (contoh)", type: "success" })
+        }}
+        onBatal={() => setTanyaHapus(false)}
+      />
+    </Bagian>
   )
 }
 

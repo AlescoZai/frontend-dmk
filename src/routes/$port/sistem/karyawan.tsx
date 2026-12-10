@@ -433,20 +433,29 @@ function FormKaryawan({
             />
           </Isian>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Isian id="tgl_masuk" label="Tgl Masuk" galat={errors.tgl_masuk}>
-              <InputTanggal
-                id="tgl_masuk"
-                aria-invalid={Boolean(errors.tgl_masuk)}
-                {...form.register("tgl_masuk")}
-              />
-            </Isian>
-            <Isian id="tgl_keluar" label="Tgl Keluar" galat={errors.tgl_keluar}>
-              <InputTanggal
-                id="tgl_keluar"
-                aria-invalid={Boolean(errors.tgl_keluar)}
-                {...form.register("tgl_keluar")}
-              />
-            </Isian>
+            {(
+              [
+                ["tgl_masuk", "Tgl Masuk"],
+                ["tgl_keluar", "Tgl Keluar"],
+              ] as const
+            ).map(([nama, label]) => (
+              <Isian key={nama} id={nama} label={label} galat={errors[nama]}>
+                <Controller
+                  control={form.control}
+                  name={nama}
+                  render={({ field }) => (
+                    <InputTanggal
+                      id={nama}
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      disabled={!bisaSimpan}
+                      invalid={Boolean(errors[nama])}
+                    />
+                  )}
+                />
+              </Isian>
+            ))}
           </div>
           <Field orientation="horizontal">
             <Controller
