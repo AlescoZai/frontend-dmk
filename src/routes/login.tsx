@@ -16,7 +16,8 @@ import {
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
-import { ApiError, login, meQuery, portSendiri } from "@/lib/api"
+import { login, meQuery, portSendiri } from "@/lib/api"
+import { terapkanError } from "@/lib/form"
 
 const skema = z.object({
   username: z.string().trim().min(1, "Username wajib diisi"),
@@ -69,19 +70,7 @@ function HalamanLogin() {
         href: tujuanAman(tujuan) ?? `/${portSendiri(me)}`,
       })
     } catch (e) {
-      if (e instanceof ApiError && e.details?.length) {
-        e.details.forEach((d) =>
-          form.setError(
-            d.field as keyof Isian,
-            { message: d.message },
-            { shouldFocus: true }
-          )
-        )
-        return
-      }
-      form.setError("root", {
-        message: e instanceof ApiError ? e.message : "Terjadi kesalahan.",
-      })
+      terapkanError(form, e)
     }
   }
 

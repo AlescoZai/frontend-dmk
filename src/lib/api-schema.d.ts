@@ -796,15 +796,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["kota"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -846,7 +846,7 @@ export interface paths {
                     "application/json": {
                         kode: string;
                         nama: string;
-                        mail_to?: string;
+                        mail_to?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -860,9 +860,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["kota"];
+                            requestId: string;
                         };
                     };
                 };
@@ -940,9 +940,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["kota"];
+                            requestId: string;
                         };
                     };
                 };
@@ -986,7 +986,7 @@ export interface paths {
                     "application/json": {
                         kode: string;
                         nama: string;
-                        mail_to?: string;
+                        mail_to?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -1000,9 +1000,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["kota"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1033,9 +1033,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -1081,7 +1084,7 @@ export interface paths {
                     "application/json": {
                         kode?: string;
                         nama?: string;
-                        mail_to?: string;
+                        mail_to?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -1095,9 +1098,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["kota"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1143,15 +1146,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["area"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -1195,7 +1198,7 @@ export interface paths {
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
+                        kota_id?: number | null;
                         kode: string;
                         nama: string;
                         is_aktif?: boolean;
@@ -1211,9 +1214,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["area"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1291,9 +1294,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["area"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1339,7 +1342,7 @@ export interface paths {
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
+                        kota_id?: number | null;
                         kode: string;
                         nama: string;
                         is_aktif?: boolean;
@@ -1355,9 +1358,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["area"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1388,9 +1391,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -1438,7 +1444,7 @@ export interface paths {
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
+                        kota_id?: number | null;
                         kode?: string;
                         nama?: string;
                         is_aktif?: boolean;
@@ -1454,9 +1460,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["area"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1502,15 +1508,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["company"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -1552,8 +1558,8 @@ export interface paths {
                     "application/json": {
                         kode: string;
                         nama: string;
-                        npwp?: string;
-                        alamat?: string;
+                        npwp?: string | null;
+                        alamat?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -1567,9 +1573,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["company"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1647,9 +1653,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["company"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1693,8 +1699,8 @@ export interface paths {
                     "application/json": {
                         kode: string;
                         nama: string;
-                        npwp?: string;
-                        alamat?: string;
+                        npwp?: string | null;
+                        alamat?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -1708,9 +1714,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["company"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1741,9 +1747,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -1789,8 +1798,8 @@ export interface paths {
                     "application/json": {
                         kode?: string;
                         nama?: string;
-                        npwp?: string;
-                        alamat?: string;
+                        npwp?: string | null;
+                        alamat?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -1804,9 +1813,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["company"];
+                            requestId: string;
                         };
                     };
                 };
@@ -1852,15 +1861,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["port"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -1908,35 +1917,35 @@ export interface paths {
                          * Format: int64
                          * @description FK -> port
                          */
-                        head_office_id?: number;
+                        head_office_id?: number | null;
                         /**
                          * Format: int64
                          * @description FK -> company
                          */
-                        company_id?: number;
+                        company_id?: number | null;
                         nama: string;
-                        alamat?: string;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
                          */
-                        lat?: string;
+                        lat?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
                          */
-                        lng?: string;
+                        lng?: string | null;
                         /** Format: int64 */
                         radius_m?: number;
                         /** @enum {string} */
@@ -1954,9 +1963,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["port"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2034,9 +2043,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["port"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2086,35 +2095,35 @@ export interface paths {
                          * Format: int64
                          * @description FK -> port
                          */
-                        head_office_id?: number;
+                        head_office_id?: number | null;
                         /**
                          * Format: int64
                          * @description FK -> company
                          */
-                        company_id?: number;
+                        company_id?: number | null;
                         nama: string;
-                        alamat?: string;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
                          */
-                        lat?: string;
+                        lat?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
                          */
-                        lng?: string;
+                        lng?: string | null;
                         /** Format: int64 */
                         radius_m?: number;
                         /** @enum {string} */
@@ -2132,9 +2141,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["port"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2165,9 +2174,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -2219,35 +2231,35 @@ export interface paths {
                          * Format: int64
                          * @description FK -> port
                          */
-                        head_office_id?: number;
+                        head_office_id?: number | null;
                         /**
                          * Format: int64
                          * @description FK -> company
                          */
-                        company_id?: number;
+                        company_id?: number | null;
                         nama?: string;
-                        alamat?: string;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
                          */
-                        lat?: string;
+                        lat?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
                          */
-                        lng?: string;
+                        lng?: string | null;
                         /** Format: int64 */
                         radius_m?: number;
                         /** @enum {string} */
@@ -2265,9 +2277,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["port"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2313,15 +2325,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["employee"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -2372,15 +2384,15 @@ export interface paths {
                          * Format: int64
                          * @description FK -> employee
                          */
-                        supervisor_id?: number;
-                        jabatan?: string;
-                        no_hp?: string;
-                        email?: string;
+                        supervisor_id?: number | null;
+                        jabatan?: string | null;
+                        no_hp?: string | null;
+                        email?: string | null;
                         /** Format: date */
-                        tgl_masuk?: string;
+                        tgl_masuk?: string | null;
                         /** Format: date */
-                        tgl_keluar?: string;
-                        foto_path?: string;
+                        tgl_keluar?: string | null;
+                        foto_path?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -2394,9 +2406,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["employee"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2474,9 +2486,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["employee"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2529,15 +2541,15 @@ export interface paths {
                          * Format: int64
                          * @description FK -> employee
                          */
-                        supervisor_id?: number;
-                        jabatan?: string;
-                        no_hp?: string;
-                        email?: string;
+                        supervisor_id?: number | null;
+                        jabatan?: string | null;
+                        no_hp?: string | null;
+                        email?: string | null;
                         /** Format: date */
-                        tgl_masuk?: string;
+                        tgl_masuk?: string | null;
                         /** Format: date */
-                        tgl_keluar?: string;
-                        foto_path?: string;
+                        tgl_keluar?: string | null;
+                        foto_path?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -2551,9 +2563,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["employee"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2584,9 +2596,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -2641,15 +2656,15 @@ export interface paths {
                          * Format: int64
                          * @description FK -> employee
                          */
-                        supervisor_id?: number;
-                        jabatan?: string;
-                        no_hp?: string;
-                        email?: string;
+                        supervisor_id?: number | null;
+                        jabatan?: string | null;
+                        no_hp?: string | null;
+                        email?: string | null;
                         /** Format: date */
-                        tgl_masuk?: string;
+                        tgl_masuk?: string | null;
                         /** Format: date */
-                        tgl_keluar?: string;
-                        foto_path?: string;
+                        tgl_keluar?: string | null;
+                        foto_path?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -2663,9 +2678,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["employee"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2711,15 +2726,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["menu"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -2783,9 +2798,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["menu"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2856,15 +2871,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["aksi"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -2925,9 +2940,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["aksi"];
+                            requestId: string;
                         };
                     };
                 };
@@ -2998,15 +3013,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["app_role"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -3048,7 +3063,7 @@ export interface paths {
                     "application/json": {
                         kode: string;
                         nama: string;
-                        keterangan?: string;
+                        keterangan?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -3062,9 +3077,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["app_role"];
+                            requestId: string;
                         };
                     };
                 };
@@ -3142,9 +3157,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["app_role"];
+                            requestId: string;
                         };
                     };
                 };
@@ -3188,7 +3203,7 @@ export interface paths {
                     "application/json": {
                         kode: string;
                         nama: string;
-                        keterangan?: string;
+                        keterangan?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -3202,9 +3217,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["app_role"];
+                            requestId: string;
                         };
                     };
                 };
@@ -3235,9 +3250,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -3283,7 +3301,7 @@ export interface paths {
                     "application/json": {
                         kode?: string;
                         nama?: string;
-                        keterangan?: string;
+                        keterangan?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -3297,9 +3315,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["app_role"];
+                            requestId: string;
                         };
                     };
                 };
@@ -3345,15 +3363,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["role_permission"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -3414,9 +3432,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["role_permission"];
+                            requestId: string;
                         };
                     };
                 };
@@ -3487,15 +3505,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["app_user"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -3556,9 +3574,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["app_user"];
+                            requestId: string;
                         };
                     };
                 };
@@ -3629,15 +3647,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["user_port_access"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -3698,9 +3716,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["user_port_access"];
+                            requestId: string;
                         };
                     };
                 };
@@ -3771,15 +3789,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["jenis_specific_cargo"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -3834,9 +3852,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["jenis_specific_cargo"];
+                            requestId: string;
                         };
                     };
                 };
@@ -3914,9 +3932,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["jenis_specific_cargo"];
+                            requestId: string;
                         };
                     };
                 };
@@ -3973,9 +3991,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["jenis_specific_cargo"];
+                            requestId: string;
                         };
                     };
                 };
@@ -4006,9 +4024,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -4067,9 +4088,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["jenis_specific_cargo"];
+                            requestId: string;
                         };
                     };
                 };
@@ -4115,15 +4136,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["group_maskapai"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -4165,9 +4186,9 @@ export interface paths {
                     "application/json": {
                         kode: string;
                         nama: string;
-                        format_smu?: string;
-                        /** @enum {string} */
-                        tipe_deposit?: "TANPA_DEPOSIT" | "DEPOSIT_PENAGIHAN" | "DEPOSIT_CHECKLIST";
+                        format_smu?: string | null;
+                        /** @enum {string|null} */
+                        tipe_deposit?: "TANPA_DEPOSIT" | "DEPOSIT_PENAGIHAN" | "DEPOSIT_CHECKLIST" | null;
                         beli_dari_vendor?: boolean;
                         ada_biaya_loading?: boolean;
                         /** Format: int64 */
@@ -4185,9 +4206,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["group_maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -4265,9 +4286,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["group_maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -4311,9 +4332,9 @@ export interface paths {
                     "application/json": {
                         kode: string;
                         nama: string;
-                        format_smu?: string;
-                        /** @enum {string} */
-                        tipe_deposit?: "TANPA_DEPOSIT" | "DEPOSIT_PENAGIHAN" | "DEPOSIT_CHECKLIST";
+                        format_smu?: string | null;
+                        /** @enum {string|null} */
+                        tipe_deposit?: "TANPA_DEPOSIT" | "DEPOSIT_PENAGIHAN" | "DEPOSIT_CHECKLIST" | null;
                         beli_dari_vendor?: boolean;
                         ada_biaya_loading?: boolean;
                         /** Format: int64 */
@@ -4331,9 +4352,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["group_maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -4364,9 +4385,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -4412,9 +4436,9 @@ export interface paths {
                     "application/json": {
                         kode?: string;
                         nama?: string;
-                        format_smu?: string;
-                        /** @enum {string} */
-                        tipe_deposit?: "TANPA_DEPOSIT" | "DEPOSIT_PENAGIHAN" | "DEPOSIT_CHECKLIST";
+                        format_smu?: string | null;
+                        /** @enum {string|null} */
+                        tipe_deposit?: "TANPA_DEPOSIT" | "DEPOSIT_PENAGIHAN" | "DEPOSIT_CHECKLIST" | null;
                         beli_dari_vendor?: boolean;
                         ada_biaya_loading?: boolean;
                         /** Format: int64 */
@@ -4432,9 +4456,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["group_maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -4480,15 +4504,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["maskapai"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -4540,8 +4564,8 @@ export interface paths {
                          */
                         group_maskapai_id: number;
                         nama: string;
-                        tampilan_report?: string;
-                        format_smu?: string;
+                        tampilan_report?: string | null;
+                        format_smu?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -4569,9 +4593,9 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             berat_max_per_koli_kg?: string;
-                            /** @enum {string} */
-                            pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF";
-                            penghitungan_surcharge?: string;
+                            /** @enum {string|null} */
+                            pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
+                            penghitungan_surcharge?: string | null;
                             /**
                              * Format: decimal
                              * @example 1500000.0000
@@ -4652,9 +4676,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -4735,9 +4759,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -4791,8 +4815,8 @@ export interface paths {
                          */
                         group_maskapai_id: number;
                         nama: string;
-                        tampilan_report?: string;
-                        format_smu?: string;
+                        tampilan_report?: string | null;
+                        format_smu?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -4820,9 +4844,9 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             berat_max_per_koli_kg?: string;
-                            /** @enum {string} */
-                            pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF";
-                            penghitungan_surcharge?: string;
+                            /** @enum {string|null} */
+                            pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
+                            penghitungan_surcharge?: string | null;
                             /**
                              * Format: decimal
                              * @example 1500000.0000
@@ -4903,9 +4927,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -4936,9 +4960,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -4994,8 +5021,8 @@ export interface paths {
                          */
                         group_maskapai_id?: number;
                         nama?: string;
-                        tampilan_report?: string;
-                        format_smu?: string;
+                        tampilan_report?: string | null;
+                        format_smu?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -5023,9 +5050,9 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             berat_max_per_koli_kg?: string;
-                            /** @enum {string} */
-                            pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF";
-                            penghitungan_surcharge?: string;
+                            /** @enum {string|null} */
+                            pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
+                            penghitungan_surcharge?: string | null;
                             /**
                              * Format: decimal
                              * @example 1500000.0000
@@ -5106,9 +5133,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -5154,15 +5181,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["maskapai_berat_minim_khusus"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -5229,9 +5256,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["maskapai_berat_minim_khusus"];
+                            requestId: string;
                         };
                     };
                 };
@@ -5309,9 +5336,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["maskapai_berat_minim_khusus"];
+                            requestId: string;
                         };
                     };
                 };
@@ -5380,9 +5407,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["maskapai_berat_minim_khusus"];
+                            requestId: string;
                         };
                     };
                 };
@@ -5413,9 +5440,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -5486,9 +5516,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["maskapai_berat_minim_khusus"];
+                            requestId: string;
                         };
                     };
                 };
@@ -5534,15 +5564,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["konsumen"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -5589,28 +5619,28 @@ export interface paths {
                          */
                         port_id: number;
                         nama: string;
-                        nama_tagihan?: string;
-                        alamat?: string;
+                        nama_tagihan?: string | null;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
-                        tipe_konsumen?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
+                        tipe_konsumen?: string | null;
                         kena_harga_minim_outgoing?: boolean;
-                        tampilan_tt_outgoing?: string;
-                        tampilan_biaya_dok_wh?: string;
+                        tampilan_tt_outgoing?: string | null;
+                        tampilan_biaya_dok_wh?: string | null;
                         cetak_tt_incoming?: boolean;
                         cetak_tt_outgoing?: boolean;
                         pisah_tt_oug_smu_wh?: boolean;
-                        /** @enum {string} */
-                        input_berat?: "RINCI" | "GLOBAL";
+                        /** @enum {string|null} */
+                        input_berat?: "RINCI" | "GLOBAL" | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -5621,7 +5651,7 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         ppn_persen?: string;
-                        perhitungan_ppn_outgoing?: string;
+                        perhitungan_ppn_outgoing?: string | null;
                         /** @enum {string} */
                         pph_handling_mode?: "TIDAK_ADA" | "PERSEN_2" | "MANUAL";
                         /**
@@ -5629,10 +5659,10 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         pph_handling_persen?: string;
-                        perhitungan_pph_outgoing?: string;
+                        perhitungan_pph_outgoing?: string | null;
                         update_ra_sesuai_vendor?: boolean;
                         tampilkan_biaya_ra?: boolean;
-                        perhitungan_ppn_incoming?: string;
+                        perhitungan_ppn_incoming?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -5676,11 +5706,11 @@ export interface paths {
                          */
                         handling_outgoing_persen?: string;
                         handling_outgoing_tampil?: boolean;
-                        /** @enum {string} */
-                        pajak_id_tipe?: "NPWP" | "KTP";
-                        pajak_id_nomor?: string;
-                        pajak_nama?: string;
-                        pajak_alamat?: string;
+                        /** @enum {string|null} */
+                        pajak_id_tipe?: "NPWP" | "KTP" | null;
+                        pajak_id_nomor?: string | null;
+                        pajak_nama?: string | null;
+                        pajak_alamat?: string | null;
                         is_aktif?: boolean;
                         /** @description Baris detail konsumen_maskapai_diskon (dikirim bersama header, disimpan dalam satu transaksi) */
                         maskapai_diskon?: {
@@ -5712,9 +5742,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["konsumen"];
+                            requestId: string;
                         };
                     };
                 };
@@ -5795,9 +5825,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["konsumen"];
+                            requestId: string;
                         };
                     };
                 };
@@ -5846,28 +5876,28 @@ export interface paths {
                          */
                         port_id: number;
                         nama: string;
-                        nama_tagihan?: string;
-                        alamat?: string;
+                        nama_tagihan?: string | null;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
-                        tipe_konsumen?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
+                        tipe_konsumen?: string | null;
                         kena_harga_minim_outgoing?: boolean;
-                        tampilan_tt_outgoing?: string;
-                        tampilan_biaya_dok_wh?: string;
+                        tampilan_tt_outgoing?: string | null;
+                        tampilan_biaya_dok_wh?: string | null;
                         cetak_tt_incoming?: boolean;
                         cetak_tt_outgoing?: boolean;
                         pisah_tt_oug_smu_wh?: boolean;
-                        /** @enum {string} */
-                        input_berat?: "RINCI" | "GLOBAL";
+                        /** @enum {string|null} */
+                        input_berat?: "RINCI" | "GLOBAL" | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -5878,7 +5908,7 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         ppn_persen?: string;
-                        perhitungan_ppn_outgoing?: string;
+                        perhitungan_ppn_outgoing?: string | null;
                         /** @enum {string} */
                         pph_handling_mode?: "TIDAK_ADA" | "PERSEN_2" | "MANUAL";
                         /**
@@ -5886,10 +5916,10 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         pph_handling_persen?: string;
-                        perhitungan_pph_outgoing?: string;
+                        perhitungan_pph_outgoing?: string | null;
                         update_ra_sesuai_vendor?: boolean;
                         tampilkan_biaya_ra?: boolean;
-                        perhitungan_ppn_incoming?: string;
+                        perhitungan_ppn_incoming?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -5933,11 +5963,11 @@ export interface paths {
                          */
                         handling_outgoing_persen?: string;
                         handling_outgoing_tampil?: boolean;
-                        /** @enum {string} */
-                        pajak_id_tipe?: "NPWP" | "KTP";
-                        pajak_id_nomor?: string;
-                        pajak_nama?: string;
-                        pajak_alamat?: string;
+                        /** @enum {string|null} */
+                        pajak_id_tipe?: "NPWP" | "KTP" | null;
+                        pajak_id_nomor?: string | null;
+                        pajak_nama?: string | null;
+                        pajak_alamat?: string | null;
                         is_aktif?: boolean;
                         /** @description Baris detail konsumen_maskapai_diskon (dikirim bersama header, disimpan dalam satu transaksi) */
                         maskapai_diskon?: {
@@ -5969,9 +5999,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["konsumen"];
+                            requestId: string;
                         };
                     };
                 };
@@ -6002,9 +6032,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -6055,28 +6088,28 @@ export interface paths {
                          */
                         port_id?: number;
                         nama?: string;
-                        nama_tagihan?: string;
-                        alamat?: string;
+                        nama_tagihan?: string | null;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
-                        tipe_konsumen?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
+                        tipe_konsumen?: string | null;
                         kena_harga_minim_outgoing?: boolean;
-                        tampilan_tt_outgoing?: string;
-                        tampilan_biaya_dok_wh?: string;
+                        tampilan_tt_outgoing?: string | null;
+                        tampilan_biaya_dok_wh?: string | null;
                         cetak_tt_incoming?: boolean;
                         cetak_tt_outgoing?: boolean;
                         pisah_tt_oug_smu_wh?: boolean;
-                        /** @enum {string} */
-                        input_berat?: "RINCI" | "GLOBAL";
+                        /** @enum {string|null} */
+                        input_berat?: "RINCI" | "GLOBAL" | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -6087,7 +6120,7 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         ppn_persen?: string;
-                        perhitungan_ppn_outgoing?: string;
+                        perhitungan_ppn_outgoing?: string | null;
                         /** @enum {string} */
                         pph_handling_mode?: "TIDAK_ADA" | "PERSEN_2" | "MANUAL";
                         /**
@@ -6095,10 +6128,10 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         pph_handling_persen?: string;
-                        perhitungan_pph_outgoing?: string;
+                        perhitungan_pph_outgoing?: string | null;
                         update_ra_sesuai_vendor?: boolean;
                         tampilkan_biaya_ra?: boolean;
-                        perhitungan_ppn_incoming?: string;
+                        perhitungan_ppn_incoming?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -6142,11 +6175,11 @@ export interface paths {
                          */
                         handling_outgoing_persen?: string;
                         handling_outgoing_tampil?: boolean;
-                        /** @enum {string} */
-                        pajak_id_tipe?: "NPWP" | "KTP";
-                        pajak_id_nomor?: string;
-                        pajak_nama?: string;
-                        pajak_alamat?: string;
+                        /** @enum {string|null} */
+                        pajak_id_tipe?: "NPWP" | "KTP" | null;
+                        pajak_id_nomor?: string | null;
+                        pajak_nama?: string | null;
+                        pajak_alamat?: string | null;
                         is_aktif?: boolean;
                         /** @description Baris detail konsumen_maskapai_diskon (dikirim bersama header, disimpan dalam satu transaksi) */
                         maskapai_diskon?: {
@@ -6178,9 +6211,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["konsumen"];
+                            requestId: string;
                         };
                     };
                 };
@@ -6226,15 +6259,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["vendor"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -6281,18 +6314,18 @@ export interface paths {
                          */
                         port_id: number;
                         nama: string;
-                        alamat?: string;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -6311,9 +6344,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["vendor"];
+                            requestId: string;
                         };
                     };
                 };
@@ -6391,9 +6424,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["vendor"];
+                            requestId: string;
                         };
                     };
                 };
@@ -6442,18 +6475,18 @@ export interface paths {
                          */
                         port_id: number;
                         nama: string;
-                        alamat?: string;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -6472,9 +6505,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["vendor"];
+                            requestId: string;
                         };
                     };
                 };
@@ -6505,9 +6538,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -6558,18 +6594,18 @@ export interface paths {
                          */
                         port_id?: number;
                         nama?: string;
-                        alamat?: string;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -6588,9 +6624,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["vendor"];
+                            requestId: string;
                         };
                     };
                 };
@@ -6636,15 +6672,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["vendor_ra"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -6691,18 +6727,18 @@ export interface paths {
                          */
                         port_id: number;
                         nama: string;
-                        alamat?: string;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -6716,9 +6752,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["vendor_ra"];
+                            requestId: string;
                         };
                     };
                 };
@@ -6796,9 +6832,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["vendor_ra"];
+                            requestId: string;
                         };
                     };
                 };
@@ -6847,18 +6883,18 @@ export interface paths {
                          */
                         port_id: number;
                         nama: string;
-                        alamat?: string;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -6872,9 +6908,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["vendor_ra"];
+                            requestId: string;
                         };
                     };
                 };
@@ -6905,9 +6941,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -6958,18 +6997,18 @@ export interface paths {
                          */
                         port_id?: number;
                         nama?: string;
-                        alamat?: string;
+                        alamat?: string | null;
                         /**
                          * Format: int64
                          * @description FK -> kota
                          */
-                        kota_id?: number;
-                        telp?: string;
-                        fax?: string;
-                        kontak_person?: string;
-                        email?: string;
-                        no_hp1?: string;
-                        no_hp2?: string;
+                        kota_id?: number | null;
+                        telp?: string | null;
+                        fax?: string | null;
+                        kontak_person?: string | null;
+                        email?: string | null;
+                        no_hp1?: string | null;
+                        no_hp2?: string | null;
                         is_aktif?: boolean;
                     };
                 };
@@ -6983,9 +7022,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["vendor_ra"];
+                            requestId: string;
                         };
                     };
                 };
@@ -7031,15 +7070,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["akun"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -7085,7 +7124,7 @@ export interface paths {
                          * Format: int64
                          * @description FK -> akun
                          */
-                        parent_id?: number;
+                        parent_id?: number | null;
                         /** Format: int64 */
                         tipe_akun: number;
                         normal_balance: string;
@@ -7103,7 +7142,7 @@ export interface paths {
                              * @description FK -> akun
                              */
                             akun_id?: number;
-                            keterangan?: string;
+                            keterangan?: string | null;
                         }[];
                         /** @description Baris detail akun_saldo_awal (dikirim bersama header, disimpan dalam satu transaksi) */
                         saldo_awal?: {
@@ -7144,9 +7183,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["akun"];
+                            requestId: string;
                         };
                     };
                 };
@@ -7227,9 +7266,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["akun"];
+                            requestId: string;
                         };
                     };
                 };
@@ -7277,7 +7316,7 @@ export interface paths {
                          * Format: int64
                          * @description FK -> akun
                          */
-                        parent_id?: number;
+                        parent_id?: number | null;
                         /** Format: int64 */
                         tipe_akun: number;
                         normal_balance: string;
@@ -7295,7 +7334,7 @@ export interface paths {
                              * @description FK -> akun
                              */
                             akun_id?: number;
-                            keterangan?: string;
+                            keterangan?: string | null;
                         }[];
                         /** @description Baris detail akun_saldo_awal (dikirim bersama header, disimpan dalam satu transaksi) */
                         saldo_awal?: {
@@ -7336,9 +7375,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["akun"];
+                            requestId: string;
                         };
                     };
                 };
@@ -7369,9 +7408,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -7421,7 +7463,7 @@ export interface paths {
                          * Format: int64
                          * @description FK -> akun
                          */
-                        parent_id?: number;
+                        parent_id?: number | null;
                         /** Format: int64 */
                         tipe_akun?: number;
                         normal_balance?: string;
@@ -7439,7 +7481,7 @@ export interface paths {
                              * @description FK -> akun
                              */
                             akun_id?: number;
-                            keterangan?: string;
+                            keterangan?: string | null;
                         }[];
                         /** @description Baris detail akun_saldo_awal (dikirim bersama header, disimpan dalam satu transaksi) */
                         saldo_awal?: {
@@ -7480,9 +7522,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["akun"];
+                            requestId: string;
                         };
                     };
                 };
@@ -7528,15 +7570,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_incoming_wh"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -7665,9 +7707,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_incoming_wh"];
+                            requestId: string;
                         };
                     };
                 };
@@ -7748,9 +7790,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_incoming_wh"];
+                            requestId: string;
                         };
                     };
                 };
@@ -7881,9 +7923,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_incoming_wh"];
+                            requestId: string;
                         };
                     };
                 };
@@ -7914,9 +7956,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -8049,9 +8094,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_incoming_wh"];
+                            requestId: string;
                         };
                     };
                 };
@@ -8097,15 +8142,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -8264,9 +8309,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh"];
+                            requestId: string;
                         };
                     };
                 };
@@ -8347,9 +8392,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh"];
+                            requestId: string;
                         };
                     };
                 };
@@ -8510,9 +8555,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh"];
+                            requestId: string;
                         };
                     };
                 };
@@ -8543,9 +8588,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -8708,9 +8756,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh"];
+                            requestId: string;
                         };
                     };
                 };
@@ -8756,15 +8804,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -8830,9 +8878,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"];
+                            requestId: string;
                         };
                     };
                 };
@@ -8910,9 +8958,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"];
+                            requestId: string;
                         };
                     };
                 };
@@ -8980,9 +9028,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9013,9 +9061,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -9085,9 +9136,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9133,15 +9184,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -9207,9 +9258,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9287,9 +9338,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9357,9 +9408,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9390,9 +9441,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -9462,9 +9516,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9510,15 +9564,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -9590,9 +9644,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9670,9 +9724,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9746,9 +9800,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9779,9 +9833,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -9857,9 +9914,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok"];
+                            requestId: string;
                         };
                     };
                 };
@@ -9905,15 +9962,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok_specific"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -9979,9 +10036,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok_specific"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10059,9 +10116,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok_specific"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10129,9 +10186,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok_specific"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10162,9 +10219,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -10234,9 +10294,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_pokok_specific"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10282,15 +10342,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_jual"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -10380,9 +10440,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_jual"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10463,9 +10523,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_jual"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10557,9 +10617,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_jual"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10590,9 +10650,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -10686,9 +10749,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_ra_jual"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10734,15 +10797,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -10824,9 +10887,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10904,9 +10967,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading"];
+                            requestId: string;
                         };
                     };
                 };
@@ -10990,9 +11053,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading"];
+                            requestId: string;
                         };
                     };
                 };
@@ -11023,9 +11086,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -11111,9 +11177,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading"];
+                            requestId: string;
                         };
                     };
                 };
@@ -11159,15 +11225,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading_specific"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -11238,9 +11304,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading_specific"];
+                            requestId: string;
                         };
                     };
                 };
@@ -11318,9 +11384,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading_specific"];
+                            requestId: string;
                         };
                     };
                 };
@@ -11393,9 +11459,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading_specific"];
+                            requestId: string;
                         };
                     };
                 };
@@ -11426,9 +11492,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -11503,9 +11572,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_loading_specific"];
+                            requestId: string;
                         };
                     };
                 };
@@ -11551,15 +11620,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_pokok"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -11639,8 +11708,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         harga_pokok_void?: string;
-                        /** @enum {string} */
-                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN";
+                        /** @enum {string|null} */
+                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN" | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -11713,8 +11782,8 @@ export interface paths {
                              * Format: int64
                              * @description FK -> maskapai_range_kg
                              */
-                            range_kg_id?: number;
-                            kelas?: string;
+                            range_kg_id?: number | null;
+                            kelas?: string | null;
                             /**
                              * Format: decimal
                              * @example 1500000.0000
@@ -11802,9 +11871,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_pokok"];
+                            requestId: string;
                         };
                     };
                 };
@@ -11885,9 +11954,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_pokok"];
+                            requestId: string;
                         };
                     };
                 };
@@ -11969,8 +12038,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         harga_pokok_void?: string;
-                        /** @enum {string} */
-                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN";
+                        /** @enum {string|null} */
+                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN" | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -12043,8 +12112,8 @@ export interface paths {
                              * Format: int64
                              * @description FK -> maskapai_range_kg
                              */
-                            range_kg_id?: number;
-                            kelas?: string;
+                            range_kg_id?: number | null;
+                            kelas?: string | null;
                             /**
                              * Format: decimal
                              * @example 1500000.0000
@@ -12132,9 +12201,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_pokok"];
+                            requestId: string;
                         };
                     };
                 };
@@ -12165,9 +12234,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -12251,8 +12323,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         harga_pokok_void?: string;
-                        /** @enum {string} */
-                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN";
+                        /** @enum {string|null} */
+                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN" | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -12325,8 +12397,8 @@ export interface paths {
                              * Format: int64
                              * @description FK -> maskapai_range_kg
                              */
-                            range_kg_id?: number;
-                            kelas?: string;
+                            range_kg_id?: number | null;
+                            kelas?: string | null;
                             /**
                              * Format: decimal
                              * @example 1500000.0000
@@ -12414,9 +12486,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_pokok"];
+                            requestId: string;
                         };
                     };
                 };
@@ -12462,15 +12534,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_jual"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -12565,8 +12637,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         harga_jual_void?: string;
-                        /** @enum {string} */
-                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN";
+                        /** @enum {string|null} */
+                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN" | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -12603,8 +12675,8 @@ export interface paths {
                              * Format: int64
                              * @description FK -> maskapai_range_kg
                              */
-                            range_kg_id?: number;
-                            kelas?: string;
+                            range_kg_id?: number | null;
+                            kelas?: string | null;
                             /**
                              * Format: decimal
                              * @example 1500000.0000
@@ -12671,9 +12743,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_jual"];
+                            requestId: string;
                         };
                     };
                 };
@@ -12754,9 +12826,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_jual"];
+                            requestId: string;
                         };
                     };
                 };
@@ -12853,8 +12925,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         harga_jual_void?: string;
-                        /** @enum {string} */
-                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN";
+                        /** @enum {string|null} */
+                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN" | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -12891,8 +12963,8 @@ export interface paths {
                              * Format: int64
                              * @description FK -> maskapai_range_kg
                              */
-                            range_kg_id?: number;
-                            kelas?: string;
+                            range_kg_id?: number | null;
+                            kelas?: string | null;
                             /**
                              * Format: decimal
                              * @example 1500000.0000
@@ -12959,9 +13031,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_jual"];
+                            requestId: string;
                         };
                     };
                 };
@@ -12992,9 +13064,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -13093,8 +13168,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         harga_jual_void?: string;
-                        /** @enum {string} */
-                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN";
+                        /** @enum {string|null} */
+                        ppn_smu_mode?: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN" | null;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -13131,8 +13206,8 @@ export interface paths {
                              * Format: int64
                              * @description FK -> maskapai_range_kg
                              */
-                            range_kg_id?: number;
-                            kelas?: string;
+                            range_kg_id?: number | null;
+                            kelas?: string | null;
                             /**
                              * Format: decimal
                              * @example 1500000.0000
@@ -13199,9 +13274,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_jual"];
+                            requestId: string;
                         };
                     };
                 };
@@ -13247,15 +13322,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_vendor"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -13355,9 +13430,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_vendor"];
+                            requestId: string;
                         };
                     };
                 };
@@ -13438,9 +13513,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_vendor"];
+                            requestId: string;
                         };
                     };
                 };
@@ -13542,9 +13617,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_vendor"];
+                            requestId: string;
                         };
                     };
                 };
@@ -13575,9 +13650,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -13681,9 +13759,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_maskapai_vendor"];
+                            requestId: string;
                         };
                     };
                 };
@@ -13729,15 +13807,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["promo_maskapai"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -13805,9 +13883,9 @@ export interface paths {
                          * Format: int64
                          * @description FK -> jenis_specific_cargo
                          */
-                        jenis_specific_cargo_id?: number;
-                        nama_promo?: string;
-                        no_flight?: string;
+                        jenis_specific_cargo_id?: number | null;
+                        nama_promo?: string | null;
+                        no_flight?: string | null;
                         is_aktif?: boolean;
                         /** @description Baris detail promo_maskapai_kota (dikirim bersama header, disimpan dalam satu transaksi) */
                         kota?: {
@@ -13844,9 +13922,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["promo_maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -13927,9 +14005,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["promo_maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -13999,9 +14077,9 @@ export interface paths {
                          * Format: int64
                          * @description FK -> jenis_specific_cargo
                          */
-                        jenis_specific_cargo_id?: number;
-                        nama_promo?: string;
-                        no_flight?: string;
+                        jenis_specific_cargo_id?: number | null;
+                        nama_promo?: string | null;
+                        no_flight?: string | null;
                         is_aktif?: boolean;
                         /** @description Baris detail promo_maskapai_kota (dikirim bersama header, disimpan dalam satu transaksi) */
                         kota?: {
@@ -14038,9 +14116,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["promo_maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -14071,9 +14149,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -14145,9 +14226,9 @@ export interface paths {
                          * Format: int64
                          * @description FK -> jenis_specific_cargo
                          */
-                        jenis_specific_cargo_id?: number;
-                        nama_promo?: string;
-                        no_flight?: string;
+                        jenis_specific_cargo_id?: number | null;
+                        nama_promo?: string | null;
+                        no_flight?: string | null;
                         is_aktif?: boolean;
                         /** @description Baris detail promo_maskapai_kota (dikirim bersama header, disimpan dalam satu transaksi) */
                         kota?: {
@@ -14184,9 +14265,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["promo_maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -14232,15 +14313,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_ambil"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -14312,9 +14393,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_ambil"];
+                            requestId: string;
                         };
                     };
                 };
@@ -14392,9 +14473,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_ambil"];
+                            requestId: string;
                         };
                     };
                 };
@@ -14468,9 +14549,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_ambil"];
+                            requestId: string;
                         };
                     };
                 };
@@ -14501,9 +14582,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -14579,9 +14663,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_ambil"];
+                            requestId: string;
                         };
                     };
                 };
@@ -14627,15 +14711,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_kirim"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -14712,9 +14796,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_kirim"];
+                            requestId: string;
                         };
                     };
                 };
@@ -14792,9 +14876,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_kirim"];
+                            requestId: string;
                         };
                     };
                 };
@@ -14873,9 +14957,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_kirim"];
+                            requestId: string;
                         };
                     };
                 };
@@ -14906,9 +14990,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -14989,9 +15076,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rate_door_kirim"];
+                            requestId: string;
                         };
                     };
                 };
@@ -15037,15 +15124,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["stok_smu_batch"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -15106,9 +15193,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["stok_smu_batch"];
+                            requestId: string;
                         };
                     };
                 };
@@ -15179,15 +15266,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["stok_smu"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -15248,9 +15335,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["stok_smu"];
+                            requestId: string;
                         };
                     };
                 };
@@ -15321,15 +15408,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["tt_outgoing"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -15393,9 +15480,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["tt_outgoing"];
+                            requestId: string;
                         };
                     };
                 };
@@ -15466,15 +15553,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["tt_incoming"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -15538,9 +15625,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["tt_incoming"];
+                            requestId: string;
                         };
                     };
                 };
@@ -15611,15 +15698,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["checklist_incoming"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -15680,9 +15767,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["checklist_incoming"];
+                            requestId: string;
                         };
                     };
                 };
@@ -15753,15 +15840,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["pembayaran_tunai"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -15825,9 +15912,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["pembayaran_tunai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -15898,15 +15985,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["penagihan"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -15970,9 +16057,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["penagihan"];
+                            requestId: string;
                         };
                     };
                 };
@@ -16043,15 +16130,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["pembayaran"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -16115,9 +16202,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["pembayaran"];
+                            requestId: string;
                         };
                     };
                 };
@@ -16188,15 +16275,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["deposit"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -16257,9 +16344,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["deposit"];
+                            requestId: string;
                         };
                     };
                 };
@@ -16330,15 +16417,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["checklist_maskapai"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -16399,9 +16486,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["checklist_maskapai"];
+                            requestId: string;
                         };
                     };
                 };
@@ -16472,15 +16559,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["checklist_do"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -16541,9 +16628,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["checklist_do"];
+                            requestId: string;
                         };
                     };
                 };
@@ -16614,15 +16701,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["jurnal"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -16686,9 +16773,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["jurnal"];
+                            requestId: string;
                         };
                     };
                 };
@@ -16759,15 +16846,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["rekonsiliasi_bank"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -16831,9 +16918,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["rekonsiliasi_bank"];
+                            requestId: string;
                         };
                     };
                 };
@@ -16904,15 +16991,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["default_akun"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -16975,9 +17062,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["default_akun"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17055,9 +17142,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["default_akun"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17122,9 +17209,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["default_akun"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17155,9 +17242,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -17224,9 +17314,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["default_akun"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17272,15 +17362,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["default_akun_kas_bank"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -17346,9 +17436,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["default_akun_kas_bank"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17426,9 +17516,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["default_akun_kas_bank"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17496,9 +17586,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["default_akun_kas_bank"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17529,9 +17619,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -17601,9 +17694,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["default_akun_kas_bank"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17649,15 +17742,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["shift"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -17718,7 +17811,7 @@ export interface paths {
                              * Format: int64
                              * @description FK -> shift
                              */
-                            shift_id?: number;
+                            shift_id?: number | null;
                             is_libur?: boolean;
                         }[];
                     };
@@ -17733,9 +17826,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["shift"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17816,9 +17909,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["shift"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17881,7 +17974,7 @@ export interface paths {
                              * Format: int64
                              * @description FK -> shift
                              */
-                            shift_id?: number;
+                            shift_id?: number | null;
                             is_libur?: boolean;
                         }[];
                     };
@@ -17896,9 +17989,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["shift"];
+                            requestId: string;
                         };
                     };
                 };
@@ -17929,9 +18022,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -17996,7 +18092,7 @@ export interface paths {
                              * Format: int64
                              * @description FK -> shift
                              */
-                            shift_id?: number;
+                            shift_id?: number | null;
                             is_libur?: boolean;
                         }[];
                     };
@@ -18011,9 +18107,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["shift"];
+                            requestId: string;
                         };
                     };
                 };
@@ -18059,15 +18155,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["shift_roster"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -18118,7 +18214,7 @@ export interface paths {
                          * Format: int64
                          * @description FK -> shift
                          */
-                        shift_id?: number;
+                        shift_id?: number | null;
                         is_libur?: boolean;
                     };
                 };
@@ -18132,9 +18228,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["shift_roster"];
+                            requestId: string;
                         };
                     };
                 };
@@ -18212,9 +18308,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["shift_roster"];
+                            requestId: string;
                         };
                     };
                 };
@@ -18267,7 +18363,7 @@ export interface paths {
                          * Format: int64
                          * @description FK -> shift
                          */
-                        shift_id?: number;
+                        shift_id?: number | null;
                         is_libur?: boolean;
                     };
                 };
@@ -18281,9 +18377,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["shift_roster"];
+                            requestId: string;
                         };
                     };
                 };
@@ -18314,9 +18410,12 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -18371,7 +18470,7 @@ export interface paths {
                          * Format: int64
                          * @description FK -> shift
                          */
-                        shift_id?: number;
+                        shift_id?: number | null;
                         is_libur?: boolean;
                     };
                 };
@@ -18385,9 +18484,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["shift_roster"];
+                            requestId: string;
                         };
                     };
                 };
@@ -18433,15 +18532,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["attendance"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -18502,9 +18601,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["attendance"];
+                            requestId: string;
                         };
                     };
                 };
@@ -18575,15 +18674,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>[];
-                            meta?: {
-                                page?: number;
-                                limit?: number;
-                                total?: number;
-                                totalPages?: number;
+                            success: boolean;
+                            data: components["schemas"]["approval_request"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
                             };
-                            requestId?: string;
+                            requestId: string;
                         };
                     };
                 };
@@ -18644,9 +18743,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["approval_request"];
+                            requestId: string;
                         };
                     };
                 };
@@ -18744,6 +18843,3657 @@ export interface components {
              */
             expires_in: number;
             user: components["schemas"]["PenggunaLogin"];
+        };
+        kota: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            nama: string;
+            mail_to: string | null;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        area: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number | null;
+            kode: string;
+            nama: string;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        company: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            nama: string;
+            npwp: string | null;
+            alamat: string | null;
+            is_aktif: boolean;
+        };
+        port: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            inisial: string;
+            /** @enum {string} */
+            kategori: "CENTER" | "AGENT";
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            head_office_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> company
+             */
+            company_id: number | null;
+            nama: string;
+            alamat: string | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number | null;
+            telp: string | null;
+            fax: string | null;
+            kontak_person: string | null;
+            email: string | null;
+            no_hp1: string | null;
+            no_hp2: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            lat: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            lng: string | null;
+            /** Format: int64 */
+            radius_m: number;
+            /** @enum {string} */
+            zona_waktu: "Asia/Jakarta" | "Asia/Makassar" | "Asia/Jayapura";
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        employee: {
+            /** Format: int64 */
+            readonly id: number;
+            nik: string;
+            nama: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> employee
+             */
+            supervisor_id: number | null;
+            jabatan: string | null;
+            no_hp: string | null;
+            email: string | null;
+            /** Format: date */
+            tgl_masuk: string | null;
+            /** Format: date */
+            tgl_keluar: string | null;
+            foto_path: string | null;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        menu: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            nama: string;
+            /**
+             * Format: int64
+             * @description FK -> menu
+             */
+            parent_id: number | null;
+            modul: string;
+            /** Format: int64 */
+            urutan: number;
+            is_aktif: boolean;
+            /** @description Baris detail menu_aksi — hanya ada bila ?include=children */
+            aksi?: components["schemas"]["menu_aksi"][];
+        };
+        aksi: {
+            kode: string;
+            nama: string;
+            /** Format: int64 */
+            urutan: number;
+        };
+        menu_aksi: {
+            /**
+             * Format: int64
+             * @description FK -> menu
+             */
+            menu_id: number;
+            /** @description FK -> aksi */
+            aksi_kode: string;
+        };
+        app_role: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            nama: string;
+            keterangan: string | null;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        role_permission: {
+            /**
+             * Format: int64
+             * @description FK -> app_role
+             */
+            role_id: number;
+            /**
+             * Format: int64
+             * @description FK -> menu
+             */
+            menu_id: number;
+            /** @description FK -> aksi */
+            aksi_kode: string;
+        };
+        app_user: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> employee
+             */
+            employee_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> app_role
+             */
+            role_id: number | null;
+            username: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly password_changed_at: string | null;
+            must_change_password: boolean;
+            /** Format: int64 */
+            readonly failed_login_count: number;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly locked_until: string | null;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            is_head_office: boolean;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly last_login_at: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        user_port_access: {
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            user_id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+        };
+        document_counter: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            doc_type: string;
+            periode_key: string;
+            /** Format: int64 */
+            last_number: number;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string;
+        };
+        jenis_specific_cargo: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            nama: string;
+            is_aktif: boolean;
+        };
+        group_maskapai: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            nama: string;
+            format_smu: string | null;
+            /** @enum {string|null} */
+            tipe_deposit: "TANPA_DEPOSIT" | "DEPOSIT_PENAGIHAN" | "DEPOSIT_CHECKLIST" | null;
+            beli_dari_vendor: boolean;
+            ada_biaya_loading: boolean;
+            /** Format: int64 */
+            divisor_berat_volume: number;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        maskapai: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> group_maskapai
+             */
+            group_maskapai_id: number;
+            nama: string;
+            tampilan_report: string | null;
+            format_smu: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            fs_berat_minim_kg: string;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /** @description Baris detail maskapai_ketentuan — hanya ada bila ?include=children */
+            ketentuan?: components["schemas"]["maskapai_ketentuan"][];
+            /** @description Baris detail maskapai_range_kg — hanya ada bila ?include=children */
+            range_kg?: components["schemas"]["maskapai_range_kg"][];
+            /** @description Baris detail maskapai_surcharge_heavy — hanya ada bila ?include=children */
+            surcharge_heavy?: components["schemas"]["maskapai_surcharge_heavy"][];
+            /** @description Baris detail maskapai_surcharge_specific — hanya ada bila ?include=children */
+            surcharge_specific?: components["schemas"]["maskapai_surcharge_specific"][];
+        };
+        maskapai_ketentuan: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            /** @enum {string} */
+            jenis: "DIRECT" | "TRANSIT";
+            /** Format: int64 */
+            max_koli_per_smu: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_max_per_smu_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_max_per_koli_kg: string;
+            /** @enum {string|null} */
+            pembulatan_berat_volume: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
+            penghitungan_surcharge: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_minim_kg: string;
+            /** Format: int64 */
+            tipe_hitung_smu_per_kg: number;
+        };
+        maskapai_berat_minim_khusus: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai_ketentuan
+             */
+            ketentuan_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_minim_kg: string;
+        };
+        maskapai_range_kg: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            kode: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            range_awal_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            range_akhir_kg: string;
+        };
+        maskapai_surcharge_specific: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_persen: string;
+        };
+        maskapai_surcharge_heavy: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_min_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_max_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_persen: string;
+        };
+        konsumen: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            nama: string;
+            nama_tagihan: string | null;
+            alamat: string | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number | null;
+            telp: string | null;
+            fax: string | null;
+            kontak_person: string | null;
+            email: string | null;
+            no_hp1: string | null;
+            no_hp2: string | null;
+            tipe_konsumen: string | null;
+            kena_harga_minim_outgoing: boolean;
+            tampilan_tt_outgoing: string | null;
+            tampilan_biaya_dok_wh: string | null;
+            cetak_tt_incoming: boolean;
+            cetak_tt_outgoing: boolean;
+            pisah_tt_oug_smu_wh: boolean;
+            /** @enum {string|null} */
+            input_berat: "RINCI" | "GLOBAL" | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            batas_max_piutang: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn_persen: string;
+            perhitungan_ppn_outgoing: string | null;
+            /** @enum {string} */
+            pph_handling_mode: "TIDAK_ADA" | "PERSEN_2" | "MANUAL";
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pph_handling_persen: string;
+            perhitungan_pph_outgoing: string | null;
+            update_ra_sesuai_vendor: boolean;
+            tampilkan_biaya_ra: boolean;
+            perhitungan_ppn_incoming: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pph_incoming_persen: string;
+            tampilkan_handling_incoming: boolean;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            disk_admin_wh_incoming: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            disk_wh_per_kg_incoming: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            disk_smu_per_kg_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            disk_allin_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            disk_khusus_smu_persen: string;
+            pakai_deposit: boolean;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            saldo_awal_deposit: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            handling_outgoing_persen: string;
+            handling_outgoing_tampil: boolean;
+            /** @enum {string|null} */
+            pajak_id_tipe: "NPWP" | "KTP" | null;
+            pajak_id_nomor: string | null;
+            pajak_nama: string | null;
+            pajak_alamat: string | null;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /** @description Baris detail konsumen_maskapai_diskon — hanya ada bila ?include=children */
+            maskapai_diskon?: components["schemas"]["konsumen_maskapai_diskon"][];
+        };
+        konsumen_maskapai_diskon: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            diskon_persen: string;
+        };
+        vendor: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            nama: string;
+            alamat: string | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number | null;
+            telp: string | null;
+            fax: string | null;
+            kontak_person: string | null;
+            email: string | null;
+            no_hp1: string | null;
+            no_hp2: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn_persen: string;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        vendor_ra: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            nama: string;
+            alamat: string | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number | null;
+            telp: string | null;
+            fax: string | null;
+            kontak_person: string | null;
+            email: string | null;
+            no_hp1: string | null;
+            no_hp2: string | null;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        akun: {
+            /** Format: int64 */
+            readonly id: number;
+            no_akun: string;
+            nama: string;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            parent_id: number | null;
+            /** Format: int64 */
+            tipe_akun: number;
+            normal_balance: string;
+            statement: string;
+            /** Format: int64 */
+            level: number;
+            is_postable: boolean;
+            is_kas: boolean;
+            is_bank: boolean;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /** @description Baris detail akun_eliminasi — hanya ada bila ?include=children */
+            eliminasi?: components["schemas"]["akun_eliminasi"][];
+            /** @description Baris detail akun_saldo_awal — hanya ada bila ?include=children */
+            saldo_awal?: components["schemas"]["akun_saldo_awal"][];
+        };
+        akun_saldo_awal: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** Format: int64 */
+            tahun: number;
+            /** Format: date */
+            tanggal: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            debit: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            kredit: string;
+        };
+        rate_incoming_wh: {
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_biaya_admin: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_per_kg: string;
+            pakai_deposit: boolean;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_biaya_print_smu: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_pjkp2u_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jual_biaya_admin: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jual_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jual_tarif_berat_minim: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly updated_by: number | null;
+            /** @description Baris detail rate_incoming_wh_handling — hanya ada bila ?include=children */
+            handling?: components["schemas"]["rate_incoming_wh_handling"][];
+            /** @description Baris detail rate_incoming_wh_surcharge — hanya ada bila ?include=children */
+            surcharge?: components["schemas"]["rate_incoming_wh_surcharge"][];
+        };
+        rate_incoming_wh_surcharge: {
+            /**
+             * Format: int64
+             * @description FK -> rate_incoming_wh
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_persen: string;
+        };
+        rate_incoming_wh_handling: {
+            /**
+             * Format: int64
+             * @description FK -> rate_incoming_wh
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> group_maskapai
+             */
+            group_maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            handling_per_kg: string;
+        };
+        rate_outgoing_wh: {
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_biaya_admin: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_void_dokumen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_void_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_pjkp2u_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jual_umum_per_kg: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly updated_by: number | null;
+            /** @description Baris detail rate_outgoing_wh_handling_jual — hanya ada bila ?include=children */
+            handling_jual?: components["schemas"]["rate_outgoing_wh_handling_jual"][];
+            /** @description Baris detail rate_outgoing_wh_handling_pokok — hanya ada bila ?include=children */
+            handling_pokok?: components["schemas"]["rate_outgoing_wh_handling_pokok"][];
+            /** @description Baris detail rate_outgoing_wh_jual_khusus — hanya ada bila ?include=children */
+            jual_khusus?: components["schemas"]["rate_outgoing_wh_jual_khusus"][];
+            /** @description Baris detail rate_outgoing_wh_surcharge — hanya ada bila ?include=children */
+            surcharge?: components["schemas"]["rate_outgoing_wh_surcharge"][];
+        };
+        rate_outgoing_wh_surcharge: {
+            /**
+             * Format: int64
+             * @description FK -> rate_outgoing_wh
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_persen: string;
+        };
+        rate_outgoing_wh_handling_pokok: {
+            /**
+             * Format: int64
+             * @description FK -> rate_outgoing_wh
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> group_maskapai
+             */
+            group_maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            handling_per_kg: string;
+        };
+        rate_outgoing_wh_handling_jual: {
+            /**
+             * Format: int64
+             * @description FK -> rate_outgoing_wh
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_umum: string;
+        };
+        rate_outgoing_wh_handling_jual_kota: {
+            /** Format: int64 */
+            port_id: number;
+            /** Format: int64 */
+            maskapai_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            handling_per_kg: string;
+        };
+        rate_outgoing_wh_jual_khusus: {
+            /**
+             * Format: int64
+             * @description FK -> rate_outgoing_wh
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_wh_per_kg: string;
+        };
+        rate_outgoing_wh_jual_khusus_admin: {
+            /** Format: int64 */
+            port_id: number;
+            /** Format: int64 */
+            konsumen_id: number;
+            /**
+             * Format: int64
+             * @description FK -> group_maskapai
+             */
+            group_maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_admin: string;
+        };
+        rate_ra_pokok: {
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> vendor_ra
+             */
+            vendor_ra_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            general_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            heavy_per_kg: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        rate_ra_pokok_specific: {
+            /** Format: int64 */
+            port_id: number;
+            /** Format: int64 */
+            vendor_ra_id: number;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_per_kg: string;
+        };
+        rate_ra_jual: {
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            general_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            heavy_batas_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            heavy_per_kg: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /** @description Baris detail rate_ra_jual_specific — hanya ada bila ?include=children */
+            specific?: components["schemas"]["rate_ra_jual_specific"][];
+        };
+        rate_ra_jual_specific: {
+            /**
+             * Format: int64
+             * @description FK -> rate_ra_jual
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_jual_per_kg: string;
+        };
+        rate_loading: {
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> group_maskapai
+             */
+            group_maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            general_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            general_per_koli: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            heavy_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            heavy_per_koli: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        rate_loading_specific: {
+            /** Format: int64 */
+            port_id: number;
+            /** Format: int64 */
+            group_maskapai_id: number;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_per_koli: string;
+        };
+        rate_maskapai_pokok: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> group_maskapai
+             */
+            group_maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_dok: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            potongan_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn_smu_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn_komisi_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pph_komisi_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_void: string;
+            /** @enum {string|null} */
+            ppn_smu_mode: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN" | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            fs_berat_minim_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            fs_tarif_berat_minim: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            fs_tarif_diatas_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            dg_tarif_per_smu: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly updated_by: number | null;
+            /** @description Baris detail rate_maskapai_pokok_charge — hanya ada bila ?include=children */
+            charge?: components["schemas"]["rate_maskapai_pokok_charge"][];
+            /** @description Baris detail rate_maskapai_pokok_kota — hanya ada bila ?include=children */
+            kota?: components["schemas"]["rate_maskapai_pokok_kota"][];
+            /** @description Baris detail rate_maskapai_pokok_premi — hanya ada bila ?include=children */
+            premi?: components["schemas"]["rate_maskapai_pokok_premi"][];
+            /** @description Baris detail rate_maskapai_pokok_surcharge — hanya ada bila ?include=children */
+            surcharge?: components["schemas"]["rate_maskapai_pokok_surcharge"][];
+        };
+        rate_maskapai_pokok_kota: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_maskapai_pokok
+             */
+            rate_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai_range_kg
+             */
+            range_kg_id: number | null;
+            kelas: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok: string;
+            /** Format: int64 */
+            readonly range_kg_key: number;
+            readonly kelas_key: string;
+        };
+        rate_maskapai_pokok_premi: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_maskapai_pokok
+             */
+            rate_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            range_min: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            range_max: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya: string;
+        };
+        rate_maskapai_pokok_charge: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_maskapai_pokok
+             */
+            rate_id: number;
+            /** @enum {string} */
+            jenis: "CHC" | "THC" | "MY";
+            /** @enum {string} */
+            perhitungan_berat: "TIDAK_ADA" | "BERAT_VOLUME" | "BERAT_ACTUAL";
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_outgoing: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_incoming: string;
+            ada_ppn_smu: boolean;
+            /** @description Baris detail rate_maskapai_pokok_charge_kota — hanya ada bila ?include=children */
+            kota?: components["schemas"]["rate_maskapai_pokok_charge_kota"][];
+        };
+        rate_maskapai_pokok_charge_kota: {
+            /**
+             * Format: int64
+             * @description FK -> rate_maskapai_pokok_charge
+             */
+            charge_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+        };
+        rate_maskapai_pokok_surcharge: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_maskapai_pokok
+             */
+            rate_id: number;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_per_kg: string;
+            /** @description Baris detail rate_maskapai_pokok_surcharge_kota — hanya ada bila ?include=children */
+            kota?: components["schemas"]["rate_maskapai_pokok_surcharge_kota"][];
+        };
+        rate_maskapai_pokok_surcharge_kota: {
+            /**
+             * Format: int64
+             * @description FK -> rate_maskapai_pokok_surcharge
+             */
+            surcharge_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_minim: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_normal: string;
+        };
+        rate_maskapai_jual: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_asal_id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_dok: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_jual_dok: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            potongan_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn_smu_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn_komisi_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pph_komisi_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_void: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_jual_void: string;
+            /** @enum {string|null} */
+            ppn_smu_mode: "TANPA_PPN" | "TANPA_BIAYA_DOKUMEN" | "TERMASUK_BIAYA_DOKUMEN" | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            fs_pokok_tarif_minim: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            fs_pokok_tarif_diatas: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            fs_jual_tarif_minim: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            fs_jual_tarif_diatas: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly updated_by: number | null;
+            /** @description Baris detail rate_maskapai_jual_kota — hanya ada bila ?include=children */
+            kota?: components["schemas"]["rate_maskapai_jual_kota"][];
+            /** @description Baris detail rate_maskapai_jual_surcharge — hanya ada bila ?include=children */
+            surcharge?: components["schemas"]["rate_maskapai_jual_surcharge"][];
+        };
+        rate_maskapai_jual_kota: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_maskapai_jual
+             */
+            rate_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai_range_kg
+             */
+            range_kg_id: number | null;
+            kelas: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_jual_allin: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_minimum: string;
+            /** Format: int64 */
+            readonly range_kg_key: number;
+            readonly kelas_key: string;
+        };
+        rate_maskapai_jual_surcharge: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_maskapai_jual
+             */
+            rate_id: number;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_minim: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_normal: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_jual_minim: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_jual_normal: string;
+        };
+        rate_maskapai_vendor: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_asal_id: number;
+            /**
+             * Format: int64
+             * @description FK -> vendor
+             */
+            vendor_id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_dok: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok_void: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /** @description Baris detail rate_maskapai_vendor_kota — hanya ada bila ?include=children */
+            kota?: components["schemas"]["rate_maskapai_vendor_kota"][];
+        };
+        rate_maskapai_vendor_kota: {
+            /**
+             * Format: int64
+             * @description FK -> rate_maskapai_vendor
+             */
+            rate_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok: string;
+        };
+        promo_maskapai: {
+            /** Format: int64 */
+            readonly id: number;
+            no_promo: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_asal_id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            /** Format: date */
+            tgl_pembuatan: string;
+            /** Format: date */
+            periode_awal: string;
+            /** Format: date */
+            periode_akhir: string;
+            /** @enum {string} */
+            jenis_cargo: "GENERAL" | "SPECIFIC";
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number | null;
+            nama_promo: string | null;
+            no_flight: string | null;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+            /** @description Baris detail promo_maskapai_kota — hanya ada bila ?include=children */
+            kota?: components["schemas"]["promo_maskapai_kota"][];
+        };
+        promo_maskapai_kota: {
+            /**
+             * Format: int64
+             * @description FK -> promo_maskapai
+             */
+            promo_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_minimum: string;
+        };
+        rate_door_ambil: {
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> area
+             */
+            area_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_jual: string;
+        };
+        rate_door_kirim: {
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_id: number;
+            /**
+             * Format: int64
+             * @description FK -> area
+             */
+            area_id: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_pokok: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_jual: string;
+        };
+        stok_smu_batch: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** Format: date */
+            tanggal: string;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            format_database: string | null;
+            format_input: string | null;
+            /** Format: int64 */
+            maks_poin: number | null;
+            nilai_awal: string | null;
+            nilai_akhir: string | null;
+            /** Format: int64 */
+            jumlah: number;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+        };
+        stok_smu: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> stok_smu_batch
+             */
+            batch_id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            no_smu: string;
+            /** @enum {string} */
+            status: "TERSEDIA" | "TERPAKAI" | "VOID";
+            /** Format: int64 */
+            tt_outgoing_id: number | null;
+        };
+        biaya_komponen: {
+            kode: string;
+            nama: string;
+            grup: string;
+            /** @enum {string} */
+            arah: "OUTGOING" | "INCOMING" | "KEDUANYA";
+            /** Format: int64 */
+            urutan: number;
+            is_aktif: boolean;
+        };
+        tt_outgoing: {
+            /** Format: int64 */
+            readonly id: number;
+            no_tt: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> company
+             */
+            company_id: number | null;
+            /** Format: date */
+            tgl_outgoing: string;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            is_umum: boolean;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            no_smu: string | null;
+            /**
+             * Format: int64
+             * @description FK -> stok_smu
+             */
+            stok_smu_id: number | null;
+            flight: string | null;
+            beli_dari_vendor: boolean;
+            /**
+             * Format: int64
+             * @description FK -> vendor
+             */
+            vendor_id: number | null;
+            /** @enum {string} */
+            jenis_cargo: "GENERAL" | "SPECIFIC";
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number | null;
+            layanan_pengiriman: string;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_asal_id: number;
+            /**
+             * Format: int64
+             * @description FK -> area
+             */
+            area_asal_id: number | null;
+            pengirim_nama: string | null;
+            pengirim_alamat: string | null;
+            pengirim_telp: string | null;
+            pengirim_hp: string | null;
+            pengirim_email: string | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_tujuan_id: number;
+            /**
+             * Format: int64
+             * @description FK -> area
+             */
+            area_tujuan_id: number | null;
+            is_transit: boolean;
+            penerima_nama: string | null;
+            penerima_alamat: string | null;
+            penerima_telp: string | null;
+            penerima_hp: string | null;
+            penerima_email: string | null;
+            /** Format: int64 */
+            total_koli: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_berat_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_dikenakan_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            tarif_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_wh_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            sub_total: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            diskon: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn: string;
+            is_pph_dipotong: boolean;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pph_jasa: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            grand_total: string;
+            catatan: string | null;
+            /** @enum {string} */
+            sts_pembayaran: "BELUM" | "DITAGIH" | "LUNAS" | "SEBAGIAN";
+            is_void: boolean;
+            /** Format: date */
+            tgl_void: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            void_by: number | null;
+            void_alasan: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly updated_by: number | null;
+            /** @description Baris detail tt_outgoing_barang — hanya ada bila ?include=children */
+            barang?: components["schemas"]["tt_outgoing_barang"][];
+            /** @description Baris detail tt_outgoing_biaya — hanya ada bila ?include=children */
+            biaya?: components["schemas"]["tt_outgoing_biaya"][];
+            /** @description Baris detail tt_outgoing_checklist — hanya ada bila ?include=children */
+            checklist?: components["schemas"]["tt_outgoing_checklist"][];
+            /** @description Baris detail tt_outgoing_warehouse — hanya ada bila ?include=children */
+            warehouse?: components["schemas"]["tt_outgoing_warehouse"][];
+        };
+        tt_outgoing_barang: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> tt_outgoing
+             */
+            tt_outgoing_id: number;
+            /** Format: int64 */
+            line_no: number;
+            /** Format: int64 */
+            jumlah_koli: number;
+            jenis_barang: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            panjang_cm: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            lebar_cm: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            tinggi_cm: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jumlah_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            sc_heavy_persen: string;
+            keterangan: string | null;
+        };
+        tt_outgoing_biaya: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> tt_outgoing
+             */
+            tt_outgoing_id: number;
+            /** @description FK -> biaya_komponen */
+            komponen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            qty: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            tarif: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai_pokok: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai_jual: string;
+        };
+        tt_outgoing_checklist: {
+            /**
+             * Format: int64
+             * @description FK -> tt_outgoing
+             */
+            tt_outgoing_id: number;
+            /** @enum {string} */
+            status: "IN_PROGRESS" | "COMPLETE";
+            is_complete: boolean;
+            /** Format: date */
+            tgl_checklist: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            tgl_update: string | null;
+            keterangan: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            checked_by: number | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            checked_at: string | null;
+        };
+        tt_outgoing_warehouse: {
+            /**
+             * Format: int64
+             * @description FK -> tt_outgoing
+             */
+            tt_outgoing_id: number;
+            /** @enum {string} */
+            status: "IN_PROGRESS" | "BERANGKAT" | "TUNDA" | "GAGAL_BERANGKAT";
+            is_complete: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            tgl_update: string | null;
+            keterangan: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly updated_by: number | null;
+        };
+        tt_incoming: {
+            /** Format: int64 */
+            readonly id: number;
+            no_tt: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> company
+             */
+            company_id: number | null;
+            /** Format: date */
+            tgl_incoming: string;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            is_umum: boolean;
+            penerima_nama: string | null;
+            penerima_alamat: string | null;
+            penerima_telp: string | null;
+            penerima_hp: string | null;
+            penerima_email: string | null;
+            /** @enum {string|null} */
+            jenis_cargo: "GENERAL" | "SPECIFIC" | null;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number | null;
+            /** Format: int64 */
+            jml_smu: number;
+            /** Format: int64 */
+            total_koli: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_berat_kg: string;
+            /** Format: int64 */
+            biaya_admin_qty_smu: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_admin_tarif: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_admin: string;
+            /** Format: int64 */
+            biaya_qty_koli: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_qty_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_tarif_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_dikenakan: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_wh_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_wh: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            handling_charge: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_biaya_print_smu: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_jasa_door: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_jasa_tampung: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_jasa_lain: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn: string;
+            is_pph_dipotong: boolean;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pph: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            grand_total: string;
+            catatan: string | null;
+            /** @enum {string} */
+            sts_pembayaran: "BELUM" | "DITAGIH" | "LUNAS" | "SEBAGIAN";
+            is_void: boolean;
+            /** Format: date */
+            tgl_void: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            void_by: number | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly updated_by: number | null;
+            /** @description Baris detail tt_incoming_smu — hanya ada bila ?include=children */
+            smu?: components["schemas"]["tt_incoming_smu"][];
+        };
+        tt_incoming_smu: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> tt_incoming
+             */
+            tt_incoming_id: number;
+            no_smu: string;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            flight: string | null;
+            pengirim_nama: string | null;
+            pengirim_alamat: string | null;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            /** @enum {string|null} */
+            jenis_cargo: "GENERAL" | "SPECIFIC" | null;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number | null;
+            /** Format: int64 */
+            jumlah_koli: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jumlah_kg: string;
+            print_smu: boolean;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_print_smu: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jasa_door_qty: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jasa_door_tarif: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jasa_tampung_qty: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jasa_tampung_tarif: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jasa_lain_qty: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jasa_lain_tarif: string;
+        };
+        checklist_incoming: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** Format: date */
+            tanggal: string;
+            no_smu: string;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            flight: string | null;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_asal_id: number | null;
+            penerima_nama: string | null;
+            /** @enum {string|null} */
+            jenis_cargo: "GENERAL" | "SPECIFIC" | null;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number | null;
+            /** Format: int64 */
+            jml_koli_manifest: number;
+            /** Format: int64 */
+            jml_koli_fisik: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jml_kg_manifest: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jml_kg_fisik: string;
+            /**
+             * Format: int64
+             * @description FK -> tt_incoming
+             */
+            tt_incoming_id: number | null;
+            sts_tt: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+        };
+        pembayaran_tunai: {
+            /** Format: int64 */
+            readonly id: number;
+            no_nota: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** Format: date */
+            tgl_nota: string;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            /** @enum {string} */
+            cara_pembayaran: "TUNAI" | "DEBIT" | "TRANSFER" | "CEK_GIRO";
+            penerima_pengirim: string | null;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total: string;
+            is_void: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+            /** @description Baris detail pembayaran_tunai_detail — hanya ada bila ?include=children */
+            detail?: components["schemas"]["pembayaran_tunai_detail"][];
+        };
+        pembayaran_tunai_detail: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> pembayaran_tunai
+             */
+            pembayaran_tunai_id: number;
+            /** @enum {string} */
+            arah: "IN" | "OUT";
+            /**
+             * Format: int64
+             * @description FK -> tt_outgoing
+             */
+            tt_outgoing_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> tt_incoming
+             */
+            tt_incoming_id: number | null;
+            /** Format: int64 */
+            jml_koli: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jml_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jml_biaya: string;
+        };
+        penagihan: {
+            /** Format: int64 */
+            readonly id: number;
+            no_penagihan: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> company
+             */
+            company_id: number | null;
+            /** @enum {string} */
+            jenis: "PIUTANG_OUTGOING" | "PIUTANG_SMU" | "PIUTANG_WH_INCOMING" | "PIUTANG_WH_OUTGOING" | "HUTANG_MASKAPAI" | "HUTANG_VENDOR" | "HUTANG_LOADING";
+            /** Format: date */
+            tgl_penagihan: string;
+            /** Format: date */
+            periode_dari: string | null;
+            /** Format: date */
+            periode_sampai: string | null;
+            /** Format: int64 */
+            week: number | null;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> vendor
+             */
+            vendor_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> vendor_ra
+             */
+            vendor_ra_id: number | null;
+            no_invoice: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            sub_total: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pph: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_terbayar: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            lebih_tagih: string;
+            is_void: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+            /** @description Baris detail penagihan_detail — hanya ada bila ?include=children */
+            detail?: components["schemas"]["penagihan_detail"][];
+            /** @description Baris detail penagihan_koreksi — hanya ada bila ?include=children */
+            koreksi?: components["schemas"]["penagihan_koreksi"][];
+        };
+        penagihan_detail: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> penagihan
+             */
+            penagihan_id: number;
+            /**
+             * Format: int64
+             * @description FK -> tt_outgoing
+             */
+            tt_outgoing_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> tt_incoming
+             */
+            tt_incoming_id: number | null;
+            no_smu: string | null;
+            /** Format: date */
+            tgl_smu: string | null;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_asal_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_tujuan_id: number | null;
+            /** Format: int64 */
+            jml_koli: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jml_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_per_koli: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            sub_total: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            diskon: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_jasa: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai: string;
+            is_ditagih: boolean;
+            is_tidak_ditagih: boolean;
+            /** @enum {string|null} */
+            checklist_ra: "BELUM" | "SUDAH" | null;
+            /** @description Baris detail penagihan_detail_biaya — hanya ada bila ?include=children */
+            biaya?: components["schemas"]["penagihan_detail_biaya"][];
+        };
+        penagihan_detail_biaya: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> penagihan_detail
+             */
+            penagihan_detail_id: number;
+            /** @description FK -> biaya_komponen */
+            komponen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            qty: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            tarif: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai: string;
+        };
+        penagihan_koreksi: {
+            /** Format: int64 */
+            readonly id: number;
+            no_koreksi: string;
+            /**
+             * Format: int64
+             * @description FK -> penagihan
+             */
+            penagihan_id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** Format: date */
+            tgl_koreksi: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai_semula: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai_koreksi: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            selisih: string;
+            alasan: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+            /** @description Baris detail penagihan_koreksi_detail — hanya ada bila ?include=children */
+            detail?: components["schemas"]["penagihan_koreksi_detail"][];
+        };
+        penagihan_koreksi_detail: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> penagihan_koreksi
+             */
+            koreksi_id: number;
+            /**
+             * Format: int64
+             * @description FK -> penagihan_detail
+             */
+            penagihan_detail_id: number | null;
+            no_smu: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai_semula: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai_koreksi: string;
+            keterangan: string | null;
+        };
+        pembayaran: {
+            /** Format: int64 */
+            readonly id: number;
+            no_pembayaran: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** @enum {string} */
+            jenis: "PIUTANG" | "HUTANG";
+            /** Format: date */
+            tgl_pembayaran: string;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> vendor
+             */
+            vendor_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> vendor_ra
+             */
+            vendor_ra_id: number | null;
+            /** @enum {string} */
+            cara_pembayaran: "TUNAI" | "DEBIT" | "TRANSFER" | "CEK_GIRO";
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_penyesuaian: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            diskon: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            grand_total: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_sisa: string;
+            is_void: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+            /** @description Baris detail pembayaran_detail — hanya ada bila ?include=children */
+            detail?: components["schemas"]["pembayaran_detail"][];
+            /** @description Baris detail pembayaran_rincian — hanya ada bila ?include=children */
+            rincian?: components["schemas"]["pembayaran_rincian"][];
+        };
+        pembayaran_rincian: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> pembayaran
+             */
+            pembayaran_id: number;
+            /** @enum {string} */
+            cara_pembayaran: "TUNAI" | "DEBIT" | "TRANSFER" | "CEK_GIRO";
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number | null;
+            no_cek_giro: string | null;
+            /** Format: date */
+            tgl_jatuh_tempo: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai: string;
+            keterangan: string | null;
+        };
+        pembayaran_detail: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> pembayaran
+             */
+            pembayaran_id: number;
+            /**
+             * Format: int64
+             * @description FK -> penagihan
+             */
+            penagihan_id: number;
+            /**
+             * Format: int64
+             * @description FK -> penagihan_detail
+             */
+            penagihan_detail_id: number | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai_penagihan: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nilai_pembayaran: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            penyesuaian: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            terbayar: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            sisa: string;
+        };
+        deposit: {
+            /** Format: int64 */
+            readonly id: number;
+            no_bukti: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** @enum {string} */
+            jenis: "KONSUMEN" | "MASKAPAI" | "WAREHOUSE" | "RA";
+            /** @enum {string} */
+            tipe: "DEPOSIT" | "PEMAKAIAN_INCOMING" | "PEMAKAIAN_OUTGOING" | "KOREKSI";
+            /** Format: date */
+            tgl_deposit: string;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> vendor_ra
+             */
+            vendor_ra_id: number | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jumlah: string;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_insentif_id: number | null;
+            ref_no_smu: string | null;
+            /**
+             * Format: int64
+             * @description FK -> tt_outgoing
+             */
+            tt_outgoing_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> tt_incoming
+             */
+            tt_incoming_id: number | null;
+            is_pending: boolean;
+            keterangan: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+        };
+        checklist_maskapai: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** Format: date */
+            tgl_checklist: string | null;
+            no_smu: string;
+            /**
+             * Format: int64
+             * @description FK -> tt_outgoing
+             */
+            tt_outgoing_id: number | null;
+            /** Format: date */
+            tgl_tt: string | null;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number;
+            flight: string | null;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_tujuan_id: number | null;
+            penerima_nama: string | null;
+            /** Format: int64 */
+            jml_koli: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jml_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            harga_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_dok_smu: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ins_premi: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ohc: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ihc: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            thc: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_my: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            fuel_surcharge: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            komisi: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn_komisi: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pph_komisi: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            nta: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total: string;
+            /** @enum {string} */
+            status: "PENDING" | "SUDAH_PROSES";
+            /** Format: date */
+            tgl_proses: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+        };
+        checklist_do: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** @enum {string} */
+            jenis: "INCOMING" | "OUTGOING" | "RA";
+            /** Format: date */
+            tgl_checklist: string;
+            no_smu: string;
+            /** Format: date */
+            tgl_smu: string | null;
+            /**
+             * Format: int64
+             * @description FK -> tt_outgoing
+             */
+            tt_outgoing_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> tt_incoming
+             */
+            tt_incoming_id: number | null;
+            /** Format: date */
+            tgl_tt: string | null;
+            /**
+             * Format: int64
+             * @description FK -> maskapai
+             */
+            maskapai_id: number | null;
+            flight: string | null;
+            /**
+             * Format: int64
+             * @description FK -> konsumen
+             */
+            konsumen_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> vendor_ra
+             */
+            vendor_ra_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_asal_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> kota
+             */
+            kota_tujuan_id: number | null;
+            penerima_nama: string | null;
+            /**
+             * Format: int64
+             * @description FK -> jenis_specific_cargo
+             */
+            jenis_specific_cargo_id: number | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_tt_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            tarif_per_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya: string;
+            /** Format: int64 */
+            jml_koli: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_admin: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_wh_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            surcharge_wh: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            handling_kg: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            handling_tarif: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            handling_charge: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            biaya_print_smu: string;
+            /** Format: int64 */
+            jasa_timbun_hari: number;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            jasa_timbun_biaya: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pjkp2u_qty: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pjkp2u_tarif: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pjkp2u_biaya: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_biaya: string;
+            is_pending: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+        };
+        periode_akuntansi: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** Format: int64 */
+            tahun: number;
+            /** Format: int64 */
+            bulan: number;
+            /** @enum {string} */
+            status: "OPEN" | "CLOSED";
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            closed_at: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            closed_by: number | null;
+        };
+        jurnal: {
+            /** Format: int64 */
+            readonly id: number;
+            no_jurnal: string;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> company
+             */
+            company_id: number | null;
+            /** @enum {string} */
+            tipe: "KAS" | "BANK" | "UMUM" | "OTOMATIS";
+            /** Format: date */
+            tgl_transaksi: string;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_kas_bank_id: number | null;
+            arah: string | null;
+            catatan: string | null;
+            source_type: string | null;
+            /** Format: int64 */
+            source_id: number | null;
+            is_void: boolean;
+            /**
+             * Format: int64
+             * @description FK -> jurnal
+             */
+            reversal_of_id: number | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+            /** @description Baris detail jurnal_detail — hanya ada bila ?include=children */
+            detail?: components["schemas"]["jurnal_detail"][];
+        };
+        jurnal_detail: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> jurnal
+             */
+            jurnal_id: number;
+            /** Format: int64 */
+            line_no: number;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** Format: date */
+            tgl_transaksi: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            debit: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            kredit: string;
+            deskripsi: string | null;
+            reference: string | null;
+        };
+        rekonsiliasi_bank: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_bank_id: number;
+            /** Format: date */
+            tgl_rekonsiliasi: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            saldo_awal: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_debit: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_kredit: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            saldo_akhir: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            total_outstanding: string;
+            /** Format: int64 */
+            jumlah_transaksi: number;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly updated_by: number | null;
+            /** @description Baris detail rekonsiliasi_bank_detail — hanya ada bila ?include=children */
+            detail?: components["schemas"]["rekonsiliasi_bank_detail"][];
+        };
+        rekonsiliasi_bank_detail: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> rekonsiliasi_bank
+             */
+            rekonsiliasi_id: number;
+            /**
+             * Format: int64
+             * @description FK -> jurnal_detail
+             */
+            jurnal_detail_id: number;
+            no_cek_giro: string | null;
+            keterangan: string | null;
+        };
+        default_akun: {
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            kode_setting: string;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number;
+        };
+        default_akun_kas_bank: {
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /** @enum {string} */
+            jenis: "KAS" | "BANK";
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number;
+            /** Format: int64 */
+            urutan: number;
+        };
+        laporan_grup: {
+            /** Format: int64 */
+            readonly id: number;
+            /** @enum {string} */
+            jenis: "NERACA" | "LABA_RUGI";
+            kode_grup: string;
+            nama: string;
+            /** Format: int64 */
+            urutan: number;
+            /** @description Baris detail laporan_grup_akun — hanya ada bila ?include=children */
+            akun?: components["schemas"]["laporan_grup_akun"][];
+        };
+        laporan_grup_akun: {
+            /**
+             * Format: int64
+             * @description FK -> laporan_grup
+             */
+            grup_id: number;
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number;
+            /** Format: int64 */
+            urutan: number;
+        };
+        akun_eliminasi: {
+            /**
+             * Format: int64
+             * @description FK -> akun
+             */
+            akun_id: number;
+            keterangan: string | null;
+        };
+        shift: {
+            /** Format: int64 */
+            readonly id: number;
+            kode: string;
+            nama: string;
+            jam_masuk: string;
+            jam_pulang: string;
+            /** Format: int64 */
+            toleransi_telat_menit: number;
+            lintas_hari: boolean;
+            is_aktif: boolean;
+            /** @description Baris detail shift_roster — hanya ada bila ?include=children */
+            roster?: components["schemas"]["shift_roster"][];
+        };
+        shift_roster: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> employee
+             */
+            employee_id: number;
+            /** Format: date */
+            work_date: string;
+            /**
+             * Format: int64
+             * @description FK -> shift
+             */
+            shift_id: number | null;
+            is_libur: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly created_by: number | null;
+        };
+        attendance: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> employee
+             */
+            employee_id: number;
+            /** Format: date */
+            work_date: string;
+            /**
+             * Format: int64
+             * @description FK -> shift_roster
+             */
+            roster_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> shift
+             */
+            shift_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            check_in_at: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            check_in_lat: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            check_in_lng: string | null;
+            /** Format: int64 */
+            check_in_jarak_m: number | null;
+            check_in_dalam_radius: boolean | null;
+            check_in_foto: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            check_out_at: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            check_out_lat: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            check_out_lng: string | null;
+            /** Format: int64 */
+            check_out_jarak_m: number | null;
+            check_out_dalam_radius: boolean | null;
+            check_out_foto: string | null;
+            /** Format: int64 */
+            menit_telat: number;
+            /** Format: int64 */
+            menit_pulang_cepat: number;
+            /** @enum {string} */
+            status: "HADIR" | "TELAT" | "ALPHA" | "IZIN" | "SAKIT" | "LIBUR" | "DINAS_LUAR";
+            is_mock_location: boolean | null;
+            is_rooted: boolean | null;
+            device_info: string | null;
+            is_manual: boolean;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            manual_by: number | null;
+            manual_alasan: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+        };
+        approval_request: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> employee
+             */
+            employee_id: number;
+            /** @enum {string} */
+            tipe: "IZIN" | "IZIN_TELAT" | "SAKIT" | "DINAS_LUAR";
+            /**
+             * Format: int64
+             * @description FK -> attendance
+             */
+            attendance_id: number | null;
+            /** Format: date */
+            tgl_dari: string;
+            /** Format: date */
+            tgl_sampai: string;
+            alasan: string;
+            lampiran_path: string | null;
+            /** @enum {string} */
+            status: "PENDING" | "APPROVED" | "REJECTED" | "CANCELLED";
+            /**
+             * Format: int64
+             * @description FK -> employee
+             */
+            approver_id: number | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            approved_at: string | null;
+            catatan_approver: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
         };
     };
     responses: never;

@@ -11,11 +11,13 @@ import {
 } from "@tanstack/react-router"
 import {
   ChevronDownIcon,
+  CircleIcon,
   HouseIcon,
   KeyRoundIcon,
   LayoutGridIcon,
   LogOutIcon,
   MapPinIcon,
+  Settings2Icon,
   UserIcon,
   type LucideIcon,
 } from "lucide-react"
@@ -55,6 +57,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
@@ -66,11 +69,54 @@ import {
 } from "@/components/ui/sidebar"
 import { toast } from "@/components/ui/toast"
 import { ApiError, logout } from "@/lib/api"
+import type { components } from "@/lib/api-schema"
+import { RUTE_MENU } from "@/lib/izin"
+
+type RuteMenu = (typeof RUTE_MENU)[keyof typeof RUTE_MENU]
+type MenuRingkas = components["schemas"]["MenuRingkas"]
 
 type ItemMenu = {
-  to: "/$port" | "/$port/katalog"
+  to: "/$port" | "/$port/katalog" | RuteMenu
   judul: string
   ikon: LucideIcon
+}
+
+const IKON_MODUL: Record<string, LucideIcon> = { SYS: Settings2Icon }
+
+function susunMenu(menu: MenuRingkas[]) {
+  const byKode = new Map(menu.map((m) => [m.kode, m]))
+  const grup = new Map<string, { akar: MenuRingkas; item: ItemMenu[] }>()
+  for (const m of [...menu].sort((a, b) => a.urutan - b.urutan)) {
+    const to = (RUTE_MENU as Record<string, RuteMenu | undefined>)[m.kode]
+    if (!to) continue
+    let akar = m
+    while (akar.induk && byKode.has(akar.induk)) akar = byKode.get(akar.induk)!
+    const g = grup.get(akar.kode) ?? { akar, item: [] }
+    g.item.push({
+      to,
+      judul: m.nama,
+      ikon: IKON_MODUL[akar.kode] ?? CircleIcon,
+    })
+    grup.set(akar.kode, g)
+  }
+  return [...grup.values()].sort((a, b) => a.akar.urutan - b.akar.urutan)
+}
+
+function ItemSidebar({ item }: { item: ItemMenu }) {
+  const { port } = useParams({ from: "/$port" })
+  const matchRoute = useMatchRoute()
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        render={<Link to={item.to} params={{ port }} />}
+        isActive={Boolean(matchRoute({ to: item.to, params: { port } }))}
+        tooltip={item.judul}
+      >
+        <item.ikon />
+        <span>{item.judul}</span>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  )
 }
 
 const MENU: ItemMenu[] = [
@@ -93,8 +139,8 @@ const TEMA = [
 ] as const
 
 export function AppShell() {
-  const { port } = useParams({ from: "/$port" })
-  const matchRoute = useMatchRoute()
+  const { me } = useRouteContext({ from: "/$port" })
+  const grupMenu = React.useMemo(() => susunMenu(me.menu), [me.menu])
   const judul = useMatches({
     select: (matches) => matches.flatMap((m) => m.staticData.title ?? []),
   })
@@ -117,22 +163,23 @@ export function AppShell() {
             <SidebarGroupContent>
               <SidebarMenu>
                 {MENU.map((item) => (
-                  <SidebarMenuItem key={item.to}>
-                    <SidebarMenuButton
-                      render={<Link to={item.to} params={{ port }} />}
-                      isActive={Boolean(
-                        matchRoute({ to: item.to, params: { port } })
-                      )}
-                      tooltip={item.judul}
-                    >
-                      <item.ikon />
-                      <span>{item.judul}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
+                  <ItemSidebar key={item.to} item={item} />
                 ))}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
+          {grupMenu.map((g) => (
+            <SidebarGroup key={g.akar.kode}>
+              <SidebarGroupLabel>{g.akar.nama}</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {g.item.map((item) => (
+                    <ItemSidebar key={item.to} item={item} />
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          ))}
         </SidebarContent>
         <SidebarRail />
       </Sidebar>

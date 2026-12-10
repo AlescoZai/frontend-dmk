@@ -15,6 +15,8 @@ import { Route as GantiPasswordRouteImport } from './routes/ganti-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortIndexRouteImport } from './routes/$port/index'
 import { Route as PortKatalogRouteImport } from './routes/$port/katalog'
+import { Route as PortSistemRouteRouteImport } from './routes/$port/sistem/route'
+import { Route as PortSistemKaryawanRouteImport } from './routes/$port/sistem/karyawan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,21 +48,35 @@ const PortKatalogRoute = PortKatalogRouteImport.update({
   path: '/katalog',
   getParentRoute: () => PortRouteRoute,
 } as any)
+const PortSistemRouteRoute = PortSistemRouteRouteImport.update({
+  id: '/sistem',
+  path: '/sistem',
+  getParentRoute: () => PortRouteRoute,
+} as any)
+const PortSistemKaryawanRoute = PortSistemKaryawanRouteImport.update({
+  id: '/karyawan',
+  path: '/karyawan',
+  getParentRoute: () => PortSistemRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$port': typeof PortRouteRouteWithChildren
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
+  '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
+  '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port': typeof PortIndexRoute
+  '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -68,23 +84,41 @@ export interface FileRoutesById {
   '/$port': typeof PortRouteRouteWithChildren
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
+  '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/$port' | '/ganti-password' | '/login' | '/$port/katalog' | '/$port/'
+    | '/'
+    | '/$port'
+    | '/ganti-password'
+    | '/login'
+    | '/$port/sistem'
+    | '/$port/katalog'
+    | '/$port/'
+    | '/$port/sistem/karyawan'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ganti-password' | '/login' | '/$port/katalog' | '/$port'
+  to:
+    | '/'
+    | '/ganti-password'
+    | '/login'
+    | '/$port/sistem'
+    | '/$port/katalog'
+    | '/$port'
+    | '/$port/sistem/karyawan'
   id:
     | '__root__'
     | '/'
     | '/$port'
     | '/ganti-password'
     | '/login'
+    | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
+    | '/$port/sistem/karyawan'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -138,15 +172,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortKatalogRouteImport
       parentRoute: typeof PortRouteRoute
     }
+    '/$port/sistem': {
+      id: '/$port/sistem'
+      path: '/sistem'
+      fullPath: '/$port/sistem'
+      preLoaderRoute: typeof PortSistemRouteRouteImport
+      parentRoute: typeof PortRouteRoute
+    }
+    '/$port/sistem/karyawan': {
+      id: '/$port/sistem/karyawan'
+      path: '/karyawan'
+      fullPath: '/$port/sistem/karyawan'
+      preLoaderRoute: typeof PortSistemKaryawanRouteImport
+      parentRoute: typeof PortSistemRouteRoute
+    }
   }
 }
 
+interface PortSistemRouteRouteChildren {
+  PortSistemKaryawanRoute: typeof PortSistemKaryawanRoute
+}
+
+const PortSistemRouteRouteChildren: PortSistemRouteRouteChildren = {
+  PortSistemKaryawanRoute: PortSistemKaryawanRoute,
+}
+
+const PortSistemRouteRouteWithChildren = PortSistemRouteRoute._addFileChildren(
+  PortSistemRouteRouteChildren,
+)
+
 interface PortRouteRouteChildren {
+  PortSistemRouteRoute: typeof PortSistemRouteRouteWithChildren
   PortKatalogRoute: typeof PortKatalogRoute
   PortIndexRoute: typeof PortIndexRoute
 }
 
 const PortRouteRouteChildren: PortRouteRouteChildren = {
+  PortSistemRouteRoute: PortSistemRouteRouteWithChildren,
   PortKatalogRoute: PortKatalogRoute,
   PortIndexRoute: PortIndexRoute,
 }

@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
-import { api, ApiError, meQuery } from "@/lib/api"
+import { api, meQuery } from "@/lib/api"
+import { terapkanError } from "@/lib/form"
 
 const skema = z
   .object({
@@ -60,19 +61,7 @@ export function FormGantiPassword({
       )
       onBerhasil()
     } catch (e) {
-      if (e instanceof ApiError && e.details?.length) {
-        e.details.forEach((d) =>
-          form.setError(
-            d.field as keyof Isian,
-            { message: d.message },
-            { shouldFocus: true }
-          )
-        )
-        return
-      }
-      form.setError("root", {
-        message: e instanceof ApiError ? e.message : "Terjadi kesalahan.",
-      })
+      terapkanError(form, e)
     }
   }
 

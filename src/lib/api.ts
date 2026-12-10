@@ -5,6 +5,13 @@ import type { components } from "@/lib/api-schema"
 export type Sesi = components["schemas"]["Sesi"]
 export type PenggunaLogin = components["schemas"]["PenggunaLogin"]
 export type DetailError = { field: string; message: string }
+export type Meta = {
+  page: number
+  limit: number
+  total: number
+  totalPages: number
+}
+type Envelope<T> = { data: T; meta?: Meta }
 
 const BASE = import.meta.env.VITE_API_URL as string
 const MUTASI = new Set(["POST", "PUT", "PATCH", "DELETE"])
@@ -37,7 +44,7 @@ async function kirim<T>(
   path: string,
   method: string,
   body?: unknown
-): Promise<T> {
+): Promise<Envelope<T>> {
   const headers: Record<string, string> = { Accept: "application/json" }
   if (body !== undefined) headers["Content-Type"] = "application/json"
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`
@@ -69,15 +76,15 @@ async function kirim<T>(
       e?.details
     )
   }
-  return json.data as T
+  return json as Envelope<T>
 }
 
 function segarkan() {
   menyegarkan ??= (async () => {
     try {
       await navigator.locks.request("dmk-refresh", async () => {
-        const sesi = await kirim<Sesi>("/auth/refresh", "POST")
-        accessToken = sesi.access_token
+        const { data } = await kirim<Sesi>("/auth/refresh", "POST")
+        accessToken = data.access_token
       })
     } catch (e) {
       accessToken = null
@@ -100,10 +107,10 @@ export function pasangLoginUlang(f: () => Promise<void>) {
   }
 }
 
-export async function api<T>(
+async function panggil<T>(
   path: string,
   init: { method?: string; body?: unknown } = {}
-): Promise<T> {
+): Promise<Envelope<T>> {
   const method = init.method ?? "GET"
   if (!accessToken) await segarkan()
   const dipakai = accessToken
@@ -116,10 +123,32 @@ export async function api<T>(
   }
 }
 
+export async function api<T>(
+  path: string,
+  init: { method?: string; body?: unknown } = {}
+): Promise<T> {
+  return (await panggil<T>(path, init)).data
+}
+
+export async function apiDaftar<T>(
+  path: string,
+  params: Record<string, string | number | boolean | undefined>
+) {
+  const qs = new URLSearchParams()
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== "") qs.set(k, String(v))
+  }
+  const { data, meta } = await panggil<T[]>(`${path}?${qs}`)
+  return { data, meta: meta! }
+}
+
 export async function login(username: string, password: string) {
-  const sesi = await kirim<Sesi>("/auth/login", "POST", { username, password })
-  accessToken = sesi.access_token
-  return sesi.user
+  const { data } = await kirim<Sesi>("/auth/login", "POST", {
+    username,
+    password,
+  })
+  accessToken = data.access_token
+  return data.user
 }
 
 export async function logout() {
