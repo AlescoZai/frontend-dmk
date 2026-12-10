@@ -1,0 +1,143 @@
+import { queryOptions } from "@tanstack/react-query"
+
+import type { components } from "@/lib/api-schema"
+
+export type Sesi = components["schemas"]["Sesi"]
+export type PenggunaLogin = components["schemas"]["PenggunaLogin"]
+export type DetailError = { field: string; message: string }
+
+const BASE = import.meta.env.VITE_API_URL as string
+const MUTASI = new Set(["POST", "PUT", "PATCH", "DELETE"])
+const saluran = new BroadcastChannel("dmk-sesi")
+const pendengar = new Set<() => void>()
+
+let accessToken: string | null = null
+let menyegarkan: Promise<void> | null = null
+
+export class ApiError extends Error {
+  status: number
+  code: string
+  details?: DetailError[]
+
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    details?: DetailError[]
+  ) {
+    super(message)
+    this.status = status
+    this.code = code
+    this.details = details
+  }
+}
+
+async function kirim<T>(
+  path: string,
+  method: string,
+  body?: unknown
+): Promise<T> {
+  const headers: Record<string, string> = { Accept: "application/json" }
+  if (body !== undefined) headers["Content-Type"] = "application/json"
+  if (accessToken) headers.Authorization = `Bearer ${accessToken}`
+  if (MUTASI.has(method)) headers["Idempotency-Key"] = crypto.randomUUID()
+
+  let res: Response
+  try {
+    res = await fetch(BASE + path, {
+      method,
+      headers,
+      credentials: "include",
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  } catch {
+    throw new ApiError(
+      0,
+      "NETWORK",
+      "Server tidak dapat dihubungi. Periksa koneksi lalu coba lagi."
+    )
+  }
+
+  const json = await res.json().catch(() => null)
+  if (!res.ok || !json?.success) {
+    const e = json?.error
+    throw new ApiError(
+      res.status,
+      e?.code ?? "UNKNOWN",
+      e?.message ?? "Terjadi kesalahan pada server.",
+      e?.details
+    )
+  }
+  return json.data as T
+}
+
+function segarkan() {
+  menyegarkan ??= navigator.locks
+    .request("dmk-refresh", async () => {
+      const sesi = await kirim<Sesi>("/auth/refresh", "POST")
+      accessToken = sesi.access_token
+    })
+    .catch((e: unknown) => {
+      accessToken = null
+      throw e
+    })
+    .finally(() => {
+      menyegarkan = null
+    })
+  return menyegarkan
+}
+
+export async function api<T>(
+  path: string,
+  init: { method?: string; body?: unknown } = {}
+): Promise<T> {
+  const method = init.method ?? "GET"
+  if (!accessToken) await segarkan()
+  const dipakai = accessToken
+  try {
+    return await kirim<T>(path, method, init.body)
+  } catch (e) {
+    if (!(e instanceof ApiError) || e.code !== "UNAUTHENTICATED") throw e
+    if (accessToken === dipakai) await segarkan()
+    return kirim<T>(path, method, init.body)
+  }
+}
+
+export async function login(username: string, password: string) {
+  const sesi = await kirim<Sesi>("/auth/login", "POST", { username, password })
+  accessToken = sesi.access_token
+  return sesi.user
+}
+
+export async function logout() {
+  await kirim("/auth/logout", "POST")
+  akhiriSesi()
+  saluran.postMessage("logout")
+}
+
+function akhiriSesi() {
+  accessToken = null
+  pendengar.forEach((f) => f())
+}
+
+saluran.onmessage = (e: MessageEvent) => {
+  if (e.data === "logout") akhiriSesi()
+}
+
+export function saatSesiBerakhir(f: () => void) {
+  pendengar.add(f)
+  return () => {
+    pendengar.delete(f)
+  }
+}
+
+export const meQuery = queryOptions({
+  queryKey: ["me"],
+  queryFn: () => api<PenggunaLogin>("/auth/me"),
+  staleTime: Infinity,
+})
+
+export function portSendiri(me: PenggunaLogin) {
+  return (me.port_akses.find((p) => p.id === me.port_id) ?? me.port_akses[0])
+    .inisial
+}

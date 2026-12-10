@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PortRouteRouteImport } from './routes/$port/route'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortIndexRouteImport } from './routes/$port/index'
 import { Route as PortKatalogRouteImport } from './routes/$port/katalog'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const PortRouteRoute = PortRouteRouteImport.update({
   id: '/$port',
   path: '/$port',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortIndexRoute = PortIndexRouteImport.update({
@@ -38,11 +44,13 @@ const PortKatalogRoute = PortKatalogRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$port': typeof PortRouteRouteWithChildren
+  '/login': typeof LoginRoute
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
   '/$port/katalog': typeof PortKatalogRoute
   '/$port': typeof PortIndexRoute
 }
@@ -50,20 +58,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$port': typeof PortRouteRouteWithChildren
+  '/login': typeof LoginRoute
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$port' | '/$port/katalog' | '/$port/'
+  fullPaths: '/' | '/$port' | '/login' | '/$port/katalog' | '/$port/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$port/katalog' | '/$port'
-  id: '__root__' | '/' | '/$port' | '/$port/katalog' | '/$port/'
+  to: '/' | '/login' | '/$port/katalog' | '/$port'
+  id: '__root__' | '/' | '/$port' | '/login' | '/$port/katalog' | '/$port/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PortRouteRoute: typeof PortRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -80,6 +90,13 @@ declare module '@tanstack/react-router' {
       path: '/$port'
       fullPath: '/$port'
       preLoaderRoute: typeof PortRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$port/': {
@@ -116,6 +133,7 @@ const PortRouteRouteWithChildren = PortRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PortRouteRoute: PortRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -5,10 +5,12 @@ import {
   useMatches,
   useMatchRoute,
   useParams,
+  useRouteContext,
 } from "@tanstack/react-router"
 import {
   HouseIcon,
   LayoutGridIcon,
+  LogOutIcon,
   UserIcon,
   type LucideIcon,
 } from "lucide-react"
@@ -26,9 +28,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Separator } from "@/components/ui/separator"
@@ -46,6 +50,8 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { toast } from "@/components/ui/toast"
+import { ApiError, logout } from "@/lib/api"
 
 type ItemMenu = {
   to: "/$port" | "/$port/katalog"
@@ -149,6 +155,16 @@ export function AppShell() {
 
 function MenuPengguna() {
   const { theme, setTheme } = useTheme()
+  const { me } = useRouteContext({ from: "/$port" })
+
+  function keluar() {
+    logout().catch((e: unknown) =>
+      toast.add({
+        title: e instanceof ApiError ? e.message : "Gagal keluar.",
+        type: "error",
+      })
+    )
+  }
 
   return (
     <DropdownMenu>
@@ -156,7 +172,18 @@ function MenuPengguna() {
         <UserIcon />
         <span className="sr-only">Menu pengguna</span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-44">
+      <DropdownMenuContent align="end" className="w-56">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>
+            <span className="block truncate font-medium text-foreground">
+              {me.nama ?? me.username}
+            </span>
+            <span className="block truncate">
+              {me.role?.nama ?? "Tanpa role"}
+            </span>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuLabel>Tema</DropdownMenuLabel>
           <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
@@ -167,6 +194,11 @@ function MenuPengguna() {
             ))}
           </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={keluar}>
+          <LogOutIcon />
+          Keluar
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

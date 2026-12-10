@@ -1,4 +1,9 @@
-import { createRootRoute, Link, Outlet } from "@tanstack/react-router"
+import type { QueryClient } from "@tanstack/react-query"
+import {
+  createRootRouteWithContext,
+  Link,
+  Outlet,
+} from "@tanstack/react-router"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -9,10 +14,12 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 
-export const Route = createRootRoute({
-  component: Outlet,
-  notFoundComponent: HalamanTidakDitemukan,
-})
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+  {
+    component: Outlet,
+    notFoundComponent: HalamanTidakDitemukan,
+  }
+)
 
 function HalamanTidakDitemukan() {
   return (

@@ -8,9 +8,23 @@ import { routeTree } from "./routeTree.gen"
 import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { Toaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { ApiError, saatSesiBerakhir } from "@/lib/api"
 
-const queryClient = new QueryClient()
-const router = createRouter({ routeTree })
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (gagal, e) =>
+        !(e instanceof ApiError && e.status >= 400 && e.status < 500) &&
+        gagal < 2,
+    },
+  },
+})
+const router = createRouter({ routeTree, context: { queryClient } })
+
+saatSesiBerakhir(() => {
+  queryClient.clear()
+  void router.navigate({ to: "/login" })
+})
 
 declare module "@tanstack/react-router" {
   interface Register {
