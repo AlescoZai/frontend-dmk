@@ -1,0 +1,28 @@
+import { Badge } from "@/components/ui/badge"
+
+const NADA = {
+  success: "border-transparent bg-success/10 text-success dark:bg-success/20",
+  warning: "border-transparent bg-warning/10 text-warning dark:bg-warning/20",
+  info: "border-transparent bg-info/10 text-info dark:bg-info/20",
+  destructive:
+    "border-transparent bg-destructive/10 text-destructive dark:bg-destructive/20",
+  muted: "text-muted-foreground",
+}
+
+export const STATUS = {
+  Aktif: "success",
+  Nonaktif: "muted",
+  Terkunci: "warning",
+  "Wajib ganti password": "info",
+  VOID: "destructive",
+} as const satisfies Record<string, keyof typeof NADA>
+
+export type Status = keyof typeof STATUS
+
+export function StatusBadge({ status }: { status: Status }) {
+  return (
+    <Badge variant="outline" className={NADA[STATUS[status]]}>
+      {status}
+    </Badge>
+  )
+}

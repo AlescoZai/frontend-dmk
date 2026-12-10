@@ -10,5 +10,8 @@ function subscribe(onChange: () => void) {
 }
 
 export function useIsMobile() {
-  return React.useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches)
+  return React.useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(QUERY).matches
+  )
 }
