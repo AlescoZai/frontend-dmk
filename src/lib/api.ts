@@ -13,6 +13,7 @@ const pendengar = new Set<() => void>()
 
 let accessToken: string | null = null
 let menyegarkan: Promise<void> | null = null
+let mintaLoginUlang: (() => Promise<void>) | null = null
 
 export class ApiError extends Error {
   status: number
@@ -72,19 +73,31 @@ async function kirim<T>(
 }
 
 function segarkan() {
-  menyegarkan ??= navigator.locks
-    .request("dmk-refresh", async () => {
-      const sesi = await kirim<Sesi>("/auth/refresh", "POST")
-      accessToken = sesi.access_token
-    })
-    .catch((e: unknown) => {
+  menyegarkan ??= (async () => {
+    try {
+      await navigator.locks.request("dmk-refresh", async () => {
+        const sesi = await kirim<Sesi>("/auth/refresh", "POST")
+        accessToken = sesi.access_token
+      })
+    } catch (e) {
       accessToken = null
+      const ulang = mintaLoginUlang
+      if (e instanceof ApiError && e.code === "SESSION_EXPIRED" && ulang) {
+        return ulang()
+      }
       throw e
-    })
-    .finally(() => {
-      menyegarkan = null
-    })
+    }
+  })().finally(() => {
+    menyegarkan = null
+  })
   return menyegarkan
+}
+
+export function pasangLoginUlang(f: () => Promise<void>) {
+  mintaLoginUlang = f
+  return () => {
+    if (mintaLoginUlang === f) mintaLoginUlang = null
+  }
 }
 
 export async function api<T>(
@@ -117,6 +130,7 @@ export async function logout() {
 
 function akhiriSesi() {
   accessToken = null
+  mintaLoginUlang = null
   pendengar.forEach((f) => f())
 }
 

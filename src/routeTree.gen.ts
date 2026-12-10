@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PortRouteRouteImport } from './routes/$port/route'
+import { Route as GantiPasswordRouteImport } from './routes/ganti-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortIndexRouteImport } from './routes/$port/index'
 import { Route as PortKatalogRouteImport } from './routes/$port/katalog'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const PortRouteRoute = PortRouteRouteImport.update({
   id: '/$port',
   path: '/$port',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GantiPasswordRoute = GantiPasswordRouteImport.update({
+  id: '/ganti-password',
+  path: '/ganti-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -44,12 +50,14 @@ const PortKatalogRoute = PortKatalogRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$port': typeof PortRouteRouteWithChildren
+  '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
   '/$port/katalog': typeof PortKatalogRoute
   '/$port': typeof PortIndexRoute
@@ -58,21 +66,31 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$port': typeof PortRouteRouteWithChildren
+  '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$port' | '/login' | '/$port/katalog' | '/$port/'
+  fullPaths:
+    '/' | '/$port' | '/ganti-password' | '/login' | '/$port/katalog' | '/$port/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/$port/katalog' | '/$port'
-  id: '__root__' | '/' | '/$port' | '/login' | '/$port/katalog' | '/$port/'
+  to: '/' | '/ganti-password' | '/login' | '/$port/katalog' | '/$port'
+  id:
+    | '__root__'
+    | '/'
+    | '/$port'
+    | '/ganti-password'
+    | '/login'
+    | '/$port/katalog'
+    | '/$port/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PortRouteRoute: typeof PortRouteRouteWithChildren
+  GantiPasswordRoute: typeof GantiPasswordRoute
   LoginRoute: typeof LoginRoute
 }
 
@@ -90,6 +108,13 @@ declare module '@tanstack/react-router' {
       path: '/$port'
       fullPath: '/$port'
       preLoaderRoute: typeof PortRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ganti-password': {
+      id: '/ganti-password'
+      path: '/ganti-password'
+      fullPath: '/ganti-password'
+      preLoaderRoute: typeof GantiPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -133,6 +158,7 @@ const PortRouteRouteWithChildren = PortRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PortRouteRoute: PortRouteRouteWithChildren,
+  GantiPasswordRoute: GantiPasswordRoute,
   LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport

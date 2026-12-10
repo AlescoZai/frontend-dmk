@@ -11,6 +11,7 @@ export const Route = createFileRoute("/$port")({
     if (!me) {
       throw redirect({ to: "/login", search: { redirect: location.href } })
     }
+    if (me.must_change_password) throw redirect({ to: "/ganti-password" })
     if (!me.port_akses.some((p) => p.inisial === params.port)) {
       throw redirect({ to: "/$port", params: { port: portSendiri(me) } })
     }
