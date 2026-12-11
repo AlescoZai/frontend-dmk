@@ -11,6 +11,11 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
 
 const Combobox = ComboboxPrimitive.Root
@@ -38,15 +43,22 @@ function ComboboxTrigger({
 
 function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
-    <ComboboxPrimitive.Clear
-      data-slot="combobox-clear"
-      aria-label="Kosongkan pilihan"
-      render={<InputGroupButton variant="ghost" size="icon-xs" />}
-      className={cn(className)}
-      {...props}
-    >
-      <XIcon className="pointer-events-none" />
-    </ComboboxPrimitive.Clear>
+    <Tooltip>
+      <ComboboxPrimitive.Clear
+        data-slot="combobox-clear"
+        aria-label="Kosongkan pilihan"
+        render={
+          <TooltipTrigger
+            render={<InputGroupButton variant="ghost" size="icon-xs" />}
+          />
+        }
+        className={cn(className)}
+        {...props}
+      >
+        <XIcon className="pointer-events-none" />
+      </ComboboxPrimitive.Clear>
+      <TooltipContent>Kosongkan pilihan</TooltipContent>
+    </Tooltip>
   )
 }
 

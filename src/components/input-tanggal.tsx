@@ -14,6 +14,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { formatTanggal, uraiTanggal } from "@/lib/format"
 
 const AWAL = new Date(1970, 0)
@@ -67,17 +72,24 @@ export function InputTanggal({
       />
       <InputGroupAddon align="inline-end">
         <Popover open={buka} onOpenChange={setBuka}>
-          <PopoverTrigger
-            render={
-              <InputGroupButton
-                size="icon-xs"
-                aria-label="Pilih tanggal"
-                disabled={disabled}
-              />
-            }
-          >
-            <CalendarIcon />
-          </PopoverTrigger>
+          <Tooltip>
+            <PopoverTrigger
+              render={
+                <TooltipTrigger
+                  render={
+                    <InputGroupButton
+                      size="icon-xs"
+                      aria-label="Pilih tanggal"
+                      disabled={disabled}
+                    />
+                  }
+                />
+              }
+            >
+              <CalendarIcon />
+            </PopoverTrigger>
+            <TooltipContent>Pilih tanggal</TooltipContent>
+          </Tooltip>
           <PopoverContent className="w-auto p-0" align="end">
             <Calendar
               mode="single"

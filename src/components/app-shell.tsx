@@ -68,6 +68,11 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { toast } from "@/components/ui/toast"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { ApiError, logout } from "@/lib/api"
 import type { components } from "@/lib/api-schema"
 import { RUTE_MENU } from "@/lib/izin"
@@ -185,7 +190,10 @@ export function AppShell() {
       </Sidebar>
       <SidebarInset>
         <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
+          <Tooltip>
+            <TooltipTrigger render={<SidebarTrigger className="-ml-1" />} />
+            <TooltipContent side="bottom">Buka/tutup menu</TooltipContent>
+          </Tooltip>
           <Separator
             orientation="vertical"
             className="mr-2 hidden h-4 md:block"
@@ -275,10 +283,17 @@ function MenuPengguna() {
   return (
     <>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon" />}>
-          <UserIcon />
-          <span className="sr-only">Menu pengguna</span>
-        </DropdownMenuTrigger>
+        <Tooltip>
+          <DropdownMenuTrigger
+            render={
+              <TooltipTrigger render={<Button variant="ghost" size="icon" />} />
+            }
+          >
+            <UserIcon />
+            <span className="sr-only">Menu pengguna</span>
+          </DropdownMenuTrigger>
+          <TooltipContent side="bottom">Menu pengguna</TooltipContent>
+        </Tooltip>
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuGroup>
             <DropdownMenuLabel>
