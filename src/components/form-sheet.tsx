@@ -52,7 +52,7 @@ export function FormSheet({
           if (!buka && !menyimpan) mintaTutup()
         }}
       >
-        <SheetContent className="w-full gap-0 sm:max-w-md">
+        <SheetContent className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md">
           <SheetHeader>
             <SheetTitle>{judul}</SheetTitle>
             {deskripsi && <SheetDescription>{deskripsi}</SheetDescription>}

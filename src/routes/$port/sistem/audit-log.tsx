@@ -450,7 +450,7 @@ function DetailAudit({
         if (!b) onTutup()
       }}
     >
-      <SheetContent className="w-full gap-0 sm:max-w-lg">
+      <SheetContent className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-lg">
         <SheetHeader>
           <SheetTitle>
             {KEJADIAN[baris.aksi] ?? baris.aksi}
