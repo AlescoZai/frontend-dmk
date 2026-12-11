@@ -25,7 +25,7 @@ export function ComboboxFK<T extends { id: number }>({
   id: string
   slug: string
   nilai: number | null
-  onUbah: (id: number | null) => void
+  onUbah: (id: number | null, item: T | null) => void
   label: (item: T) => string
   filter?: Record<string, string | number | boolean | undefined>
   placeholder?: string
@@ -66,7 +66,7 @@ export function ComboboxFK<T extends { id: number }>({
       value={terpilih}
       onValueChange={(item) => {
         setPilihan(item)
-        onUbah(item?.id ?? null)
+        onUbah(item?.id ?? null, item)
       }}
       onInputValueChange={setCari}
       filter={null}

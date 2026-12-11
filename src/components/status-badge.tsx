@@ -14,6 +14,10 @@ export const STATUS = {
   Nonaktif: "muted",
   Terkunci: "warning",
   "Wajib ganti password": "info",
+  "Login gagal": "warning",
+  "Login saat terkunci": "warning",
+  "Login akun nonaktif": "warning",
+  "Sesi dipakai ulang": "warning",
   VOID: "destructive",
 } as const satisfies Record<string, keyof typeof NADA>
 

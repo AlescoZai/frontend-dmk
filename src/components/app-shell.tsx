@@ -161,7 +161,7 @@ export function AppShell() {
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupContent>
-              <SidebarMenu>
+              <SidebarMenu className="gap-1">
                 {MENU.map((item) => (
                   <ItemSidebar key={item.to} item={item} />
                 ))}
@@ -172,7 +172,7 @@ export function AppShell() {
             <SidebarGroup key={g.akar.kode}>
               <SidebarGroupLabel>{g.akar.nama}</SidebarGroupLabel>
               <SidebarGroupContent>
-                <SidebarMenu>
+                <SidebarMenu className="gap-1">
                   {g.item.map((item) => (
                     <ItemSidebar key={item.to} item={item} />
                   ))}

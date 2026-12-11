@@ -180,6 +180,15 @@ export const meQuery = queryOptions({
   staleTime: Infinity,
 })
 
+export const daftarRoleQuery = queryOptions({
+  queryKey: ["app_role"],
+  queryFn: () =>
+    apiDaftar<components["schemas"]["app_role"]>("/app-role", {
+      limit: 100,
+      sort: "nama",
+    }),
+})
+
 export function portSendiri(me: PenggunaLogin) {
   return (me.port_akses.find((p) => p.id === me.port_id) ?? me.port_akses[0])
     .inisial

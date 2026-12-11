@@ -16,7 +16,10 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortIndexRouteImport } from './routes/$port/index'
 import { Route as PortKatalogRouteImport } from './routes/$port/katalog'
 import { Route as PortSistemRouteRouteImport } from './routes/$port/sistem/route'
+import { Route as PortSistemAuditLogRouteImport } from './routes/$port/sistem/audit-log'
 import { Route as PortSistemKaryawanRouteImport } from './routes/$port/sistem/karyawan'
+import { Route as PortSistemPenggunaRouteImport } from './routes/$port/sistem/pengguna'
+import { Route as PortSistemRoleRouteImport } from './routes/$port/sistem/role'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,9 +56,24 @@ const PortSistemRouteRoute = PortSistemRouteRouteImport.update({
   path: '/sistem',
   getParentRoute: () => PortRouteRoute,
 } as any)
+const PortSistemAuditLogRoute = PortSistemAuditLogRouteImport.update({
+  id: '/audit-log',
+  path: '/audit-log',
+  getParentRoute: () => PortSistemRouteRoute,
+} as any)
 const PortSistemKaryawanRoute = PortSistemKaryawanRouteImport.update({
   id: '/karyawan',
   path: '/karyawan',
+  getParentRoute: () => PortSistemRouteRoute,
+} as any)
+const PortSistemPenggunaRoute = PortSistemPenggunaRouteImport.update({
+  id: '/pengguna',
+  path: '/pengguna',
+  getParentRoute: () => PortSistemRouteRoute,
+} as any)
+const PortSistemRoleRoute = PortSistemRoleRouteImport.update({
+  id: '/role',
+  path: '/role',
   getParentRoute: () => PortSistemRouteRoute,
 } as any)
 
@@ -67,7 +85,10 @@ export interface FileRoutesByFullPath {
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/sistem/audit-log': typeof PortSistemAuditLogRoute
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
+  '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
+  '/$port/sistem/role': typeof PortSistemRoleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,7 +97,10 @@ export interface FileRoutesByTo {
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port': typeof PortIndexRoute
+  '/$port/sistem/audit-log': typeof PortSistemAuditLogRoute
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
+  '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
+  '/$port/sistem/role': typeof PortSistemRoleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,7 +111,10 @@ export interface FileRoutesById {
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/sistem/audit-log': typeof PortSistemAuditLogRoute
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
+  '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
+  '/$port/sistem/role': typeof PortSistemRoleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -99,7 +126,10 @@ export interface FileRouteTypes {
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
+    | '/$port/sistem/audit-log'
     | '/$port/sistem/karyawan'
+    | '/$port/sistem/pengguna'
+    | '/$port/sistem/role'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -108,7 +138,10 @@ export interface FileRouteTypes {
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port'
+    | '/$port/sistem/audit-log'
     | '/$port/sistem/karyawan'
+    | '/$port/sistem/pengguna'
+    | '/$port/sistem/role'
   id:
     | '__root__'
     | '/'
@@ -118,7 +151,10 @@ export interface FileRouteTypes {
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
+    | '/$port/sistem/audit-log'
     | '/$port/sistem/karyawan'
+    | '/$port/sistem/pengguna'
+    | '/$port/sistem/role'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -179,6 +215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortSistemRouteRouteImport
       parentRoute: typeof PortRouteRoute
     }
+    '/$port/sistem/audit-log': {
+      id: '/$port/sistem/audit-log'
+      path: '/audit-log'
+      fullPath: '/$port/sistem/audit-log'
+      preLoaderRoute: typeof PortSistemAuditLogRouteImport
+      parentRoute: typeof PortSistemRouteRoute
+    }
     '/$port/sistem/karyawan': {
       id: '/$port/sistem/karyawan'
       path: '/karyawan'
@@ -186,15 +229,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortSistemKaryawanRouteImport
       parentRoute: typeof PortSistemRouteRoute
     }
+    '/$port/sistem/pengguna': {
+      id: '/$port/sistem/pengguna'
+      path: '/pengguna'
+      fullPath: '/$port/sistem/pengguna'
+      preLoaderRoute: typeof PortSistemPenggunaRouteImport
+      parentRoute: typeof PortSistemRouteRoute
+    }
+    '/$port/sistem/role': {
+      id: '/$port/sistem/role'
+      path: '/role'
+      fullPath: '/$port/sistem/role'
+      preLoaderRoute: typeof PortSistemRoleRouteImport
+      parentRoute: typeof PortSistemRouteRoute
+    }
   }
 }
 
 interface PortSistemRouteRouteChildren {
+  PortSistemAuditLogRoute: typeof PortSistemAuditLogRoute
   PortSistemKaryawanRoute: typeof PortSistemKaryawanRoute
+  PortSistemPenggunaRoute: typeof PortSistemPenggunaRoute
+  PortSistemRoleRoute: typeof PortSistemRoleRoute
 }
 
 const PortSistemRouteRouteChildren: PortSistemRouteRouteChildren = {
+  PortSistemAuditLogRoute: PortSistemAuditLogRoute,
   PortSistemKaryawanRoute: PortSistemKaryawanRoute,
+  PortSistemPenggunaRoute: PortSistemPenggunaRoute,
+  PortSistemRoleRoute: PortSistemRoleRoute,
 }
 
 const PortSistemRouteRouteWithChildren = PortSistemRouteRoute._addFileChildren(

@@ -45,6 +45,22 @@ export function kolomUntuk<T extends RowData>() {
 
 export type Urut = { sort: string; order: "asc" | "desc" }
 
+export function GagalMuat({ onCobaLagi }: { onCobaLagi: () => void }) {
+  return (
+    <Empty className="border">
+      <EmptyHeader>
+        <EmptyTitle>Gagal memuat data</EmptyTitle>
+        <EmptyDescription>Periksa koneksi lalu coba lagi.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" onClick={onCobaLagi}>
+          Coba lagi
+        </Button>
+      </EmptyContent>
+    </Empty>
+  )
+}
+
 export function TabelData<T extends RowData>({
   kolom,
   data,
@@ -73,21 +89,7 @@ export function TabelData<T extends RowData>({
   })
   const jumlahKolom = table.getAllLeafColumns().length
 
-  if (status === "error") {
-    return (
-      <Empty className="border">
-        <EmptyHeader>
-          <EmptyTitle>Gagal memuat data</EmptyTitle>
-          <EmptyDescription>Periksa koneksi lalu coba lagi.</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button variant="outline" onClick={onCobaLagi}>
-            Coba lagi
-          </Button>
-        </EmptyContent>
-      </Empty>
-    )
-  }
+  if (status === "error") return <GagalMuat onCobaLagi={onCobaLagi} />
   if (status === "success" && data?.length === 0) return kosong
 
   return (

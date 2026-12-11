@@ -373,7 +373,7 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description { pengguna, password_sementara } */
+                /** @description Pengguna baru + password sementara */
                 201: {
                     headers: {
                         [name: string]: unknown;
@@ -381,9 +381,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["PenggunaBaru"];
+                            requestId: string;
                         };
                     };
                 };
@@ -460,9 +460,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["Pengguna"];
+                            requestId: string;
                         };
                     };
                 };
@@ -492,7 +492,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description { password_sementara } */
+                /** @description Password sementara baru */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -500,9 +500,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["PasswordSementara"];
+                            requestId: string;
                         };
                     };
                 };
@@ -593,7 +593,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Daftar kejadian terbaru dulu: kategori, aksi, user_id (pelaku), tabel, record_id, sebelum, sesudah, request_id, ip */
+                /** @description Daftar kejadian, terbaru dulu */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -601,9 +601,15 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["AuditLog"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
+                            };
+                            requestId: string;
                         };
                     };
                 };
@@ -655,7 +661,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description { role, menu: [{ kode, nama, induk, modul, urutan, aksi: [{ kode, nama, diizinkan }] }] } */
+                /** @description Matriks role */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -663,8 +669,27 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["MatriksHakAkses"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Role tidak ditemukan */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
                             success?: boolean;
-                            data?: Record<string, never>;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
                             requestId?: string;
                         };
                     };
@@ -716,7 +741,7 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description { role, jumlah_izin } */
+                /** @description Izin tersimpan */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -724,9 +749,9 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @example true */
-                            success?: boolean;
-                            data?: Record<string, never>;
-                            requestId?: string;
+                            success: boolean;
+                            data: components["schemas"]["HasilSimpanIzin"];
+                            requestId: string;
                         };
                     };
                 };
@@ -18843,6 +18868,130 @@ export interface components {
              */
             expires_in: number;
             user: components["schemas"]["PenggunaLogin"];
+        };
+        RoleRingkas: {
+            id: number;
+            /** @example ADMIN */
+            kode: string;
+            nama: string;
+            is_aktif: boolean;
+        };
+        AksiMatriks: {
+            /** @example VIEW */
+            kode: string;
+            nama: string;
+            diizinkan: boolean;
+        };
+        MatriksHakAkses: {
+            role: components["schemas"]["RoleRingkas"];
+            /** @description Semua menu urut `urutan`; menu grup punya `aksi` kosong */
+            menu: components["schemas"]["MenuMatriks"][];
+        };
+        Pengguna: {
+            /** Format: int64 */
+            readonly id: number;
+            /**
+             * Format: int64
+             * @description FK -> employee
+             */
+            employee_id: number | null;
+            /**
+             * Format: int64
+             * @description FK -> app_role
+             */
+            role_id: number | null;
+            username: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly password_changed_at: string | null;
+            must_change_password: boolean;
+            /** Format: int64 */
+            readonly failed_login_count: number;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly locked_until: string | null;
+            /**
+             * Format: int64
+             * @description FK -> port
+             */
+            port_id: number;
+            is_head_office: boolean;
+            is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly last_login_at: string | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly created_at: string;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /** @description id port tambahan di luar port sendiri */
+            port_akses: number[];
+        };
+        HasilSimpanIzin: {
+            role: components["schemas"]["RoleRingkas"];
+            jumlah_izin: number;
+        };
+        PasswordSementara: {
+            /** @description Ditampilkan sekali; tidak bisa diambil lagi */
+            password_sementara: string;
+        };
+        PenggunaBaru: {
+            pengguna: components["schemas"]["Pengguna"];
+            /** @description Ditampilkan sekali; tidak bisa diambil lagi */
+            password_sementara: string;
+        };
+        AuditLog: {
+            id: number;
+            /**
+             * @description UTC dengan milidetik, format YYYY-MM-DD HH:mm:ss.SSS
+             * @example 2026-12-11 03:04:05.678
+             */
+            waktu: string;
+            /** @enum {string} */
+            kategori: "DATA" | "AUTH";
+            /**
+             * @description TAMBAH, UBAH, HAPUS, LOGIN, LOGIN_GAGAL, LOGIN_TERKUNCI, LOGIN_NONAKTIF, LOGOUT, REFRESH_DIPAKAI_ULANG, GANTI_PASSWORD, RESET_PASSWORD
+             * @example UBAH
+             */
+            aksi: string;
+            /** @description Pelaku */
+            user_id: number | null;
+            /** @description Username pelaku saat kejadian */
+            username: string | null;
+            port_id: number | null;
+            tabel: string | null;
+            /** @description Target; PK komposit digabung koma */
+            record_id: string | null;
+            /** @description Snapshot JSON sebelum perubahan (objek, atau daftar untuk role_permission) */
+            sebelum: unknown;
+            /** @description Snapshot JSON sesudah perubahan */
+            sesudah: unknown;
+            request_id: string | null;
+            ip: string | null;
+        };
+        MenuMatriks: {
+            /** @example SYS.PENGGUNA */
+            kode: string;
+            /** @example Pengguna */
+            nama: string;
+            /** @example SYS */
+            induk: string | null;
+            /** @example sistem */
+            modul: string;
+            urutan: number;
+            aksi: components["schemas"]["AksiMatriks"][];
         };
         kota: {
             /** Format: int64 */
