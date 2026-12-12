@@ -29,6 +29,8 @@ import { Route as PortSistemAuditLogRouteImport } from './routes/$port/sistem/au
 import { Route as PortSistemKaryawanRouteImport } from './routes/$port/sistem/karyawan'
 import { Route as PortSistemPenggunaRouteImport } from './routes/$port/sistem/pengguna'
 import { Route as PortSistemRoleRouteImport } from './routes/$port/sistem/role'
+import { Route as PortMasterDataKonsumenIndexRouteImport } from './routes/$port/master-data/konsumen/index'
+import { Route as PortMasterDataKonsumenIdRouteImport } from './routes/$port/master-data/konsumen/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -132,6 +134,18 @@ const PortSistemRoleRoute = PortSistemRoleRouteImport.update({
   path: '/role',
   getParentRoute: () => PortSistemRouteRoute,
 } as any)
+const PortMasterDataKonsumenIndexRoute =
+  PortMasterDataKonsumenIndexRouteImport.update({
+    id: '/konsumen/',
+    path: '/konsumen/',
+    getParentRoute: () => PortMasterDataRouteRoute,
+  } as any)
+const PortMasterDataKonsumenIdRoute =
+  PortMasterDataKonsumenIdRouteImport.update({
+    id: '/konsumen/$id',
+    path: '/konsumen/$id',
+    getParentRoute: () => PortMasterDataRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -154,6 +168,8 @@ export interface FileRoutesByFullPath {
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
   '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
   '/$port/sistem/role': typeof PortSistemRoleRoute
+  '/$port/master-data/konsumen/$id': typeof PortMasterDataKonsumenIdRoute
+  '/$port/master-data/konsumen/': typeof PortMasterDataKonsumenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -175,6 +191,8 @@ export interface FileRoutesByTo {
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
   '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
   '/$port/sistem/role': typeof PortSistemRoleRoute
+  '/$port/master-data/konsumen/$id': typeof PortMasterDataKonsumenIdRoute
+  '/$port/master-data/konsumen': typeof PortMasterDataKonsumenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -198,6 +216,8 @@ export interface FileRoutesById {
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
   '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
   '/$port/sistem/role': typeof PortSistemRoleRoute
+  '/$port/master-data/konsumen/$id': typeof PortMasterDataKonsumenIdRoute
+  '/$port/master-data/konsumen/': typeof PortMasterDataKonsumenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -222,6 +242,8 @@ export interface FileRouteTypes {
     | '/$port/sistem/karyawan'
     | '/$port/sistem/pengguna'
     | '/$port/sistem/role'
+    | '/$port/master-data/konsumen/$id'
+    | '/$port/master-data/konsumen/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -243,6 +265,8 @@ export interface FileRouteTypes {
     | '/$port/sistem/karyawan'
     | '/$port/sistem/pengguna'
     | '/$port/sistem/role'
+    | '/$port/master-data/konsumen/$id'
+    | '/$port/master-data/konsumen'
   id:
     | '__root__'
     | '/'
@@ -265,6 +289,8 @@ export interface FileRouteTypes {
     | '/$port/sistem/karyawan'
     | '/$port/sistem/pengguna'
     | '/$port/sistem/role'
+    | '/$port/master-data/konsumen/$id'
+    | '/$port/master-data/konsumen/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -416,6 +442,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortSistemRoleRouteImport
       parentRoute: typeof PortSistemRouteRoute
     }
+    '/$port/master-data/konsumen/': {
+      id: '/$port/master-data/konsumen/'
+      path: '/konsumen'
+      fullPath: '/$port/master-data/konsumen/'
+      preLoaderRoute: typeof PortMasterDataKonsumenIndexRouteImport
+      parentRoute: typeof PortMasterDataRouteRoute
+    }
+    '/$port/master-data/konsumen/$id': {
+      id: '/$port/master-data/konsumen/$id'
+      path: '/konsumen/$id'
+      fullPath: '/$port/master-data/konsumen/$id'
+      preLoaderRoute: typeof PortMasterDataKonsumenIdRouteImport
+      parentRoute: typeof PortMasterDataRouteRoute
+    }
   }
 }
 
@@ -428,6 +468,8 @@ interface PortMasterDataRouteRouteChildren {
   PortMasterDataPortRoute: typeof PortMasterDataPortRoute
   PortMasterDataVendorRoute: typeof PortMasterDataVendorRoute
   PortMasterDataVendorRaRoute: typeof PortMasterDataVendorRaRoute
+  PortMasterDataKonsumenIdRoute: typeof PortMasterDataKonsumenIdRoute
+  PortMasterDataKonsumenIndexRoute: typeof PortMasterDataKonsumenIndexRoute
 }
 
 const PortMasterDataRouteRouteChildren: PortMasterDataRouteRouteChildren = {
@@ -439,6 +481,8 @@ const PortMasterDataRouteRouteChildren: PortMasterDataRouteRouteChildren = {
   PortMasterDataPortRoute: PortMasterDataPortRoute,
   PortMasterDataVendorRoute: PortMasterDataVendorRoute,
   PortMasterDataVendorRaRoute: PortMasterDataVendorRaRoute,
+  PortMasterDataKonsumenIdRoute: PortMasterDataKonsumenIdRoute,
+  PortMasterDataKonsumenIndexRoute: PortMasterDataKonsumenIndexRoute,
 }
 
 const PortMasterDataRouteRouteWithChildren =

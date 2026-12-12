@@ -1,6 +1,7 @@
 import { useRouteContext } from "@tanstack/react-router"
 
 export const RUTE_MENU = {
+  "MD.KONSUMEN": "/$port/master-data/konsumen",
   "MD.VENDOR": "/$port/master-data/vendor",
   "MD.VENDOR_RA": "/$port/master-data/vendor-ra",
   "MD.KOTA": "/$port/master-data/kota",

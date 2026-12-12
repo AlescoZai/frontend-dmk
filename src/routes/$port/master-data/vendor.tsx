@@ -4,6 +4,7 @@ import {
   HalamanMaster,
   ISIAN_ALAMAT,
   ISIAN_KONTAK,
+  PPN_KATEGORI,
   StatusAktif,
   strip,
   type KonfigMaster,
@@ -14,11 +15,6 @@ import type { components } from "@/lib/api-schema"
 
 type Vendor = components["schemas"]["vendor"]
 const kolom = kolomUntuk<Vendor>()
-const PPN_KATEGORI = [
-  { value: "TIDAK_ADA", label: "Tidak Ada" },
-  { value: "BESARAN_TERTENTU", label: "1 / 1.1%" },
-  { value: "UMUM", label: "10 / 11%" },
-]
 
 const URUT = ["kode", "nama"]
 

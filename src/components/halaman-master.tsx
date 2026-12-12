@@ -20,6 +20,7 @@ import { z } from "zod"
 import { ComboboxFK } from "@/components/combobox-fk"
 import { FormSheet } from "@/components/form-sheet"
 import { HalamanList, TanpaAkses } from "@/components/halaman-list"
+import { InputAngka } from "@/components/input-angka"
 import { Isian } from "@/components/isian"
 import { Konfirmasi } from "@/components/konfirmasi"
 import { StatusBadge } from "@/components/status-badge"
@@ -58,7 +59,12 @@ type Dasar = { nama: string; label: string; petunjuk?: string; wajib?: boolean }
 export type IsianMaster = Dasar &
   (
     | { jenis: "kode-otomatis" }
-    | { jenis: "teks"; maks: number; tipe?: "email" | "tel" }
+    | {
+        jenis: "teks"
+        maks: number
+        tipe?: "email" | "tel"
+        saran?: string[]
+      }
     | { jenis: "teks-panjang" }
     | { jenis: "pilihan"; opsi: Opsi[]; bawaan: string | number }
     | {
@@ -69,6 +75,7 @@ export type IsianMaster = Dasar &
       }
     | { jenis: "ya-tidak"; bawaan?: boolean }
     | { jenis: "port-aktif" }
+    | { jenis: "angka"; persen?: boolean }
   )
 
 export type KonfigMaster<T extends Rekam> = {
@@ -110,7 +117,7 @@ export function StatusAktif({ aktif }: { aktif: unknown }) {
   return <StatusBadge status={aktif ? "Aktif" : "Nonaktif"} />
 }
 
-function skemaDari(isian: IsianMaster[]) {
+export function skemaDari(isian: IsianMaster[]) {
   const bentuk: Record<string, z.ZodType> = {
     updated_at: z.string().nullable(),
   }
@@ -141,12 +148,22 @@ function skemaDari(isian: IsianMaster[]) {
       bentuk[i.nama] = z.boolean()
     } else if (i.jenis === "port-aktif") {
       bentuk[i.nama] = z.number()
+    } else if (i.jenis === "angka") {
+      bentuk[i.nama] = z
+        .string()
+        .nullable()
+        .transform((v) => v ?? "0")
+        .refine((v) => !i.persen || Number(v) <= 100, "Maksimal 100")
     }
   }
   return z.object(bentuk)
 }
 
-function nilaiAwal(isian: IsianMaster[], r: Baris | null, portId: number) {
+export function nilaiAwal(
+  isian: IsianMaster[],
+  r: Baris | null,
+  portId: number
+) {
   const v: Record<string, unknown> = { updated_at: r?.updated_at ?? null }
   for (const i of isian) {
     const lama = r?.[i.nama]
@@ -155,33 +172,31 @@ function nilaiAwal(isian: IsianMaster[], r: Baris | null, portId: number) {
     else if (i.jenis === "fk") v[i.nama] = lama ?? null
     else if (i.jenis === "ya-tidak") v[i.nama] = lama ?? i.bawaan ?? true
     else if (i.jenis === "port-aktif") v[i.nama] = lama ?? portId
+    else if (i.jenis === "angka") v[i.nama] = lama ?? "0"
   }
   return v
 }
 
-export function HalamanMaster<T extends Rekam>({
-  cfg,
-  cari,
-  onCari,
-}: {
+type PropsDaftar<T extends Rekam> = {
   cfg: KonfigMaster<T>
   cari: CariMaster
   onCari: (ubah: Partial<CariMaster>) => void
-}) {
+  onBuka?: (rekam: T | "baru") => void
+}
+
+export function HalamanMaster<T extends Rekam>(props: PropsDaftar<T>) {
   const bisa = useIzin()
-  if (!bisa(cfg.menu, "VIEW")) return <TanpaAkses nama={cfg.judul} />
-  return <DaftarMaster cfg={cfg} cari={cari} onCari={onCari} />
+  if (!bisa(props.cfg.menu, "VIEW"))
+    return <TanpaAkses nama={props.cfg.judul} />
+  return <DaftarMaster {...props} />
 }
 
 function DaftarMaster<T extends Rekam>({
   cfg,
   cari,
   onCari,
-}: {
-  cfg: KonfigMaster<T>
-  cari: CariMaster
-  onCari: (ubah: Partial<CariMaster>) => void
-}) {
+  onBuka,
+}: PropsDaftar<T>) {
   const bisa = useIzin()
   const { me } = useRouteContext({ from: "/$port" })
   const { port } = useParams({ from: "/$port" })
@@ -204,7 +219,7 @@ function DaftarMaster<T extends Rekam>({
   })
 
   const tambah = bisa(cfg.menu, "ADD") && (
-    <Button onClick={() => setBuka("baru")}>
+    <Button onClick={() => (onBuka ?? setBuka)("baru")}>
       <PlusIcon />
       Tambah {cfg.nama}
     </Button>
@@ -236,7 +251,7 @@ function DaftarMaster<T extends Rekam>({
             page: undefined,
           })
         }
-        onBaris={setBuka}
+        onBaris={onBuka ?? setBuka}
         kosong={
           <Empty className="border">
             <EmptyHeader>
@@ -401,7 +416,7 @@ function FormMaster<T extends Rekam>({
   )
 }
 
-function Bidang({
+export function Bidang({
   isian: i,
   form,
   rekam,
@@ -455,11 +470,39 @@ function Bidang({
     kendali = <Input id={id} disabled value={`${p?.inisial} — ${p?.nama}`} />
   } else if (i.jenis === "teks") {
     kendali = (
-      <Input
-        id={id}
-        type={i.tipe ?? "text"}
-        aria-invalid={Boolean(galat)}
-        {...form.register(i.nama)}
+      <>
+        <Input
+          id={id}
+          type={i.tipe ?? "text"}
+          list={i.saran && `${id}-saran`}
+          autoComplete={i.saran && "off"}
+          aria-invalid={Boolean(galat)}
+          {...form.register(i.nama)}
+        />
+        {i.saran && (
+          <datalist id={`${id}-saran`}>
+            {i.saran.map((v) => (
+              <option key={v} value={v} />
+            ))}
+          </datalist>
+        )}
+      </>
+    )
+  } else if (i.jenis === "angka") {
+    kendali = (
+      <Controller
+        control={form.control}
+        name={i.nama}
+        render={({ field }) => (
+          <InputAngka
+            id={id}
+            value={field.value as string | null}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            invalid={Boolean(galat)}
+            disabled={!bisaSimpan}
+          />
+        )}
       />
     )
   } else if (i.jenis === "teks-panjang") {
@@ -546,4 +589,10 @@ export const ISIAN_ALAMAT: IsianMaster[] = [
     wajib: true,
     petunjuk: "Nama kota alamat (bukan kode rute)",
   },
+]
+
+export const PPN_KATEGORI = [
+  { value: "TIDAK_ADA", label: "Tidak Ada" },
+  { value: "BESARAN_TERTENTU", label: "1 / 1.1%" },
+  { value: "UMUM", label: "10 / 11%" },
 ]
