@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import {
   HalamanMaster,
   StatusAktif,
+  TIPE_DEPOSIT,
   strip,
   YA_TIDAK,
   type KonfigMaster,
@@ -13,11 +14,6 @@ import type { components } from "@/lib/api-schema"
 
 type GroupMaskapai = components["schemas"]["group_maskapai"]
 const kolom = kolomUntuk<GroupMaskapai>()
-const TIPE_DEPOSIT = [
-  { value: "TANPA_DEPOSIT", label: "Tanpa Deposit" },
-  { value: "DEPOSIT_CHECKLIST", label: "Deposit Checklist" },
-  { value: "DEPOSIT_PENAGIHAN", label: "Deposit Penagihan" },
-]
 
 const URUT = ["kode", "nama"]
 

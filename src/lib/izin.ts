@@ -9,6 +9,7 @@ export const RUTE_MENU = {
   "MD.PORT": "/$port/master-data/port",
   "MD.JENIS_SPECIFIC_CARGO": "/$port/master-data/jenis-specific-cargo",
   "MD.GROUP_MASKAPAI": "/$port/master-data/group-maskapai",
+  "MD.MASKAPAI": "/$port/master-data/maskapai",
   "MD.AKUN": "/$port/master-data/akun",
   "SYS.PENGGUNA": "/$port/sistem/pengguna",
   "SYS.ROLE": "/$port/sistem/role",

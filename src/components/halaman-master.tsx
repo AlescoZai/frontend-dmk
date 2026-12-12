@@ -75,7 +75,7 @@ export type IsianMaster = Dasar &
       }
     | { jenis: "ya-tidak"; bawaan?: boolean }
     | { jenis: "port-aktif" }
-    | { jenis: "angka"; persen?: boolean }
+    | { jenis: "angka"; persen?: boolean; desimal?: number }
   )
 
 export type KonfigMaster<T extends Rekam> = {
@@ -499,6 +499,7 @@ export function Bidang({
             value={field.value as string | null}
             onChange={field.onChange}
             onBlur={field.onBlur}
+            desimal={i.desimal}
             invalid={Boolean(galat)}
             disabled={!bisaSimpan}
           />
@@ -595,4 +596,10 @@ export const PPN_KATEGORI = [
   { value: "TIDAK_ADA", label: "Tidak Ada" },
   { value: "BESARAN_TERTENTU", label: "1 / 1.1%" },
   { value: "UMUM", label: "10 / 11%" },
+]
+
+export const TIPE_DEPOSIT = [
+  { value: "TANPA_DEPOSIT", label: "Tanpa Deposit" },
+  { value: "DEPOSIT_CHECKLIST", label: "Deposit Checklist" },
+  { value: "DEPOSIT_PENAGIHAN", label: "Deposit Penagihan" },
 ]
