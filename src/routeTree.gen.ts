@@ -16,6 +16,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortIndexRouteImport } from './routes/$port/index'
 import { Route as PortKatalogRouteImport } from './routes/$port/katalog'
 import { Route as PortMasterDataRouteRouteImport } from './routes/$port/master-data/route'
+import { Route as PortRatesRouteRouteImport } from './routes/$port/rates/route'
 import { Route as PortSistemRouteRouteImport } from './routes/$port/sistem/route'
 import { Route as PortMasterDataAkunRouteImport } from './routes/$port/master-data/akun'
 import { Route as PortMasterDataAreaRouteImport } from './routes/$port/master-data/area'
@@ -25,6 +26,9 @@ import { Route as PortMasterDataKotaRouteImport } from './routes/$port/master-da
 import { Route as PortMasterDataPortRouteImport } from './routes/$port/master-data/port'
 import { Route as PortMasterDataVendorRouteImport } from './routes/$port/master-data/vendor'
 import { Route as PortMasterDataVendorRaRouteImport } from './routes/$port/master-data/vendor-ra'
+import { Route as PortRatesDoorAmbilRouteImport } from './routes/$port/rates/door-ambil'
+import { Route as PortRatesDoorKirimRouteImport } from './routes/$port/rates/door-kirim'
+import { Route as PortRatesRaJualRouteImport } from './routes/$port/rates/ra-jual'
 import { Route as PortSistemAuditLogRouteImport } from './routes/$port/sistem/audit-log'
 import { Route as PortSistemKaryawanRouteImport } from './routes/$port/sistem/karyawan'
 import { Route as PortSistemPenggunaRouteImport } from './routes/$port/sistem/pengguna'
@@ -67,6 +71,11 @@ const PortKatalogRoute = PortKatalogRouteImport.update({
 const PortMasterDataRouteRoute = PortMasterDataRouteRouteImport.update({
   id: '/master-data',
   path: '/master-data',
+  getParentRoute: () => PortRouteRoute,
+} as any)
+const PortRatesRouteRoute = PortRatesRouteRouteImport.update({
+  id: '/rates',
+  path: '/rates',
   getParentRoute: () => PortRouteRoute,
 } as any)
 const PortSistemRouteRoute = PortSistemRouteRouteImport.update({
@@ -115,6 +124,21 @@ const PortMasterDataVendorRaRoute = PortMasterDataVendorRaRouteImport.update({
   id: '/vendor-ra',
   path: '/vendor-ra',
   getParentRoute: () => PortMasterDataRouteRoute,
+} as any)
+const PortRatesDoorAmbilRoute = PortRatesDoorAmbilRouteImport.update({
+  id: '/door-ambil',
+  path: '/door-ambil',
+  getParentRoute: () => PortRatesRouteRoute,
+} as any)
+const PortRatesDoorKirimRoute = PortRatesDoorKirimRouteImport.update({
+  id: '/door-kirim',
+  path: '/door-kirim',
+  getParentRoute: () => PortRatesRouteRoute,
+} as any)
+const PortRatesRaJualRoute = PortRatesRaJualRouteImport.update({
+  id: '/ra-jual',
+  path: '/ra-jual',
+  getParentRoute: () => PortRatesRouteRoute,
 } as any)
 const PortSistemAuditLogRoute = PortSistemAuditLogRouteImport.update({
   id: '/audit-log',
@@ -167,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
+  '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
@@ -178,6 +203,9 @@ export interface FileRoutesByFullPath {
   '/$port/master-data/port': typeof PortMasterDataPortRoute
   '/$port/master-data/vendor': typeof PortMasterDataVendorRoute
   '/$port/master-data/vendor-ra': typeof PortMasterDataVendorRaRoute
+  '/$port/rates/door-ambil': typeof PortRatesDoorAmbilRoute
+  '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
+  '/$port/rates/ra-jual': typeof PortRatesRaJualRoute
   '/$port/sistem/audit-log': typeof PortSistemAuditLogRoute
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
   '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
@@ -192,6 +220,7 @@ export interface FileRoutesByTo {
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
+  '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port': typeof PortIndexRoute
@@ -203,6 +232,9 @@ export interface FileRoutesByTo {
   '/$port/master-data/port': typeof PortMasterDataPortRoute
   '/$port/master-data/vendor': typeof PortMasterDataVendorRoute
   '/$port/master-data/vendor-ra': typeof PortMasterDataVendorRaRoute
+  '/$port/rates/door-ambil': typeof PortRatesDoorAmbilRoute
+  '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
+  '/$port/rates/ra-jual': typeof PortRatesRaJualRoute
   '/$port/sistem/audit-log': typeof PortSistemAuditLogRoute
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
   '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
@@ -219,6 +251,7 @@ export interface FileRoutesById {
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
+  '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
@@ -230,6 +263,9 @@ export interface FileRoutesById {
   '/$port/master-data/port': typeof PortMasterDataPortRoute
   '/$port/master-data/vendor': typeof PortMasterDataVendorRoute
   '/$port/master-data/vendor-ra': typeof PortMasterDataVendorRaRoute
+  '/$port/rates/door-ambil': typeof PortRatesDoorAmbilRoute
+  '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
+  '/$port/rates/ra-jual': typeof PortRatesRaJualRoute
   '/$port/sistem/audit-log': typeof PortSistemAuditLogRoute
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
   '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
@@ -247,6 +283,7 @@ export interface FileRouteTypes {
     | '/ganti-password'
     | '/login'
     | '/$port/master-data'
+    | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
@@ -258,6 +295,9 @@ export interface FileRouteTypes {
     | '/$port/master-data/port'
     | '/$port/master-data/vendor'
     | '/$port/master-data/vendor-ra'
+    | '/$port/rates/door-ambil'
+    | '/$port/rates/door-kirim'
+    | '/$port/rates/ra-jual'
     | '/$port/sistem/audit-log'
     | '/$port/sistem/karyawan'
     | '/$port/sistem/pengguna'
@@ -272,6 +312,7 @@ export interface FileRouteTypes {
     | '/ganti-password'
     | '/login'
     | '/$port/master-data'
+    | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port'
@@ -283,6 +324,9 @@ export interface FileRouteTypes {
     | '/$port/master-data/port'
     | '/$port/master-data/vendor'
     | '/$port/master-data/vendor-ra'
+    | '/$port/rates/door-ambil'
+    | '/$port/rates/door-kirim'
+    | '/$port/rates/ra-jual'
     | '/$port/sistem/audit-log'
     | '/$port/sistem/karyawan'
     | '/$port/sistem/pengguna'
@@ -298,6 +342,7 @@ export interface FileRouteTypes {
     | '/ganti-password'
     | '/login'
     | '/$port/master-data'
+    | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
@@ -309,6 +354,9 @@ export interface FileRouteTypes {
     | '/$port/master-data/port'
     | '/$port/master-data/vendor'
     | '/$port/master-data/vendor-ra'
+    | '/$port/rates/door-ambil'
+    | '/$port/rates/door-kirim'
+    | '/$port/rates/ra-jual'
     | '/$port/sistem/audit-log'
     | '/$port/sistem/karyawan'
     | '/$port/sistem/pengguna'
@@ -377,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortMasterDataRouteRouteImport
       parentRoute: typeof PortRouteRoute
     }
+    '/$port/rates': {
+      id: '/$port/rates'
+      path: '/rates'
+      fullPath: '/$port/rates'
+      preLoaderRoute: typeof PortRatesRouteRouteImport
+      parentRoute: typeof PortRouteRoute
+    }
     '/$port/sistem': {
       id: '/$port/sistem'
       path: '/sistem'
@@ -439,6 +494,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/$port/master-data/vendor-ra'
       preLoaderRoute: typeof PortMasterDataVendorRaRouteImport
       parentRoute: typeof PortMasterDataRouteRoute
+    }
+    '/$port/rates/door-ambil': {
+      id: '/$port/rates/door-ambil'
+      path: '/door-ambil'
+      fullPath: '/$port/rates/door-ambil'
+      preLoaderRoute: typeof PortRatesDoorAmbilRouteImport
+      parentRoute: typeof PortRatesRouteRoute
+    }
+    '/$port/rates/door-kirim': {
+      id: '/$port/rates/door-kirim'
+      path: '/door-kirim'
+      fullPath: '/$port/rates/door-kirim'
+      preLoaderRoute: typeof PortRatesDoorKirimRouteImport
+      parentRoute: typeof PortRatesRouteRoute
+    }
+    '/$port/rates/ra-jual': {
+      id: '/$port/rates/ra-jual'
+      path: '/ra-jual'
+      fullPath: '/$port/rates/ra-jual'
+      preLoaderRoute: typeof PortRatesRaJualRouteImport
+      parentRoute: typeof PortRatesRouteRoute
     }
     '/$port/sistem/audit-log': {
       id: '/$port/sistem/audit-log'
@@ -532,6 +608,22 @@ const PortMasterDataRouteRouteChildren: PortMasterDataRouteRouteChildren = {
 const PortMasterDataRouteRouteWithChildren =
   PortMasterDataRouteRoute._addFileChildren(PortMasterDataRouteRouteChildren)
 
+interface PortRatesRouteRouteChildren {
+  PortRatesDoorAmbilRoute: typeof PortRatesDoorAmbilRoute
+  PortRatesDoorKirimRoute: typeof PortRatesDoorKirimRoute
+  PortRatesRaJualRoute: typeof PortRatesRaJualRoute
+}
+
+const PortRatesRouteRouteChildren: PortRatesRouteRouteChildren = {
+  PortRatesDoorAmbilRoute: PortRatesDoorAmbilRoute,
+  PortRatesDoorKirimRoute: PortRatesDoorKirimRoute,
+  PortRatesRaJualRoute: PortRatesRaJualRoute,
+}
+
+const PortRatesRouteRouteWithChildren = PortRatesRouteRoute._addFileChildren(
+  PortRatesRouteRouteChildren,
+)
+
 interface PortSistemRouteRouteChildren {
   PortSistemAuditLogRoute: typeof PortSistemAuditLogRoute
   PortSistemKaryawanRoute: typeof PortSistemKaryawanRoute
@@ -552,6 +644,7 @@ const PortSistemRouteRouteWithChildren = PortSistemRouteRoute._addFileChildren(
 
 interface PortRouteRouteChildren {
   PortMasterDataRouteRoute: typeof PortMasterDataRouteRouteWithChildren
+  PortRatesRouteRoute: typeof PortRatesRouteRouteWithChildren
   PortSistemRouteRoute: typeof PortSistemRouteRouteWithChildren
   PortKatalogRoute: typeof PortKatalogRoute
   PortIndexRoute: typeof PortIndexRoute
@@ -559,6 +652,7 @@ interface PortRouteRouteChildren {
 
 const PortRouteRouteChildren: PortRouteRouteChildren = {
   PortMasterDataRouteRoute: PortMasterDataRouteRouteWithChildren,
+  PortRatesRouteRoute: PortRatesRouteRouteWithChildren,
   PortSistemRouteRoute: PortSistemRouteRouteWithChildren,
   PortKatalogRoute: PortKatalogRoute,
   PortIndexRoute: PortIndexRoute,

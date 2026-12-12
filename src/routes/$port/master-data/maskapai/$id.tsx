@@ -45,7 +45,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { toast } from "@/components/ui/toast"
 import { api, ApiError } from "@/lib/api"
 import type { components } from "@/lib/api-schema"
-import { KONFLIK, terapkanError } from "@/lib/form"
+import { KONFLIK, terapkanError, unik } from "@/lib/form"
 import { useIzin } from "@/lib/izin"
 
 type Maskapai = components["schemas"]["maskapai"]
@@ -182,17 +182,6 @@ const ANGKA = z
   .nullable()
   .transform((v) => v ?? "0")
 const PERSEN = ANGKA.refine((v) => Number(v) <= 100, "Maksimal 100")
-const unik =
-  (kunci: string, pesan: string) =>
-  (baris: Record<string, unknown>[], ctx: z.RefinementCtx) => {
-    const ada = new Set<unknown>()
-    baris.forEach((b, i) => {
-      if (ada.has(b[kunci])) {
-        ctx.addIssue({ code: "custom", path: [i, kunci], message: pesan })
-      }
-      ada.add(b[kunci])
-    })
-  }
 
 const SKEMA = skemaDari(SEMUA_ISIAN)
   .extend({

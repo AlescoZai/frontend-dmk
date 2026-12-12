@@ -8785,6 +8785,24 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             biaya_umum?: string;
+                            /** @description Baris detail rate_outgoing_wh_handling_jual_kota (dikirim bersama header, disimpan dalam satu transaksi) */
+                            kota?: {
+                                /**
+                                 * Format: int64
+                                 * @description FK -> rate_outgoing_wh_handling_jual
+                                 */
+                                handling_jual_id: number;
+                                /**
+                                 * Format: int64
+                                 * @description FK -> kota
+                                 */
+                                kota_id: number;
+                                /**
+                                 * Format: decimal
+                                 * @example 1500000.0000
+                                 */
+                                handling_per_kg?: string;
+                            }[];
                         }[];
                         /** @description Baris detail rate_outgoing_wh_handling_pokok (dikirim bersama header, disimpan dalam satu transaksi) */
                         handling_pokok?: {
@@ -8821,6 +8839,24 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             biaya_wh_per_kg?: string;
+                            /** @description Baris detail rate_outgoing_wh_jual_khusus_admin (dikirim bersama header, disimpan dalam satu transaksi) */
+                            admin?: {
+                                /**
+                                 * Format: int64
+                                 * @description FK -> rate_outgoing_wh_jual_khusus
+                                 */
+                                jual_khusus_id: number;
+                                /**
+                                 * Format: int64
+                                 * @description FK -> group_maskapai
+                                 */
+                                group_maskapai_id: number;
+                                /**
+                                 * Format: decimal
+                                 * @example 1500000.0000
+                                 */
+                                biaya_admin?: string;
+                            }[];
                         }[];
                         /** @description Baris detail rate_outgoing_wh_surcharge (dikirim bersama header, disimpan dalam satu transaksi) */
                         surcharge?: {
@@ -9033,6 +9069,24 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             biaya_umum?: string;
+                            /** @description Baris detail rate_outgoing_wh_handling_jual_kota (dikirim bersama header, disimpan dalam satu transaksi) */
+                            kota?: {
+                                /**
+                                 * Format: int64
+                                 * @description FK -> rate_outgoing_wh_handling_jual
+                                 */
+                                handling_jual_id: number;
+                                /**
+                                 * Format: int64
+                                 * @description FK -> kota
+                                 */
+                                kota_id: number;
+                                /**
+                                 * Format: decimal
+                                 * @example 1500000.0000
+                                 */
+                                handling_per_kg?: string;
+                            }[];
                         }[];
                         /** @description Baris detail rate_outgoing_wh_handling_pokok (dikirim bersama header, disimpan dalam satu transaksi) */
                         handling_pokok?: {
@@ -9069,6 +9123,24 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             biaya_wh_per_kg?: string;
+                            /** @description Baris detail rate_outgoing_wh_jual_khusus_admin (dikirim bersama header, disimpan dalam satu transaksi) */
+                            admin?: {
+                                /**
+                                 * Format: int64
+                                 * @description FK -> rate_outgoing_wh_jual_khusus
+                                 */
+                                jual_khusus_id: number;
+                                /**
+                                 * Format: int64
+                                 * @description FK -> group_maskapai
+                                 */
+                                group_maskapai_id: number;
+                                /**
+                                 * Format: decimal
+                                 * @example 1500000.0000
+                                 */
+                                biaya_admin?: string;
+                            }[];
                         }[];
                         /** @description Baris detail rate_outgoing_wh_surcharge (dikirim bersama header, disimpan dalam satu transaksi) */
                         surcharge?: {
@@ -9274,6 +9346,24 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             biaya_umum?: string;
+                            /** @description Baris detail rate_outgoing_wh_handling_jual_kota (dikirim bersama header, disimpan dalam satu transaksi) */
+                            kota?: {
+                                /**
+                                 * Format: int64
+                                 * @description FK -> rate_outgoing_wh_handling_jual
+                                 */
+                                handling_jual_id: number;
+                                /**
+                                 * Format: int64
+                                 * @description FK -> kota
+                                 */
+                                kota_id: number;
+                                /**
+                                 * Format: decimal
+                                 * @example 1500000.0000
+                                 */
+                                handling_per_kg?: string;
+                            }[];
                         }[];
                         /** @description Baris detail rate_outgoing_wh_handling_pokok (dikirim bersama header, disimpan dalam satu transaksi) */
                         handling_pokok?: {
@@ -9310,6 +9400,24 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             biaya_wh_per_kg?: string;
+                            /** @description Baris detail rate_outgoing_wh_jual_khusus_admin (dikirim bersama header, disimpan dalam satu transaksi) */
+                            admin?: {
+                                /**
+                                 * Format: int64
+                                 * @description FK -> rate_outgoing_wh_jual_khusus
+                                 */
+                                jual_khusus_id: number;
+                                /**
+                                 * Format: int64
+                                 * @description FK -> group_maskapai
+                                 */
+                                group_maskapai_id: number;
+                                /**
+                                 * Format: decimal
+                                 * @example 1500000.0000
+                                 */
+                                biaya_admin?: string;
+                            }[];
                         }[];
                         /** @description Baris detail rate_outgoing_wh_surcharge (dikirim bersama header, disimpan dalam satu transaksi) */
                         surcharge?: {
@@ -9343,918 +9451,6 @@ export interface paths {
                             /** @example true */
                             success: boolean;
                             data: components["schemas"]["rate_outgoing_wh"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        trace?: never;
-    };
-    "/api/v1/rate-outgoing-wh-handling-jual-kota": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Daftar rate_outgoing_wh_handling_jual_kota (pagination)
-         * @description Filter: tambahkan query param nama kolom apa pun untuk filter exact (contoh ?kode=SUB), atau suffix __gte, __lte, __gt, __lt, __ne, __like (contoh ?grand_total_biaya__gte=1000000).
-         */
-        get: {
-            parameters: {
-                query?: {
-                    /** @description Nomor halaman */
-                    page?: number;
-                    /** @description Jumlah per halaman (maks 100) */
-                    limit?: number;
-                    /** @description Pencarian teks bebas pada kolom teks */
-                    q?: string;
-                    /** @description Kolom pengurutan (nama field apa pun) */
-                    sort?: string;
-                    order?: "asc" | "desc";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Daftar data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"][];
-                            meta: {
-                                page: number;
-                                limit: number;
-                                total: number;
-                                totalPages: number;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Rate limit tercapai */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        /** Buat rate_outgoing_wh_handling_jual_kota baru */
-        post: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id: number;
-                        /** Format: int64 */
-                        maskapai_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        handling_per_kg?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terbuat */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Duplikat / konflik idempotency */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/rate-outgoing-wh-handling-jual-kota/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detail rate_outgoing_wh_handling_jual_kota */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, maskapai_id, kota_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Detail data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Tidak ditemukan */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        /** Ganti seluruh rate_outgoing_wh_handling_jual_kota (array detail: baris ber-id diubah, tanpa id ditambah, yang tidak dikirim dihapus) */
-        put: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, maskapai_id, kota_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id: number;
-                        /** Format: int64 */
-                        maskapai_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        handling_per_kg?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        post?: never;
-        /** Hapus rate_outgoing_wh_handling_jual_kota */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, maskapai_id, kota_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Terhapus */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: {
-                                deleted: boolean;
-                                id: string;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Masih dirujuk data lain */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        /** Update sebagian rate_outgoing_wh_handling_jual_kota */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, maskapai_id, kota_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id?: number;
-                        /** Format: int64 */
-                        maskapai_id?: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        handling_per_kg?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        trace?: never;
-    };
-    "/api/v1/rate-outgoing-wh-jual-khusus-admin": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Daftar rate_outgoing_wh_jual_khusus_admin (pagination)
-         * @description Filter: tambahkan query param nama kolom apa pun untuk filter exact (contoh ?kode=SUB), atau suffix __gte, __lte, __gt, __lt, __ne, __like (contoh ?grand_total_biaya__gte=1000000).
-         */
-        get: {
-            parameters: {
-                query?: {
-                    /** @description Nomor halaman */
-                    page?: number;
-                    /** @description Jumlah per halaman (maks 100) */
-                    limit?: number;
-                    /** @description Pencarian teks bebas pada kolom teks */
-                    q?: string;
-                    /** @description Kolom pengurutan (nama field apa pun) */
-                    sort?: string;
-                    order?: "asc" | "desc";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Daftar data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"][];
-                            meta: {
-                                page: number;
-                                limit: number;
-                                total: number;
-                                totalPages: number;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Rate limit tercapai */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        /** Buat rate_outgoing_wh_jual_khusus_admin baru */
-        post: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id: number;
-                        /** Format: int64 */
-                        konsumen_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> group_maskapai
-                         */
-                        group_maskapai_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        biaya_admin?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terbuat */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Duplikat / konflik idempotency */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/rate-outgoing-wh-jual-khusus-admin/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detail rate_outgoing_wh_jual_khusus_admin */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, konsumen_id, group_maskapai_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Detail data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Tidak ditemukan */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        /** Ganti seluruh rate_outgoing_wh_jual_khusus_admin (array detail: baris ber-id diubah, tanpa id ditambah, yang tidak dikirim dihapus) */
-        put: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, konsumen_id, group_maskapai_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id: number;
-                        /** Format: int64 */
-                        konsumen_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> group_maskapai
-                         */
-                        group_maskapai_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        biaya_admin?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        post?: never;
-        /** Hapus rate_outgoing_wh_jual_khusus_admin */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, konsumen_id, group_maskapai_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Terhapus */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: {
-                                deleted: boolean;
-                                id: string;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Masih dirujuk data lain */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        /** Update sebagian rate_outgoing_wh_jual_khusus_admin */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, konsumen_id, group_maskapai_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id?: number;
-                        /** Format: int64 */
-                        konsumen_id?: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> group_maskapai
-                         */
-                        group_maskapai_id?: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        biaya_admin?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"];
                             requestId: string;
                         };
                     };
@@ -10407,6 +9603,24 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         heavy_per_kg?: string;
+                        /** @description Baris detail rate_ra_pokok_specific (dikirim bersama header, disimpan dalam satu transaksi) */
+                        specific?: {
+                            /**
+                             * Format: int64
+                             * @description FK -> rate_ra_pokok
+                             */
+                            rate_id: number;
+                            /**
+                             * Format: int64
+                             * @description FK -> jenis_specific_cargo
+                             */
+                            jenis_specific_cargo_id: number;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            harga_pokok_per_kg?: string;
+                        }[];
                     };
                 };
             };
@@ -10481,10 +9695,13 @@ export interface paths {
         /** Detail rate_ra_pokok */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Sertakan baris detail anak */
+                    include?: "children";
+                };
                 header?: never;
                 path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, vendor_ra_id dipisah koma, contoh 1,1 */
+                    /** @description Primary key record */
                     id: string;
                 };
                 cookie?: never;
@@ -10535,7 +9752,7 @@ export interface paths {
                     "Idempotency-Key"?: string;
                 };
                 path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, vendor_ra_id dipisah koma, contoh 1,1 */
+                    /** @description Primary key record */
                     id: string;
                 };
                 cookie?: never;
@@ -10565,6 +9782,24 @@ export interface paths {
                         heavy_per_kg?: string;
                         /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
                         updated_at?: string | null;
+                        /** @description Baris detail rate_ra_pokok_specific (dikirim bersama header, disimpan dalam satu transaksi) */
+                        specific?: {
+                            /**
+                             * Format: int64
+                             * @description FK -> rate_ra_pokok
+                             */
+                            rate_id: number;
+                            /**
+                             * Format: int64
+                             * @description FK -> jenis_specific_cargo
+                             */
+                            jenis_specific_cargo_id: number;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            harga_pokok_per_kg?: string;
+                        }[];
                     };
                 };
             };
@@ -10633,7 +9868,7 @@ export interface paths {
                     "Idempotency-Key"?: string;
                 };
                 path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, vendor_ra_id dipisah koma, contoh 1,1 */
+                    /** @description Primary key record */
                     id: string;
                 };
                 cookie?: never;
@@ -10689,7 +9924,7 @@ export interface paths {
                     "Idempotency-Key"?: string;
                 };
                 path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, vendor_ra_id dipisah koma, contoh 1,1 */
+                    /** @description Primary key record */
                     id: string;
                 };
                 cookie?: never;
@@ -10719,6 +9954,24 @@ export interface paths {
                         heavy_per_kg?: string;
                         /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
                         updated_at?: string | null;
+                        /** @description Baris detail rate_ra_pokok_specific (dikirim bersama header, disimpan dalam satu transaksi) */
+                        specific?: {
+                            /**
+                             * Format: int64
+                             * @description FK -> rate_ra_pokok
+                             */
+                            rate_id: number;
+                            /**
+                             * Format: int64
+                             * @description FK -> jenis_specific_cargo
+                             */
+                            jenis_specific_cargo_id: number;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            harga_pokok_per_kg?: string;
+                        }[];
                     };
                 };
             };
@@ -10733,462 +9986,6 @@ export interface paths {
                             /** @example true */
                             success: boolean;
                             data: components["schemas"]["rate_ra_pokok"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        trace?: never;
-    };
-    "/api/v1/rate-ra-pokok-specific": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Daftar rate_ra_pokok_specific (pagination)
-         * @description Filter: tambahkan query param nama kolom apa pun untuk filter exact (contoh ?kode=SUB), atau suffix __gte, __lte, __gt, __lt, __ne, __like (contoh ?grand_total_biaya__gte=1000000).
-         */
-        get: {
-            parameters: {
-                query?: {
-                    /** @description Nomor halaman */
-                    page?: number;
-                    /** @description Jumlah per halaman (maks 100) */
-                    limit?: number;
-                    /** @description Pencarian teks bebas pada kolom teks */
-                    q?: string;
-                    /** @description Kolom pengurutan (nama field apa pun) */
-                    sort?: string;
-                    order?: "asc" | "desc";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Daftar data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_ra_pokok_specific"][];
-                            meta: {
-                                page: number;
-                                limit: number;
-                                total: number;
-                                totalPages: number;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Rate limit tercapai */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        /** Buat rate_ra_pokok_specific baru */
-        post: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id: number;
-                        /** Format: int64 */
-                        vendor_ra_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> jenis_specific_cargo
-                         */
-                        jenis_specific_cargo_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        harga_pokok_per_kg?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terbuat */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_ra_pokok_specific"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Duplikat / konflik idempotency */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/rate-ra-pokok-specific/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detail rate_ra_pokok_specific */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, vendor_ra_id, jenis_specific_cargo_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Detail data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_ra_pokok_specific"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Tidak ditemukan */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        /** Ganti seluruh rate_ra_pokok_specific (array detail: baris ber-id diubah, tanpa id ditambah, yang tidak dikirim dihapus) */
-        put: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, vendor_ra_id, jenis_specific_cargo_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id: number;
-                        /** Format: int64 */
-                        vendor_ra_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> jenis_specific_cargo
-                         */
-                        jenis_specific_cargo_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        harga_pokok_per_kg?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_ra_pokok_specific"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        post?: never;
-        /** Hapus rate_ra_pokok_specific */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, vendor_ra_id, jenis_specific_cargo_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Terhapus */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: {
-                                deleted: boolean;
-                                id: string;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Masih dirujuk data lain */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        /** Update sebagian rate_ra_pokok_specific */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, vendor_ra_id, jenis_specific_cargo_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id?: number;
-                        /** Format: int64 */
-                        vendor_ra_id?: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> jenis_specific_cargo
-                         */
-                        jenis_specific_cargo_id?: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        harga_pokok_per_kg?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_ra_pokok_specific"];
                             requestId: string;
                         };
                     };
@@ -11886,6 +10683,29 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         heavy_per_koli?: string;
+                        /** @description Baris detail rate_loading_specific (dikirim bersama header, disimpan dalam satu transaksi) */
+                        specific?: {
+                            /**
+                             * Format: int64
+                             * @description FK -> rate_loading
+                             */
+                            rate_id: number;
+                            /**
+                             * Format: int64
+                             * @description FK -> jenis_specific_cargo
+                             */
+                            jenis_specific_cargo_id: number;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            harga_pokok_per_kg?: string;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            harga_pokok_per_koli?: string;
+                        }[];
                     };
                 };
             };
@@ -11960,10 +10780,13 @@ export interface paths {
         /** Detail rate_loading */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Sertakan baris detail anak */
+                    include?: "children";
+                };
                 header?: never;
                 path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, group_maskapai_id dipisah koma, contoh 1,1 */
+                    /** @description Primary key record */
                     id: string;
                 };
                 cookie?: never;
@@ -12014,7 +10837,7 @@ export interface paths {
                     "Idempotency-Key"?: string;
                 };
                 path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, group_maskapai_id dipisah koma, contoh 1,1 */
+                    /** @description Primary key record */
                     id: string;
                 };
                 cookie?: never;
@@ -12054,6 +10877,29 @@ export interface paths {
                         heavy_per_koli?: string;
                         /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
                         updated_at?: string | null;
+                        /** @description Baris detail rate_loading_specific (dikirim bersama header, disimpan dalam satu transaksi) */
+                        specific?: {
+                            /**
+                             * Format: int64
+                             * @description FK -> rate_loading
+                             */
+                            rate_id: number;
+                            /**
+                             * Format: int64
+                             * @description FK -> jenis_specific_cargo
+                             */
+                            jenis_specific_cargo_id: number;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            harga_pokok_per_kg?: string;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            harga_pokok_per_koli?: string;
+                        }[];
                     };
                 };
             };
@@ -12122,7 +10968,7 @@ export interface paths {
                     "Idempotency-Key"?: string;
                 };
                 path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, group_maskapai_id dipisah koma, contoh 1,1 */
+                    /** @description Primary key record */
                     id: string;
                 };
                 cookie?: never;
@@ -12178,7 +11024,7 @@ export interface paths {
                     "Idempotency-Key"?: string;
                 };
                 path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, group_maskapai_id dipisah koma, contoh 1,1 */
+                    /** @description Primary key record */
                     id: string;
                 };
                 cookie?: never;
@@ -12218,6 +11064,29 @@ export interface paths {
                         heavy_per_koli?: string;
                         /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
                         updated_at?: string | null;
+                        /** @description Baris detail rate_loading_specific (dikirim bersama header, disimpan dalam satu transaksi) */
+                        specific?: {
+                            /**
+                             * Format: int64
+                             * @description FK -> rate_loading
+                             */
+                            rate_id: number;
+                            /**
+                             * Format: int64
+                             * @description FK -> jenis_specific_cargo
+                             */
+                            jenis_specific_cargo_id: number;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            harga_pokok_per_kg?: string;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            harga_pokok_per_koli?: string;
+                        }[];
                     };
                 };
             };
@@ -12232,477 +11101,6 @@ export interface paths {
                             /** @example true */
                             success: boolean;
                             data: components["schemas"]["rate_loading"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        trace?: never;
-    };
-    "/api/v1/rate-loading-specific": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Daftar rate_loading_specific (pagination)
-         * @description Filter: tambahkan query param nama kolom apa pun untuk filter exact (contoh ?kode=SUB), atau suffix __gte, __lte, __gt, __lt, __ne, __like (contoh ?grand_total_biaya__gte=1000000).
-         */
-        get: {
-            parameters: {
-                query?: {
-                    /** @description Nomor halaman */
-                    page?: number;
-                    /** @description Jumlah per halaman (maks 100) */
-                    limit?: number;
-                    /** @description Pencarian teks bebas pada kolom teks */
-                    q?: string;
-                    /** @description Kolom pengurutan (nama field apa pun) */
-                    sort?: string;
-                    order?: "asc" | "desc";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Daftar data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_loading_specific"][];
-                            meta: {
-                                page: number;
-                                limit: number;
-                                total: number;
-                                totalPages: number;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Rate limit tercapai */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        /** Buat rate_loading_specific baru */
-        post: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id: number;
-                        /** Format: int64 */
-                        group_maskapai_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> jenis_specific_cargo
-                         */
-                        jenis_specific_cargo_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        harga_pokok_per_kg?: string;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        harga_pokok_per_koli?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terbuat */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_loading_specific"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Duplikat / konflik idempotency */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/rate-loading-specific/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detail rate_loading_specific */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, group_maskapai_id, jenis_specific_cargo_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Detail data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_loading_specific"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Tidak ditemukan */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        /** Ganti seluruh rate_loading_specific (array detail: baris ber-id diubah, tanpa id ditambah, yang tidak dikirim dihapus) */
-        put: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, group_maskapai_id, jenis_specific_cargo_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id: number;
-                        /** Format: int64 */
-                        group_maskapai_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> jenis_specific_cargo
-                         */
-                        jenis_specific_cargo_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        harga_pokok_per_kg?: string;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        harga_pokok_per_koli?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_loading_specific"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        post?: never;
-        /** Hapus rate_loading_specific */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, group_maskapai_id, jenis_specific_cargo_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Terhapus */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: {
-                                deleted: boolean;
-                                id: string;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Masih dirujuk data lain */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        /** Update sebagian rate_loading_specific */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key komposit: gabungan nilai port_id, group_maskapai_id, jenis_specific_cargo_id dipisah koma, contoh 1,1,1 */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: int64 */
-                        port_id?: number;
-                        /** Format: int64 */
-                        group_maskapai_id?: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> jenis_specific_cargo
-                         */
-                        jenis_specific_cargo_id?: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        harga_pokok_per_kg?: string;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        harga_pokok_per_koli?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["rate_loading_specific"];
                             requestId: string;
                         };
                     };
@@ -15184,7 +13582,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Daftar promo_maskapai (pagination)
+         * Daftar promo_maskapai (pagination) — baca-saja, penulisan lewat service khusus
          * @description Filter: tambahkan query param nama kolom apa pun untuk filter exact (contoh ?kode=SUB), atau suffix __gte, __lte, __gt, __lt, __ne, __like (contoh ?grand_total_biaya__gte=1000000).
          */
         get: {
@@ -15248,133 +13646,7 @@ export interface paths {
             };
         };
         put?: never;
-        /** Buat promo_maskapai baru */
-        post: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        no_promo: string;
-                        /**
-                         * Format: int64
-                         * @description FK -> port
-                         */
-                        port_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_asal_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> maskapai
-                         */
-                        maskapai_id: number;
-                        /** Format: date */
-                        tgl_pembuatan: string;
-                        /** Format: date */
-                        periode_awal: string;
-                        /** Format: date */
-                        periode_akhir: string;
-                        /** @enum {string} */
-                        jenis_cargo: "GENERAL" | "SPECIFIC";
-                        /**
-                         * Format: int64
-                         * @description FK -> jenis_specific_cargo
-                         */
-                        jenis_specific_cargo_id?: number | null;
-                        nama_promo?: string | null;
-                        no_flight?: string | null;
-                        is_aktif?: boolean;
-                        /** @description Baris detail promo_maskapai_kota (dikirim bersama header, disimpan dalam satu transaksi) */
-                        kota?: {
-                            /**
-                             * Format: int64
-                             * @description FK -> promo_maskapai
-                             */
-                            promo_id: number;
-                            /**
-                             * Format: int64
-                             * @description FK -> kota
-                             */
-                            kota_id: number;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            harga_pokok?: string;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            harga_minimum?: string;
-                        }[];
-                    };
-                };
-            };
-            responses: {
-                /** @description Terbuat */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["promo_maskapai"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Duplikat / konflik idempotency */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -15439,323 +13711,12 @@ export interface paths {
                 };
             };
         };
-        /** Ganti seluruh promo_maskapai (array detail: baris ber-id diubah, tanpa id ditambah, yang tidak dikirim dihapus) */
-        put: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key record */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        no_promo: string;
-                        /**
-                         * Format: int64
-                         * @description FK -> port
-                         */
-                        port_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_asal_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> maskapai
-                         */
-                        maskapai_id: number;
-                        /** Format: date */
-                        tgl_pembuatan: string;
-                        /** Format: date */
-                        periode_awal: string;
-                        /** Format: date */
-                        periode_akhir: string;
-                        /** @enum {string} */
-                        jenis_cargo: "GENERAL" | "SPECIFIC";
-                        /**
-                         * Format: int64
-                         * @description FK -> jenis_specific_cargo
-                         */
-                        jenis_specific_cargo_id?: number | null;
-                        nama_promo?: string | null;
-                        no_flight?: string | null;
-                        is_aktif?: boolean;
-                        /** @description Baris detail promo_maskapai_kota (dikirim bersama header, disimpan dalam satu transaksi) */
-                        kota?: {
-                            /**
-                             * Format: int64
-                             * @description FK -> promo_maskapai
-                             */
-                            promo_id: number;
-                            /**
-                             * Format: int64
-                             * @description FK -> kota
-                             */
-                            kota_id: number;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            harga_pokok?: string;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            harga_minimum?: string;
-                        }[];
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["promo_maskapai"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
+        put?: never;
         post?: never;
-        /** Hapus promo_maskapai */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key record */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Terhapus */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: {
-                                deleted: boolean;
-                                id: string;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Masih dirujuk data lain */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
+        delete?: never;
         options?: never;
         head?: never;
-        /** Update sebagian promo_maskapai */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key record */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        no_promo?: string;
-                        /**
-                         * Format: int64
-                         * @description FK -> port
-                         */
-                        port_id?: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_asal_id?: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> maskapai
-                         */
-                        maskapai_id?: number;
-                        /** Format: date */
-                        tgl_pembuatan?: string;
-                        /** Format: date */
-                        periode_awal?: string;
-                        /** Format: date */
-                        periode_akhir?: string;
-                        /** @enum {string} */
-                        jenis_cargo?: "GENERAL" | "SPECIFIC";
-                        /**
-                         * Format: int64
-                         * @description FK -> jenis_specific_cargo
-                         */
-                        jenis_specific_cargo_id?: number | null;
-                        nama_promo?: string | null;
-                        no_flight?: string | null;
-                        is_aktif?: boolean;
-                        /** @description Baris detail promo_maskapai_kota (dikirim bersama header, disimpan dalam satu transaksi) */
-                        kota?: {
-                            /**
-                             * Format: int64
-                             * @description FK -> promo_maskapai
-                             */
-                            promo_id: number;
-                            /**
-                             * Format: int64
-                             * @description FK -> kota
-                             */
-                            kota_id: number;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            harga_pokok?: string;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            harga_minimum?: string;
-                        }[];
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["promo_maskapai"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-                /** @description Validasi gagal / FK tidak ditemukan */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
+        patch?: never;
         trace?: never;
     };
     "/api/v1/rate-door-ambil": {
@@ -21810,6 +19771,8 @@ export interface components {
             handling_per_kg: string;
         };
         rate_outgoing_wh_handling_jual: {
+            /** Format: int64 */
+            readonly id: number;
             /**
              * Format: int64
              * @description FK -> rate_outgoing_wh
@@ -21825,12 +19788,15 @@ export interface components {
              * @example 1500000.0000
              */
             biaya_umum: string;
+            /** @description Baris detail rate_outgoing_wh_handling_jual_kota — hanya ada bila ?include=children */
+            kota?: components["schemas"]["rate_outgoing_wh_handling_jual_kota"][];
         };
         rate_outgoing_wh_handling_jual_kota: {
-            /** Format: int64 */
-            port_id: number;
-            /** Format: int64 */
-            maskapai_id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_outgoing_wh_handling_jual
+             */
+            handling_jual_id: number;
             /**
              * Format: int64
              * @description FK -> kota
@@ -21843,6 +19809,8 @@ export interface components {
             handling_per_kg: string;
         };
         rate_outgoing_wh_jual_khusus: {
+            /** Format: int64 */
+            readonly id: number;
             /**
              * Format: int64
              * @description FK -> rate_outgoing_wh
@@ -21858,12 +19826,15 @@ export interface components {
              * @example 1500000.0000
              */
             biaya_wh_per_kg: string;
+            /** @description Baris detail rate_outgoing_wh_jual_khusus_admin — hanya ada bila ?include=children */
+            admin?: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"][];
         };
         rate_outgoing_wh_jual_khusus_admin: {
-            /** Format: int64 */
-            port_id: number;
-            /** Format: int64 */
-            konsumen_id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_outgoing_wh_jual_khusus
+             */
+            jual_khusus_id: number;
             /**
              * Format: int64
              * @description FK -> group_maskapai
@@ -21876,6 +19847,8 @@ export interface components {
             biaya_admin: string;
         };
         rate_ra_pokok: {
+            /** Format: int64 */
+            readonly id: number;
             /**
              * Format: int64
              * @description FK -> port
@@ -21901,12 +19874,15 @@ export interface components {
              * @example 2026-12-10 11:22:43
              */
             readonly updated_at: string | null;
+            /** @description Baris detail rate_ra_pokok_specific — hanya ada bila ?include=children */
+            specific?: components["schemas"]["rate_ra_pokok_specific"][];
         };
         rate_ra_pokok_specific: {
-            /** Format: int64 */
-            port_id: number;
-            /** Format: int64 */
-            vendor_ra_id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_ra_pokok
+             */
+            rate_id: number;
             /**
              * Format: int64
              * @description FK -> jenis_specific_cargo
@@ -21965,6 +19941,8 @@ export interface components {
             harga_jual_per_kg: string;
         };
         rate_loading: {
+            /** Format: int64 */
+            readonly id: number;
             /**
              * Format: int64
              * @description FK -> port
@@ -22000,12 +19978,15 @@ export interface components {
              * @example 2026-12-10 11:22:43
              */
             readonly updated_at: string | null;
+            /** @description Baris detail rate_loading_specific — hanya ada bila ?include=children */
+            specific?: components["schemas"]["rate_loading_specific"][];
         };
         rate_loading_specific: {
-            /** Format: int64 */
-            port_id: number;
-            /** Format: int64 */
-            group_maskapai_id: number;
+            /**
+             * Format: int64
+             * @description FK -> rate_loading
+             */
+            rate_id: number;
             /**
              * Format: int64
              * @description FK -> jenis_specific_cargo

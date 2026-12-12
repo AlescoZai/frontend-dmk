@@ -11,6 +11,7 @@ import { PlusIcon, Trash2Icon } from "lucide-react"
 import {
   Controller,
   useForm,
+  useWatch,
   type FieldError,
   type Resolver,
   type UseFormReturn,
@@ -51,8 +52,11 @@ import { teksOpsional } from "@/lib/format"
 import { KONFLIK, terapkanError } from "@/lib/form"
 import { useIzin } from "@/lib/izin"
 
-export type Rekam = { id: number; updated_at?: string | null }
-type Baris = Rekam & Record<string, unknown>
+export type Rekam = { id?: number; updated_at?: string | null } & Record<
+  string,
+  unknown
+>
+type Baris = { id: number } & Rekam
 type Opsi = { value: string | number; label: string }
 type Dasar = { nama: string; label: string; petunjuk?: string; wajib?: boolean }
 
@@ -72,6 +76,8 @@ export type IsianMaster = Dasar &
         slug: string
         labelFk: (r: Baris) => string
         filter?: Record<string, string | number | boolean | undefined>
+        filterDari?: Record<string, string>
+        nonaktif?: boolean
       }
     | { jenis: "ya-tidak"; bawaan?: boolean }
     | { jenis: "port-aktif" }
@@ -84,13 +90,17 @@ export type KonfigMaster<T extends Rekam> = {
   judul: string
   nama: string
   perPort?: boolean
+  idDari?: (rekam: T) => string
   kolom: React.ComponentProps<typeof TabelData<T>>["kolom"]
   urut: string[]
   urutBawaan: string
-  placeholderCari: string
-  kolomNama: keyof T & string
+  placeholderCari?: string
+  kolomNama?: keyof T & string
   isian: (rekam: T | null) => IsianMaster[]
 }
+
+const idUrl = <T extends Rekam>(cfg: KonfigMaster<T>, rekam: T) =>
+  cfg.idDari ? cfg.idDari(rekam) : String(rekam.id)
 
 export const YA_TIDAK = (v: unknown) => (v ? "Ya" : "Tidak")
 
@@ -230,11 +240,13 @@ function DaftarMaster<T extends Rekam>({
       judul={cfg.judul}
       aksi={tambah}
       filter={
-        <KotakCari
-          nilai={cari.q ?? ""}
-          onCari={(q) => onCari({ q: q || undefined, page: undefined })}
-          placeholder={cfg.placeholderCari}
-        />
+        cfg.placeholderCari && (
+          <KotakCari
+            nilai={cari.q ?? ""}
+            onCari={(q) => onCari({ q: q || undefined, page: undefined })}
+            placeholder={cfg.placeholderCari}
+          />
+        )
       }
     >
       <TabelData
@@ -276,7 +288,7 @@ function DaftarMaster<T extends Rekam>({
       />
       {buka !== null && (
         <FormMaster
-          key={buka === "baru" ? "baru" : buka.id}
+          key={buka === "baru" ? "baru" : idUrl(cfg, buka)}
           cfg={cfg}
           rekam={buka === "baru" ? null : buka}
           portId={portId}
@@ -305,6 +317,7 @@ function FormMaster<T extends Rekam>({
   const baru = rekam === null
   const bisaSimpan = bisa(cfg.menu, baru ? "ADD" : "EDIT")
   const baris = rekam as Baris | null
+  const url = rekam && `/${cfg.slug}/${idUrl(cfg, rekam)}`
 
   const form = useForm<Record<string, unknown>>({
     resolver: zodResolver(skemaDari(isian)) as Resolver<
@@ -322,15 +335,15 @@ function FormMaster<T extends Rekam>({
 
   const simpan = useMutation({
     mutationFn: (body: Record<string, unknown>) =>
-      baru
-        ? api(`/${cfg.slug}`, { method: "POST", body })
-        : api(`/${cfg.slug}/${rekam.id}`, { method: "PATCH", body }),
+      url
+        ? api(url, { method: "PATCH", body })
+        : api(`/${cfg.slug}`, { method: "POST", body }),
     onSuccess: () =>
       selesai(baru ? `${cfg.nama} ditambahkan` : `${cfg.nama} disimpan`),
     onError: (e) => terapkanError(form, e),
   })
   const muatUlang = useMutation({
-    mutationFn: () => api<Baris>(`/${cfg.slug}/${rekam?.id}`),
+    mutationFn: () => api<Baris>(url!),
     onSuccess: (terbaru) => {
       form.reset(nilaiAwal(isian, terbaru, portId))
       void queryClient.invalidateQueries({ queryKey: [cfg.slug] })
@@ -338,7 +351,7 @@ function FormMaster<T extends Rekam>({
     onError: (e) => terapkanError(form, e),
   })
   const hapus = useMutation({
-    mutationFn: () => api(`/${cfg.slug}/${rekam?.id}`, { method: "DELETE" }),
+    mutationFn: () => api(url!, { method: "DELETE" }),
     onSuccess: () => selesai(`${cfg.nama} dihapus`),
     onError: (e) => {
       setTanyaHapus(false)
@@ -401,9 +414,14 @@ function FormMaster<T extends Rekam>({
         judul={`Hapus ${cfg.nama.toLowerCase()}?`}
         deskripsi={
           <>
-            <strong>{String(baris?.[cfg.kolomNama] ?? "")}</strong> akan dihapus
-            permanen. Data yang sudah dipakai tidak bisa dihapus — cukup
-            nonaktifkan.
+            {cfg.kolomNama ? (
+              <strong>{String(baris?.[cfg.kolomNama] ?? "")}</strong>
+            ) : (
+              `${cfg.nama} ini`
+            )}{" "}
+            akan dihapus permanen.
+            {isian.some((i) => i.nama === "is_aktif") &&
+              " Data yang sudah dipakai tidak bisa dihapus — cukup nonaktifkan."}
           </>
         }
         aksi="Hapus"
@@ -431,6 +449,12 @@ export function Bidang({
 }) {
   const { me } = useRouteContext({ from: "/$port" })
   const { port } = useParams({ from: "/$port" })
+  const asal = i.jenis === "fk" ? (i.filterDari ?? {}) : {}
+  const nilaiAsal = useWatch({
+    control: form.control,
+    name: Object.values(asal),
+    disabled: !Object.keys(asal).length,
+  }) as unknown[] | undefined
   const id = `m-${i.nama}`
   const petunjuk = i.petunjuk && (
     <FieldDescription>{i.petunjuk}</FieldDescription>
@@ -552,8 +576,16 @@ export function Bidang({
             nilai={(field.value as number | null) ?? null}
             onUbah={field.onChange}
             label={i.labelFk}
-            filter={i.filter}
-            disabled={!bisaSimpan}
+            filter={{
+              ...i.filter,
+              ...Object.fromEntries(
+                Object.keys(asal).map((k, n) => [
+                  k,
+                  (nilaiAsal?.[n] as number | null) ?? undefined,
+                ])
+              ),
+            }}
+            disabled={!bisaSimpan || i.nonaktif}
             invalid={Boolean(galat)}
           />
         )}

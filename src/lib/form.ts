@@ -1,8 +1,21 @@
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form"
+import type { z } from "zod"
 
 import { ApiError } from "@/lib/api"
 
 export const KONFLIK = "UPDATE_CONFLICT"
+
+export const unik =
+  (kunci: string, pesan: string) =>
+  (baris: Record<string, unknown>[], ctx: z.RefinementCtx) => {
+    const ada = new Set<unknown>()
+    baris.forEach((b, i) => {
+      if (ada.has(b[kunci])) {
+        ctx.addIssue({ code: "custom", path: [i, kunci], message: pesan })
+      }
+      ada.add(b[kunci])
+    })
+  }
 
 export function terapkanError<T extends FieldValues>(
   form: UseFormReturn<T, unknown, unknown>,
