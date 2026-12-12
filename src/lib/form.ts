@@ -2,10 +2,20 @@ import type { FieldValues, Path, UseFormReturn } from "react-hook-form"
 
 import { ApiError } from "@/lib/api"
 
+export const KONFLIK = "UPDATE_CONFLICT"
+
 export function terapkanError<T extends FieldValues>(
   form: UseFormReturn<T, unknown, unknown>,
   e: unknown
 ) {
+  if (e instanceof ApiError && e.code === KONFLIK) {
+    form.setError("root", {
+      type: KONFLIK,
+      message:
+        "Data ini sudah diubah pengguna lain sejak Anda membukanya. Muat ulang data untuk melihat versi terbaru — isian Anda yang belum tersimpan akan dibuang.",
+    })
+    return
+  }
   if (e instanceof ApiError && e.details?.length) {
     e.details.forEach((d, i) =>
       form.setError(

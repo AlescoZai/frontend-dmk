@@ -5,9 +5,15 @@ import { PlusIcon } from "lucide-react"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 
+import {
+  BagianLipat,
+  TombolLipatSemua,
+  useLipatan,
+} from "@/components/bagian-lipat"
 import { ComboboxFK } from "@/components/combobox-fk"
 import { FormSheet } from "@/components/form-sheet"
 import { HalamanList, TanpaAkses } from "@/components/halaman-list"
+import { InputAngka } from "@/components/input-angka"
 import { InputTanggal } from "@/components/input-tanggal"
 import { Isian } from "@/components/isian"
 import { Konfirmasi } from "@/components/konfirmasi"
@@ -202,6 +208,8 @@ function Katalog() {
         </div>
       </Bagian>
 
+      <ContohAngka />
+      <ContohLipat />
       <ContohTabel />
       <ContohForm />
 
@@ -459,6 +467,99 @@ function ContohForm() {
         }}
         onBatal={() => setTanyaHapus(false)}
       />
+    </Bagian>
+  )
+}
+
+function ContohAngka() {
+  const [uang, setUang] = React.useState<string | null>("1500000.0000")
+  const [persen, setPersen] = React.useState<string | null>("2.5")
+  const [bulat, setBulat] = React.useState<string | null>("6000")
+
+  return (
+    <Bagian judul="Isian Angka">
+      <div className="grid max-w-md gap-4">
+        <Isian id="k-uang" label="Batas Max. Piutang (Rp)">
+          <InputAngka id="k-uang" value={uang} onChange={setUang} />
+        </Isian>
+        <Isian id="k-persen" label="Diskon (%)">
+          <InputAngka id="k-persen" value={persen} onChange={setPersen} />
+        </Isian>
+        <Isian id="k-bulat" label="Perhitungan Berat Volume (tanpa desimal)">
+          <InputAngka
+            id="k-bulat"
+            value={bulat}
+            onChange={setBulat}
+            desimal={0}
+          />
+        </Isian>
+        <p className="text-xs text-muted-foreground">
+          Dikirim ke API: {JSON.stringify(uang)} · {JSON.stringify(persen)} ·{" "}
+          {JSON.stringify(bulat)}
+        </p>
+        <InputAngka value="12.3456" onChange={() => {}} invalid />
+        <InputAngka value="1500000" onChange={() => {}} disabled />
+      </div>
+    </Bagian>
+  )
+}
+
+const LIPAT = ["data", "outgoing", "pajak"]
+
+function ContohLipat() {
+  const lipat = useLipatan(LIPAT, ["data"])
+  const [galat, setGalat] = React.useState(false)
+
+  return (
+    <Bagian judul="Bagian yang Bisa Dilipat">
+      <div className="flex max-w-xl flex-col gap-3">
+        <Field orientation="horizontal">
+          <Switch id="k-galat" checked={galat} onCheckedChange={setGalat} />
+          <FieldLabel htmlFor="k-galat">
+            Simulasikan galat di bagian Informasi Pajak
+          </FieldLabel>
+        </Field>
+        <TombolLipatSemua
+          semuaTerbuka={lipat.semuaTerbuka}
+          onUbah={lipat.ubahSemua}
+        />
+        <BagianLipat
+          judul="Data"
+          terbuka={lipat.terbuka("data")}
+          onUbah={(b) => lipat.ubah("data", b)}
+        >
+          <Isian id="k-l-nama" label="Nama" wajib>
+            <Input id="k-l-nama" defaultValue="PT CONTOH JAYA" />
+          </Isian>
+        </BagianLipat>
+        <BagianLipat
+          judul="Outgoing"
+          terbuka={lipat.terbuka("outgoing")}
+          onUbah={(b) => lipat.ubah("outgoing", b)}
+        >
+          <Isian id="k-l-batas" label="Batas Max. Piutang (Rp)">
+            <Input id="k-l-batas" defaultValue="0" />
+          </Isian>
+        </BagianLipat>
+        <BagianLipat
+          judul="Informasi Pajak"
+          terbuka={lipat.terbuka("pajak")}
+          onUbah={(b) => lipat.ubah("pajak", b)}
+          galat={galat}
+        >
+          <Isian
+            id="k-l-npwp"
+            label="Nomor NPWP / KTP"
+            galat={
+              galat
+                ? { type: "contoh", message: "Format NPWP tidak valid" }
+                : undefined
+            }
+          >
+            <Input id="k-l-npwp" aria-invalid={galat} defaultValue="12.3" />
+          </Isian>
+        </BagianLipat>
+      </div>
     </Bagian>
   )
 }

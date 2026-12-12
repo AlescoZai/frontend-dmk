@@ -5,6 +5,7 @@ import { createRouter, RouterProvider } from "@tanstack/react-router"
 
 import "./index.css"
 import { routeTree } from "./routeTree.gen"
+import { GalatHalaman } from "@/components/galat-halaman"
 import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { Toaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -19,7 +20,11 @@ const queryClient = new QueryClient({
     },
   },
 })
-const router = createRouter({ routeTree, context: { queryClient } })
+const router = createRouter({
+  routeTree,
+  context: { queryClient },
+  defaultErrorComponent: GalatHalaman,
+})
 
 saatSesiBerakhir(() => {
   queryClient.clear()

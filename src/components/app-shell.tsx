@@ -10,15 +10,23 @@ import {
   useRouter,
 } from "@tanstack/react-router"
 import {
+  BookOpenIcon,
+  CalendarCheckIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
   CircleIcon,
+  DatabaseIcon,
   HouseIcon,
   KeyRoundIcon,
   LayoutGridIcon,
   LogOutIcon,
   MapPinIcon,
+  PlaneIcon,
   Settings2Icon,
+  SlidersHorizontalIcon,
+  TagsIcon,
   UserIcon,
+  WalletIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -51,6 +59,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import { Separator } from "@/components/ui/separator"
 import {
   Sidebar,
@@ -59,13 +72,18 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarInput,
   SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar"
 import { toast } from "@/components/ui/toast"
 import {
@@ -81,39 +99,70 @@ type RuteMenu = (typeof RUTE_MENU)[keyof typeof RUTE_MENU]
 type MenuRingkas = components["schemas"]["MenuRingkas"]
 
 type ItemMenu = {
-  to: "/$port" | "/$port/katalog" | RuteMenu
+  to: "/$port" | "/$port/katalog"
   judul: string
   ikon: LucideIcon
 }
 
-const IKON_MODUL: Record<string, LucideIcon> = { SYS: Settings2Icon }
-
-function susunMenu(menu: MenuRingkas[]) {
-  const byKode = new Map(menu.map((m) => [m.kode, m]))
-  const grup = new Map<string, { akar: MenuRingkas; item: ItemMenu[] }>()
-  for (const m of [...menu].sort((a, b) => a.urutan - b.urutan)) {
-    const to = (RUTE_MENU as Record<string, RuteMenu | undefined>)[m.kode]
-    if (!to) continue
-    let akar = m
-    while (akar.induk && byKode.has(akar.induk)) akar = byKode.get(akar.induk)!
-    const g = grup.get(akar.kode) ?? { akar, item: [] }
-    g.item.push({
-      to,
-      judul: m.nama,
-      ikon: IKON_MODUL[akar.kode] ?? CircleIcon,
-    })
-    grup.set(akar.kode, g)
-  }
-  return [...grup.values()].sort((a, b) => a.akar.urutan - b.akar.urutan)
+type Simpul = {
+  kode: string
+  nama: string
+  to?: RuteMenu
+  anak: Simpul[]
+  leluhur: MenuRingkas[]
 }
+
+const IKON_MODUL: Record<string, LucideIcon> = {
+  MD: DatabaseIcon,
+  RT: TagsIcon,
+  CG: PlaneIcon,
+  FN: WalletIcon,
+  AC: BookOpenIcon,
+  PF: SlidersHorizontalIcon,
+  ABS: CalendarCheckIcon,
+  SYS: Settings2Icon,
+}
+const RUTE = RUTE_MENU as Record<string, RuteMenu | undefined>
+
+function susunPohon(menu: MenuRingkas[]) {
+  const anakDari = new Map<string | null, MenuRingkas[]>()
+  for (const m of menu) {
+    anakDari.set(m.induk ?? null, [...(anakDari.get(m.induk ?? null) ?? []), m])
+  }
+  const bangun = (induk: string | null, leluhur: MenuRingkas[]): Simpul[] =>
+    [...(anakDari.get(induk) ?? [])]
+      .sort((a, b) => a.urutan - b.urutan)
+      .flatMap((m) => {
+        const anak = bangun(m.kode, [...leluhur, m])
+        const to = RUTE[m.kode]
+        return to || anak.length
+          ? [{ kode: m.kode, nama: m.nama, to, anak, leluhur }]
+          : []
+      })
+  return bangun(null, [])
+}
+
+type Daun = Simpul & { to: RuteMenu }
+
+const daun = (pohon: Simpul[]): Daun[] =>
+  pohon.flatMap((s) => (s.to ? [s as Daun] : daun(s.anak)))
+
+const IKON_PANAH = "ml-auto transition-transform in-data-panel-open:rotate-90"
 
 function ItemSidebar({ item }: { item: ItemMenu }) {
   const { port } = useParams({ from: "/$port" })
   const matchRoute = useMatchRoute()
+  const { isMobile, setOpenMobile } = useSidebar()
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
-        render={<Link to={item.to} params={{ port }} />}
+        render={
+          <Link
+            to={item.to}
+            params={{ port }}
+            onClick={() => isMobile && setOpenMobile(false)}
+          />
+        }
         isActive={Boolean(matchRoute({ to: item.to, params: { port } }))}
         tooltip={item.judul}
       >
@@ -143,9 +192,229 @@ const TEMA = [
   { nilai: "system", label: "Ikut sistem" },
 ] as const
 
-export function AppShell() {
+function SidebarDMK() {
   const { me } = useRouteContext({ from: "/$port" })
-  const grupMenu = React.useMemo(() => susunMenu(me.menu), [me.menu])
+  const { port } = useParams({ from: "/$port" })
+  const matchRoute = useMatchRoute()
+  const { state, setOpen, isMobile, setOpenMobile } = useSidebar()
+  const pohon = React.useMemo(() => susunPohon(me.menu), [me.menu])
+  const semuaDaun = React.useMemo(() => daun(pohon), [pohon])
+  const kotakCari = React.useRef<HTMLInputElement>(null)
+  const [cari, setCari] = React.useState("")
+
+  const aktif = semuaDaun.find((d) =>
+    matchRoute({ to: d.to, params: { port }, fuzzy: true })
+  )
+  const jalurAktif = aktif?.leluhur.map((m) => m.kode) ?? []
+  const [terbuka, setTerbuka] = React.useState(() => new Set(jalurAktif))
+  const [jalurLalu, setJalurLalu] = React.useState(jalurAktif.join("/"))
+  if (jalurAktif.join("/") !== jalurLalu) {
+    setJalurLalu(jalurAktif.join("/"))
+    setTerbuka((s) => new Set([...s, ...jalurAktif]))
+  }
+
+  React.useEffect(() => {
+    function tekan(e: KeyboardEvent) {
+      if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "k") return
+      e.preventDefault()
+      if (isMobile) setOpenMobile(true)
+      else setOpen(true)
+      requestAnimationFrame(() => kotakCari.current?.focus())
+    }
+    window.addEventListener("keydown", tekan)
+    return () => window.removeEventListener("keydown", tekan)
+  }, [isMobile, setOpen, setOpenMobile])
+
+  const ubah = (kode: string, buka: boolean) => {
+    const modeIkon = state === "collapsed" && !isMobile
+    if (modeIkon) setOpen(true)
+    setTerbuka((s) => {
+      const n = new Set(s)
+      if (buka || modeIkon) n.add(kode)
+      else n.delete(kode)
+      return n
+    })
+  }
+  const pilih = () => {
+    setCari("")
+    if (isMobile) setOpenMobile(false)
+  }
+  const kata = cari.trim().toLowerCase()
+  const hasil = kata
+    ? semuaDaun.filter((d) => d.nama.toLowerCase().includes(kata))
+    : null
+
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarHeader>
+        <span className="truncate px-2 text-base font-semibold group-data-[collapsible=icon]:hidden">
+          DMK
+        </span>
+        <SidebarInput
+          ref={kotakCari}
+          type="search"
+          aria-label="Cari menu"
+          placeholder="Cari menu… (Ctrl+K)"
+          value={cari}
+          onChange={(e) => setCari(e.target.value)}
+          onKeyDown={(e) => e.key === "Escape" && setCari("")}
+          className="group-data-[collapsible=icon]:hidden"
+        />
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-1">
+              {MENU.map((item) => (
+                <ItemSidebar key={item.to} item={item} />
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        {hasil ? (
+          <SidebarGroup>
+            <SidebarGroupLabel>Hasil pencarian</SidebarGroupLabel>
+            <SidebarGroupContent>
+              {hasil.length === 0 && (
+                <p className="px-2 text-sm text-muted-foreground">
+                  Tidak ada menu yang cocok.
+                </p>
+              )}
+              <SidebarMenu className="gap-1">
+                {hasil.map((d) => (
+                  <SidebarMenuItem key={d.kode}>
+                    <SidebarMenuButton
+                      size="lg"
+                      render={
+                        <Link to={d.to} params={{ port }} onClick={pilih} />
+                      }
+                      isActive={d === aktif}
+                    >
+                      <span className="flex min-w-0 flex-col">
+                        <span className="truncate">{d.nama}</span>
+                        <span className="truncate text-xs text-muted-foreground">
+                          {d.leluhur.map((m) => m.nama).join(" › ")}
+                        </span>
+                      </span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ) : (
+          <SidebarGroup>
+            <SidebarGroupContent>
+              <SidebarMenu className="gap-1">
+                {pohon.map((modul) => {
+                  const Ikon = IKON_MODUL[modul.kode] ?? CircleIcon
+                  return (
+                    <Collapsible
+                      key={modul.kode}
+                      open={terbuka.has(modul.kode)}
+                      onOpenChange={(buka) => ubah(modul.kode, buka)}
+                      render={<SidebarMenuItem />}
+                    >
+                      <CollapsibleTrigger
+                        render={
+                          <SidebarMenuButton
+                            tooltip={modul.nama}
+                            isActive={
+                              state === "collapsed" &&
+                              jalurAktif.includes(modul.kode)
+                            }
+                          />
+                        }
+                      >
+                        <Ikon />
+                        <span>{modul.nama}</span>
+                        <ChevronRightIcon className={IKON_PANAH} />
+                      </CollapsibleTrigger>
+                      <CollapsibleContent>
+                        <SidebarMenuSub>
+                          {modul.anak.map((s) => (
+                            <Cabang
+                              key={s.kode}
+                              simpul={s}
+                              aktif={aktif}
+                              terbuka={terbuka}
+                              onUbah={ubah}
+                              onPilih={pilih}
+                            />
+                          ))}
+                        </SidebarMenuSub>
+                      </CollapsibleContent>
+                    </Collapsible>
+                  )
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
+      </SidebarContent>
+      <SidebarRail />
+    </Sidebar>
+  )
+}
+
+function Cabang({
+  simpul,
+  aktif,
+  terbuka,
+  onUbah,
+  onPilih,
+}: {
+  simpul: Simpul
+  aktif?: Daun
+  terbuka: Set<string>
+  onUbah: (kode: string, buka: boolean) => void
+  onPilih: () => void
+}) {
+  const { port } = useParams({ from: "/$port" })
+  const to = simpul.to
+  if (to) {
+    return (
+      <SidebarMenuSubItem>
+        <SidebarMenuSubButton
+          render={<Link to={to} params={{ port }} onClick={onPilih} />}
+          isActive={simpul === aktif}
+        >
+          <span>{simpul.nama}</span>
+        </SidebarMenuSubButton>
+      </SidebarMenuSubItem>
+    )
+  }
+  return (
+    <Collapsible
+      open={terbuka.has(simpul.kode)}
+      onOpenChange={(buka) => onUbah(simpul.kode, buka)}
+      render={<SidebarMenuSubItem />}
+    >
+      <CollapsibleTrigger
+        render={<SidebarMenuSubButton render={<button type="button" />} />}
+      >
+        <span>{simpul.nama}</span>
+        <ChevronRightIcon className={IKON_PANAH} />
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <SidebarMenuSub>
+          {simpul.anak.map((s) => (
+            <Cabang
+              key={s.kode}
+              simpul={s}
+              aktif={aktif}
+              terbuka={terbuka}
+              onUbah={onUbah}
+              onPilih={onPilih}
+            />
+          ))}
+        </SidebarMenuSub>
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
+
+export function AppShell() {
   const judul = useMatches({
     select: (matches) => matches.flatMap((m) => m.staticData.title ?? []),
   })
@@ -157,37 +426,7 @@ export function AppShell() {
 
   return (
     <SidebarProvider>
-      <Sidebar collapsible="icon">
-        <SidebarHeader>
-          <span className="truncate px-2 text-base font-semibold group-data-[collapsible=icon]:hidden">
-            DMK
-          </span>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu className="gap-1">
-                {MENU.map((item) => (
-                  <ItemSidebar key={item.to} item={item} />
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-          {grupMenu.map((g) => (
-            <SidebarGroup key={g.akar.kode}>
-              <SidebarGroupLabel>{g.akar.nama}</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu className="gap-1">
-                  {g.item.map((item) => (
-                    <ItemSidebar key={item.to} item={item} />
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          ))}
-        </SidebarContent>
-        <SidebarRail />
-      </Sidebar>
+      <SidebarDMK />
       <SidebarInset>
         <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
           <Tooltip>

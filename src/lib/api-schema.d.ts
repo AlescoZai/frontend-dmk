@@ -1013,6 +1013,8 @@ export interface paths {
                         nama: string;
                         mail_to?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -1028,6 +1030,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["kota"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -1111,6 +1151,8 @@ export interface paths {
                         nama?: string;
                         mail_to?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -1126,6 +1168,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["kota"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -1371,6 +1451,8 @@ export interface paths {
                         kode: string;
                         nama: string;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -1386,6 +1468,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["area"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -1473,6 +1593,8 @@ export interface paths {
                         kode?: string;
                         nama?: string;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -1488,6 +1610,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["area"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -1727,6 +1887,8 @@ export interface paths {
                         npwp?: string | null;
                         alamat?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -1742,6 +1904,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["company"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -1826,6 +2026,8 @@ export interface paths {
                         npwp?: string | null;
                         alamat?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -1841,6 +2043,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["company"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -1934,7 +2174,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         inisial: string;
                         /** @enum {string} */
                         kategori: "CENTER" | "AGENT";
@@ -1950,11 +2189,7 @@ export interface paths {
                         company_id?: number | null;
                         nama: string;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
@@ -2112,7 +2347,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         inisial: string;
                         /** @enum {string} */
                         kategori: "CENTER" | "AGENT";
@@ -2128,11 +2362,7 @@ export interface paths {
                         company_id?: number | null;
                         nama: string;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
@@ -2154,6 +2384,8 @@ export interface paths {
                         /** @enum {string} */
                         zona_waktu?: "Asia/Jakarta" | "Asia/Makassar" | "Asia/Jayapura";
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -2169,6 +2401,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["port"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -2248,7 +2518,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode?: string;
                         inisial?: string;
                         /** @enum {string} */
                         kategori?: "CENTER" | "AGENT";
@@ -2264,11 +2533,7 @@ export interface paths {
                         company_id?: number | null;
                         nama?: string;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
@@ -2290,6 +2555,8 @@ export interface paths {
                         /** @enum {string} */
                         zona_waktu?: "Asia/Jakarta" | "Asia/Makassar" | "Asia/Jayapura";
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -2305,6 +2572,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["port"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -2576,6 +2881,8 @@ export interface paths {
                         tgl_keluar?: string | null;
                         foto_path?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -2591,6 +2898,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["employee"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -2691,6 +3036,8 @@ export interface paths {
                         tgl_keluar?: string | null;
                         foto_path?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -2706,6 +3053,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["employee"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -3230,6 +3615,8 @@ export interface paths {
                         nama: string;
                         keterangan?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -3245,6 +3632,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["app_role"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -3328,6 +3753,8 @@ export interface paths {
                         nama?: string;
                         keterangan?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -3343,6 +3770,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["app_role"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -3862,7 +4327,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         nama: string;
                         is_aktif?: boolean;
                     };
@@ -4001,9 +4465,10 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         nama: string;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -4019,6 +4484,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["jenis_specific_cargo"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -4098,9 +4601,10 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode?: string;
                         nama?: string;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -4116,6 +4620,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["jenis_specific_cargo"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -4209,7 +4751,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         nama: string;
                         format_smu?: string | null;
                         /** @enum {string|null} */
@@ -4355,7 +4896,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         nama: string;
                         format_smu?: string | null;
                         /** @enum {string|null} */
@@ -4365,6 +4905,8 @@ export interface paths {
                         /** Format: int64 */
                         divisor_berat_volume?: number;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -4380,6 +4922,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["group_maskapai"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -4459,7 +5039,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode?: string;
                         nama?: string;
                         format_smu?: string | null;
                         /** @enum {string|null} */
@@ -4469,6 +5048,8 @@ export interface paths {
                         /** Format: int64 */
                         divisor_berat_volume?: number;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -4484,6 +5065,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["group_maskapai"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -4577,7 +5196,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -4596,7 +5214,35 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         fs_berat_minim_kg?: string;
+                        /** @enum {string|null} */
+                        pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
+                        penghitungan_surcharge?: string | null;
+                        /**
+                         * Format: decimal
+                         * @example 1500000.0000
+                         */
+                        berat_minim_kg?: string;
+                        /** Format: int64 */
+                        tipe_hitung_smu_per_kg?: number;
                         is_aktif?: boolean;
+                        /** @description Baris detail maskapai_berat_minim_khusus (dikirim bersama header, disimpan dalam satu transaksi) */
+                        berat_minim_khusus?: {
+                            /**
+                             * Format: int64
+                             * @description FK -> maskapai
+                             */
+                            maskapai_id: number;
+                            /**
+                             * Format: int64
+                             * @description FK -> kota
+                             */
+                            kota_id: number;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            berat_minim_kg?: string;
+                        }[];
                         /** @description Baris detail maskapai_ketentuan (dikirim bersama header, disimpan dalam satu transaksi) */
                         ketentuan?: {
                             /**
@@ -4618,16 +5264,6 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             berat_max_per_koli_kg?: string;
-                            /** @enum {string|null} */
-                            pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
-                            penghitungan_surcharge?: string | null;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            berat_minim_kg?: string;
-                            /** Format: int64 */
-                            tipe_hitung_smu_per_kg?: number;
                         }[];
                         /** @description Baris detail maskapai_range_kg (dikirim bersama header, disimpan dalam satu transaksi) */
                         range_kg?: {
@@ -4828,7 +5464,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -4847,7 +5482,37 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         fs_berat_minim_kg?: string;
+                        /** @enum {string|null} */
+                        pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
+                        penghitungan_surcharge?: string | null;
+                        /**
+                         * Format: decimal
+                         * @example 1500000.0000
+                         */
+                        berat_minim_kg?: string;
+                        /** Format: int64 */
+                        tipe_hitung_smu_per_kg?: number;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
+                        /** @description Baris detail maskapai_berat_minim_khusus (dikirim bersama header, disimpan dalam satu transaksi) */
+                        berat_minim_khusus?: {
+                            /**
+                             * Format: int64
+                             * @description FK -> maskapai
+                             */
+                            maskapai_id: number;
+                            /**
+                             * Format: int64
+                             * @description FK -> kota
+                             */
+                            kota_id: number;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            berat_minim_kg?: string;
+                        }[];
                         /** @description Baris detail maskapai_ketentuan (dikirim bersama header, disimpan dalam satu transaksi) */
                         ketentuan?: {
                             /**
@@ -4869,16 +5534,6 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             berat_max_per_koli_kg?: string;
-                            /** @enum {string|null} */
-                            pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
-                            penghitungan_surcharge?: string | null;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            berat_minim_kg?: string;
-                            /** Format: int64 */
-                            tipe_hitung_smu_per_kg?: number;
                         }[];
                         /** @description Baris detail maskapai_range_kg (dikirim bersama header, disimpan dalam satu transaksi) */
                         range_kg?: {
@@ -4955,6 +5610,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["maskapai"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -5034,7 +5727,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode?: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -5053,7 +5745,37 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         fs_berat_minim_kg?: string;
+                        /** @enum {string|null} */
+                        pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
+                        penghitungan_surcharge?: string | null;
+                        /**
+                         * Format: decimal
+                         * @example 1500000.0000
+                         */
+                        berat_minim_kg?: string;
+                        /** Format: int64 */
+                        tipe_hitung_smu_per_kg?: number;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
+                        /** @description Baris detail maskapai_berat_minim_khusus (dikirim bersama header, disimpan dalam satu transaksi) */
+                        berat_minim_khusus?: {
+                            /**
+                             * Format: int64
+                             * @description FK -> maskapai
+                             */
+                            maskapai_id: number;
+                            /**
+                             * Format: int64
+                             * @description FK -> kota
+                             */
+                            kota_id: number;
+                            /**
+                             * Format: decimal
+                             * @example 1500000.0000
+                             */
+                            berat_minim_kg?: string;
+                        }[];
                         /** @description Baris detail maskapai_ketentuan (dikirim bersama header, disimpan dalam satu transaksi) */
                         ketentuan?: {
                             /**
@@ -5075,16 +5797,6 @@ export interface paths {
                              * @example 1500000.0000
                              */
                             berat_max_per_koli_kg?: string;
-                            /** @enum {string|null} */
-                            pembulatan_berat_volume?: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
-                            penghitungan_surcharge?: string | null;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            berat_minim_kg?: string;
-                            /** Format: int64 */
-                            tipe_hitung_smu_per_kg?: number;
                         }[];
                         /** @description Baris detail maskapai_range_kg (dikirim bersama header, disimpan dalam satu transaksi) */
                         range_kg?: {
@@ -5164,130 +5876,7 @@ export interface paths {
                         };
                     };
                 };
-            };
-        };
-        trace?: never;
-    };
-    "/api/v1/maskapai-berat-minim-khusus": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Daftar maskapai_berat_minim_khusus (pagination)
-         * @description Filter: tambahkan query param nama kolom apa pun untuk filter exact (contoh ?kode=SUB), atau suffix __gte, __lte, __gt, __lt, __ne, __like (contoh ?grand_total_biaya__gte=1000000).
-         */
-        get: {
-            parameters: {
-                query?: {
-                    /** @description Nomor halaman */
-                    page?: number;
-                    /** @description Jumlah per halaman (maks 100) */
-                    limit?: number;
-                    /** @description Pencarian teks bebas pada kolom teks */
-                    q?: string;
-                    /** @description Kolom pengurutan (nama field apa pun) */
-                    sort?: string;
-                    order?: "asc" | "desc";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Daftar data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["maskapai_berat_minim_khusus"][];
-                            meta: {
-                                page: number;
-                                limit: number;
-                                total: number;
-                                totalPages: number;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Rate limit tercapai */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        /** Buat maskapai_berat_minim_khusus baru */
-        post: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /**
-                         * Format: int64
-                         * @description FK -> maskapai_ketentuan
-                         */
-                        ketentuan_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        berat_minim_kg?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terbuat */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["maskapai_berat_minim_khusus"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Duplikat / konflik idempotency */
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -5322,228 +5911,6 @@ export interface paths {
                                 details?: unknown;
                             };
                             requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/maskapai-berat-minim-khusus/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detail maskapai_berat_minim_khusus */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description Primary key record */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Detail data */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["maskapai_berat_minim_khusus"];
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Tidak ditemukan */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        /** Ganti seluruh maskapai_berat_minim_khusus (array detail: baris ber-id diubah, tanpa id ditambah, yang tidak dikirim dihapus) */
-        put: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key record */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /**
-                         * Format: int64
-                         * @description FK -> maskapai_ketentuan
-                         */
-                        ketentuan_id: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        berat_minim_kg?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["maskapai_berat_minim_khusus"];
-                            requestId: string;
-                        };
-                    };
-                };
-            };
-        };
-        post?: never;
-        /** Hapus maskapai_berat_minim_khusus */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key record */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Terhapus */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: {
-                                deleted: boolean;
-                                id: string;
-                            };
-                            requestId: string;
-                        };
-                    };
-                };
-                /** @description Masih dirujuk data lain */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example false */
-                            success?: boolean;
-                            error?: {
-                                /** @example VALIDATION_ERROR */
-                                code?: string;
-                                message?: string;
-                                details?: unknown;
-                            };
-                            requestId?: string;
-                        };
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        /** Update sebagian maskapai_berat_minim_khusus */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: {
-                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
-                    "Idempotency-Key"?: string;
-                };
-                path: {
-                    /** @description Primary key record */
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /**
-                         * Format: int64
-                         * @description FK -> maskapai_ketentuan
-                         */
-                        ketentuan_id?: number;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        berat_minim_kg?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Terupdate */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @example true */
-                            success: boolean;
-                            data: components["schemas"]["maskapai_berat_minim_khusus"];
-                            requestId: string;
                         };
                     };
                 };
@@ -5637,7 +6004,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -5646,11 +6012,7 @@ export interface paths {
                         nama: string;
                         nama_tagihan?: string | null;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
@@ -5671,28 +6033,16 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         batas_max_piutang?: string;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        ppn_persen?: string;
+                        /** @enum {string} */
+                        ppn_kategori?: "TIDAK_ADA" | "BESARAN_TERTENTU" | "UMUM";
                         perhitungan_ppn_outgoing?: string | null;
                         /** @enum {string} */
                         pph_handling_mode?: "TIDAK_ADA" | "PERSEN_2" | "MANUAL";
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        pph_handling_persen?: string;
                         perhitungan_pph_outgoing?: string | null;
                         update_ra_sesuai_vendor?: boolean;
                         tampilkan_biaya_ra?: boolean;
                         perhitungan_ppn_incoming?: string | null;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        pph_incoming_persen?: string;
+                        potong_pph_incoming?: boolean;
                         tampilkan_handling_incoming?: boolean;
                         /**
                          * Format: decimal
@@ -5720,11 +6070,6 @@ export interface paths {
                          */
                         disk_khusus_smu_persen?: string;
                         pakai_deposit?: boolean;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        saldo_awal_deposit?: string;
                         /**
                          * Format: decimal
                          * @example 1500000.0000
@@ -5894,7 +6239,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -5903,11 +6247,7 @@ export interface paths {
                         nama: string;
                         nama_tagihan?: string | null;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
@@ -5928,28 +6268,16 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         batas_max_piutang?: string;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        ppn_persen?: string;
+                        /** @enum {string} */
+                        ppn_kategori?: "TIDAK_ADA" | "BESARAN_TERTENTU" | "UMUM";
                         perhitungan_ppn_outgoing?: string | null;
                         /** @enum {string} */
                         pph_handling_mode?: "TIDAK_ADA" | "PERSEN_2" | "MANUAL";
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        pph_handling_persen?: string;
                         perhitungan_pph_outgoing?: string | null;
                         update_ra_sesuai_vendor?: boolean;
                         tampilkan_biaya_ra?: boolean;
                         perhitungan_ppn_incoming?: string | null;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        pph_incoming_persen?: string;
+                        potong_pph_incoming?: boolean;
                         tampilkan_handling_incoming?: boolean;
                         /**
                          * Format: decimal
@@ -5981,11 +6309,6 @@ export interface paths {
                          * Format: decimal
                          * @example 1500000.0000
                          */
-                        saldo_awal_deposit?: string;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
                         handling_outgoing_persen?: string;
                         handling_outgoing_tampil?: boolean;
                         /** @enum {string|null} */
@@ -5994,6 +6317,8 @@ export interface paths {
                         pajak_nama?: string | null;
                         pajak_alamat?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail konsumen_maskapai_diskon (dikirim bersama header, disimpan dalam satu transaksi) */
                         maskapai_diskon?: {
                             /**
@@ -6027,6 +6352,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["konsumen"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -6106,7 +6469,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode?: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -6115,11 +6477,7 @@ export interface paths {
                         nama?: string;
                         nama_tagihan?: string | null;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
@@ -6140,28 +6498,16 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         batas_max_piutang?: string;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        ppn_persen?: string;
+                        /** @enum {string} */
+                        ppn_kategori?: "TIDAK_ADA" | "BESARAN_TERTENTU" | "UMUM";
                         perhitungan_ppn_outgoing?: string | null;
                         /** @enum {string} */
                         pph_handling_mode?: "TIDAK_ADA" | "PERSEN_2" | "MANUAL";
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        pph_handling_persen?: string;
                         perhitungan_pph_outgoing?: string | null;
                         update_ra_sesuai_vendor?: boolean;
                         tampilkan_biaya_ra?: boolean;
                         perhitungan_ppn_incoming?: string | null;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        pph_incoming_persen?: string;
+                        potong_pph_incoming?: boolean;
                         tampilkan_handling_incoming?: boolean;
                         /**
                          * Format: decimal
@@ -6193,11 +6539,6 @@ export interface paths {
                          * Format: decimal
                          * @example 1500000.0000
                          */
-                        saldo_awal_deposit?: string;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
                         handling_outgoing_persen?: string;
                         handling_outgoing_tampil?: boolean;
                         /** @enum {string|null} */
@@ -6206,6 +6547,8 @@ export interface paths {
                         pajak_nama?: string | null;
                         pajak_alamat?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail konsumen_maskapai_diskon (dikirim bersama header, disimpan dalam satu transaksi) */
                         maskapai_diskon?: {
                             /**
@@ -6239,6 +6582,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["konsumen"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -6332,7 +6713,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -6340,22 +6720,15 @@ export interface paths {
                         port_id: number;
                         nama: string;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
                         email?: string | null;
                         no_hp1?: string | null;
                         no_hp2?: string | null;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        ppn_persen?: string;
+                        /** @enum {string} */
+                        ppn_kategori?: "TIDAK_ADA" | "BESARAN_TERTENTU" | "UMUM";
                         is_aktif?: boolean;
                     };
                 };
@@ -6493,7 +6866,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -6501,23 +6873,18 @@ export interface paths {
                         port_id: number;
                         nama: string;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
                         email?: string | null;
                         no_hp1?: string | null;
                         no_hp2?: string | null;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        ppn_persen?: string;
+                        /** @enum {string} */
+                        ppn_kategori?: "TIDAK_ADA" | "BESARAN_TERTENTU" | "UMUM";
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -6533,6 +6900,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["vendor"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -6612,7 +7017,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode?: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -6620,23 +7024,18 @@ export interface paths {
                         port_id?: number;
                         nama?: string;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
                         email?: string | null;
                         no_hp1?: string | null;
                         no_hp2?: string | null;
-                        /**
-                         * Format: decimal
-                         * @example 1500000.0000
-                         */
-                        ppn_persen?: string;
+                        /** @enum {string} */
+                        ppn_kategori?: "TIDAK_ADA" | "BESARAN_TERTENTU" | "UMUM";
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -6652,6 +7051,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["vendor"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -6745,7 +7182,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -6753,11 +7189,7 @@ export interface paths {
                         port_id: number;
                         nama: string;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
@@ -6901,7 +7333,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -6909,11 +7340,7 @@ export interface paths {
                         port_id: number;
                         nama: string;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
@@ -6921,6 +7348,8 @@ export interface paths {
                         no_hp1?: string | null;
                         no_hp2?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -6936,6 +7365,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["vendor_ra"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -7015,7 +7482,6 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        kode?: string;
                         /**
                          * Format: int64
                          * @description FK -> port
@@ -7023,11 +7489,7 @@ export interface paths {
                         port_id?: number;
                         nama?: string;
                         alamat?: string | null;
-                        /**
-                         * Format: int64
-                         * @description FK -> kota
-                         */
-                        kota_id?: number | null;
+                        kota?: string | null;
                         telp?: string | null;
                         fax?: string | null;
                         kontak_person?: string | null;
@@ -7035,6 +7497,8 @@ export interface paths {
                         no_hp1?: string | null;
                         no_hp2?: string | null;
                         is_aktif?: boolean;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -7050,6 +7514,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["vendor_ra"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -7143,59 +7645,20 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
+                        /** @description diisi saat tambah, diabaikan saat ubah */
                         no_akun: string;
                         nama: string;
                         /**
                          * Format: int64
-                         * @description FK -> akun
+                         * @description FK -> akun; diisi saat tambah, diabaikan saat ubah
                          */
                         parent_id?: number | null;
-                        /** Format: int64 */
+                        /**
+                         * Format: int64
+                         * @description diisi saat tambah, diabaikan saat ubah
+                         */
                         tipe_akun: number;
-                        normal_balance: string;
-                        statement: string;
-                        /** Format: int64 */
-                        level?: number;
-                        is_postable?: boolean;
-                        is_kas?: boolean;
-                        is_bank?: boolean;
                         is_aktif?: boolean;
-                        /** @description Baris detail akun_eliminasi (dikirim bersama header, disimpan dalam satu transaksi) */
-                        eliminasi?: {
-                            /**
-                             * Format: int64
-                             * @description FK -> akun
-                             */
-                            akun_id?: number;
-                            keterangan?: string | null;
-                        }[];
-                        /** @description Baris detail akun_saldo_awal (dikirim bersama header, disimpan dalam satu transaksi) */
-                        saldo_awal?: {
-                            /**
-                             * Format: int64
-                             * @description FK -> akun
-                             */
-                            akun_id: number;
-                            /**
-                             * Format: int64
-                             * @description FK -> port
-                             */
-                            port_id: number;
-                            /** Format: int64 */
-                            tahun: number;
-                            /** Format: date */
-                            tanggal: string;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            debit?: string;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            kredit?: string;
-                        }[];
                     };
                 };
             };
@@ -7270,10 +7733,7 @@ export interface paths {
         /** Detail akun */
         get: {
             parameters: {
-                query?: {
-                    /** @description Sertakan baris detail anak */
-                    include?: "children";
-                };
+                query?: never;
                 header?: never;
                 path: {
                     /** @description Primary key record */
@@ -7335,59 +7795,10 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        no_akun: string;
                         nama: string;
-                        /**
-                         * Format: int64
-                         * @description FK -> akun
-                         */
-                        parent_id?: number | null;
-                        /** Format: int64 */
-                        tipe_akun: number;
-                        normal_balance: string;
-                        statement: string;
-                        /** Format: int64 */
-                        level?: number;
-                        is_postable?: boolean;
-                        is_kas?: boolean;
-                        is_bank?: boolean;
                         is_aktif?: boolean;
-                        /** @description Baris detail akun_eliminasi (dikirim bersama header, disimpan dalam satu transaksi) */
-                        eliminasi?: {
-                            /**
-                             * Format: int64
-                             * @description FK -> akun
-                             */
-                            akun_id?: number;
-                            keterangan?: string | null;
-                        }[];
-                        /** @description Baris detail akun_saldo_awal (dikirim bersama header, disimpan dalam satu transaksi) */
-                        saldo_awal?: {
-                            /**
-                             * Format: int64
-                             * @description FK -> akun
-                             */
-                            akun_id: number;
-                            /**
-                             * Format: int64
-                             * @description FK -> port
-                             */
-                            port_id: number;
-                            /** Format: int64 */
-                            tahun: number;
-                            /** Format: date */
-                            tanggal: string;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            debit?: string;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            kredit?: string;
-                        }[];
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -7403,6 +7814,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["akun"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -7482,59 +7931,10 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        no_akun?: string;
                         nama?: string;
-                        /**
-                         * Format: int64
-                         * @description FK -> akun
-                         */
-                        parent_id?: number | null;
-                        /** Format: int64 */
-                        tipe_akun?: number;
-                        normal_balance?: string;
-                        statement?: string;
-                        /** Format: int64 */
-                        level?: number;
-                        is_postable?: boolean;
-                        is_kas?: boolean;
-                        is_bank?: boolean;
                         is_aktif?: boolean;
-                        /** @description Baris detail akun_eliminasi (dikirim bersama header, disimpan dalam satu transaksi) */
-                        eliminasi?: {
-                            /**
-                             * Format: int64
-                             * @description FK -> akun
-                             */
-                            akun_id?: number;
-                            keterangan?: string | null;
-                        }[];
-                        /** @description Baris detail akun_saldo_awal (dikirim bersama header, disimpan dalam satu transaksi) */
-                        saldo_awal?: {
-                            /**
-                             * Format: int64
-                             * @description FK -> akun
-                             */
-                            akun_id: number;
-                            /**
-                             * Format: int64
-                             * @description FK -> port
-                             */
-                            port_id: number;
-                            /** Format: int64 */
-                            tahun: number;
-                            /** Format: date */
-                            tanggal: string;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            debit?: string;
-                            /**
-                             * Format: decimal
-                             * @example 1500000.0000
-                             */
-                            kredit?: string;
-                        }[];
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -7550,6 +7950,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["akun"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -7900,6 +8338,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         jual_tarif_berat_minim?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_incoming_wh_handling (dikirim bersama header, disimpan dalam satu transaksi) */
                         handling?: {
                             /**
@@ -7951,6 +8391,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_incoming_wh"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -8071,6 +8549,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         jual_tarif_berat_minim?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_incoming_wh_handling (dikirim bersama header, disimpan dalam satu transaksi) */
                         handling?: {
                             /**
@@ -8122,6 +8602,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_incoming_wh"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -8496,6 +9014,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         jual_umum_per_kg?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_outgoing_wh_handling_jual (dikirim bersama header, disimpan dalam satu transaksi) */
                         handling_jual?: {
                             /**
@@ -8583,6 +9103,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_outgoing_wh"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -8697,6 +9255,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         jual_umum_per_kg?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_outgoing_wh_handling_jual (dikirim bersama header, disimpan dalam satu transaksi) */
                         handling_jual?: {
                             /**
@@ -8784,6 +9344,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_outgoing_wh"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -9059,6 +9657,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -9164,6 +9800,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_outgoing_wh_handling_jual_kota"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -9439,6 +10113,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -9544,6 +10256,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_outgoing_wh_jual_khusus_admin"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -9813,6 +10563,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         heavy_per_kg?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -9828,6 +10580,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_ra_pokok"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -9927,6 +10717,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         heavy_per_kg?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -9942,6 +10734,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_ra_pokok"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -10217,6 +11047,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -10322,6 +11190,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_ra_pokok_specific"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -10612,6 +11518,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         heavy_per_kg?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_ra_jual_specific (dikirim bersama header, disimpan dalam satu transaksi) */
                         specific?: {
                             /**
@@ -10645,6 +11553,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_ra_jual"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -10744,6 +11690,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         heavy_per_kg?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_ra_jual_specific (dikirim bersama header, disimpan dalam satu transaksi) */
                         specific?: {
                             /**
@@ -10777,6 +11725,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_ra_jual"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -11066,6 +12052,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         heavy_per_koli?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -11081,6 +12069,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_loading"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -11190,6 +12216,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         heavy_per_koli?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                     };
                 };
             };
@@ -11205,6 +12233,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_loading"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -11490,6 +12556,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -11600,6 +12704,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_loading_specific"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -12085,6 +13227,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         dg_tarif_per_smu?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_maskapai_pokok_charge (dikirim bersama header, disimpan dalam satu transaksi) */
                         charge?: {
                             /**
@@ -12229,6 +13373,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_maskapai_pokok"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -12370,6 +13552,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         dg_tarif_per_smu?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_maskapai_pokok_charge (dikirim bersama header, disimpan dalam satu transaksi) */
                         charge?: {
                             /**
@@ -12514,6 +13698,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_maskapai_pokok"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -12972,6 +14194,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         fs_jual_tarif_diatas?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_maskapai_jual_kota (dikirim bersama header, disimpan dalam satu transaksi) */
                         kota?: {
                             /**
@@ -13059,6 +14283,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_maskapai_jual"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -13215,6 +14477,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         fs_jual_tarif_diatas?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_maskapai_jual_kota (dikirim bersama header, disimpan dalam satu transaksi) */
                         kota?: {
                             /**
@@ -13302,6 +14566,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_maskapai_jual"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -13612,6 +14914,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         harga_pokok_void?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_maskapai_vendor_kota (dikirim bersama header, disimpan dalam satu transaksi) */
                         kota?: {
                             /**
@@ -13645,6 +14949,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_maskapai_vendor"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -13754,6 +15096,8 @@ export interface paths {
                          * @example 1500000.0000
                          */
                         harga_pokok_void?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
                         /** @description Baris detail rate_maskapai_vendor_kota (dikirim bersama header, disimpan dalam satu transaksi) */
                         kota?: {
                             /**
@@ -13787,6 +15131,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_maskapai_vendor"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -14147,6 +15529,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -14293,6 +15713,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["promo_maskapai"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -14580,6 +16038,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -14691,6 +16187,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_door_ambil"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -14988,6 +16522,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -15104,6 +16676,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["rate_door_kirim"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -17240,6 +18850,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -17342,6 +18990,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["default_akun"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -17617,6 +19303,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -17722,6 +19446,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["default_akun_kas_bank"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -18020,6 +19782,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -18135,6 +19935,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["shift"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -18408,6 +20246,44 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
             };
         };
         post?: never;
@@ -18512,6 +20388,44 @@ export interface paths {
                             success: boolean;
                             data: components["schemas"]["shift_roster"];
                             requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
                         };
                     };
                 };
@@ -19041,11 +20955,16 @@ export interface components {
             npwp: string | null;
             alamat: string | null;
             is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
         };
         port: {
             /** Format: int64 */
             readonly id: number;
-            kode: string;
+            readonly kode: string;
             inisial: string;
             /** @enum {string} */
             kategori: "CENTER" | "AGENT";
@@ -19061,11 +20980,7 @@ export interface components {
             company_id: number | null;
             nama: string;
             alamat: string | null;
-            /**
-             * Format: int64
-             * @description FK -> kota
-             */
-            kota_id: number | null;
+            kota: string | null;
             telp: string | null;
             fax: string | null;
             kontak_person: string | null;
@@ -19280,14 +21195,19 @@ export interface components {
         jenis_specific_cargo: {
             /** Format: int64 */
             readonly id: number;
-            kode: string;
+            readonly kode: string;
             nama: string;
             is_aktif: boolean;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
         };
         group_maskapai: {
             /** Format: int64 */
             readonly id: number;
-            kode: string;
+            readonly kode: string;
             nama: string;
             format_smu: string | null;
             /** @enum {string|null} */
@@ -19311,7 +21231,7 @@ export interface components {
         maskapai: {
             /** Format: int64 */
             readonly id: number;
-            kode: string;
+            readonly kode: string;
             /**
              * Format: int64
              * @description FK -> port
@@ -19330,6 +21250,16 @@ export interface components {
              * @example 1500000.0000
              */
             fs_berat_minim_kg: string;
+            /** @enum {string|null} */
+            pembulatan_berat_volume: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
+            penghitungan_surcharge: string | null;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            berat_minim_kg: string;
+            /** Format: int64 */
+            tipe_hitung_smu_per_kg: number;
             is_aktif: boolean;
             /**
              * @description UTC, format YYYY-MM-DD HH:mm:ss
@@ -19341,6 +21271,8 @@ export interface components {
              * @example 2026-12-10 11:22:43
              */
             readonly updated_at: string | null;
+            /** @description Baris detail maskapai_berat_minim_khusus — hanya ada bila ?include=children */
+            berat_minim_khusus?: components["schemas"]["maskapai_berat_minim_khusus"][];
             /** @description Baris detail maskapai_ketentuan — hanya ada bila ?include=children */
             ketentuan?: components["schemas"]["maskapai_ketentuan"][];
             /** @description Baris detail maskapai_range_kg — hanya ada bila ?include=children */
@@ -19372,25 +21304,15 @@ export interface components {
              * @example 1500000.0000
              */
             berat_max_per_koli_kg: string;
-            /** @enum {string|null} */
-            pembulatan_berat_volume: "ROUND_UP" | "ROUND_DOWN" | "ROUND_HALF" | null;
-            penghitungan_surcharge: string | null;
-            /**
-             * Format: decimal
-             * @example 1500000.0000
-             */
-            berat_minim_kg: string;
-            /** Format: int64 */
-            tipe_hitung_smu_per_kg: number;
         };
         maskapai_berat_minim_khusus: {
             /** Format: int64 */
             readonly id: number;
             /**
              * Format: int64
-             * @description FK -> maskapai_ketentuan
+             * @description FK -> maskapai
              */
-            ketentuan_id: number;
+            maskapai_id: number;
             /**
              * Format: int64
              * @description FK -> kota
@@ -19468,7 +21390,7 @@ export interface components {
         konsumen: {
             /** Format: int64 */
             readonly id: number;
-            kode: string;
+            readonly kode: string;
             /**
              * Format: int64
              * @description FK -> port
@@ -19477,11 +21399,7 @@ export interface components {
             nama: string;
             nama_tagihan: string | null;
             alamat: string | null;
-            /**
-             * Format: int64
-             * @description FK -> kota
-             */
-            kota_id: number | null;
+            kota: string | null;
             telp: string | null;
             fax: string | null;
             kontak_person: string | null;
@@ -19502,28 +21420,16 @@ export interface components {
              * @example 1500000.0000
              */
             batas_max_piutang: string;
-            /**
-             * Format: decimal
-             * @example 1500000.0000
-             */
-            ppn_persen: string;
+            /** @enum {string} */
+            ppn_kategori: "TIDAK_ADA" | "BESARAN_TERTENTU" | "UMUM";
             perhitungan_ppn_outgoing: string | null;
             /** @enum {string} */
             pph_handling_mode: "TIDAK_ADA" | "PERSEN_2" | "MANUAL";
-            /**
-             * Format: decimal
-             * @example 1500000.0000
-             */
-            pph_handling_persen: string;
             perhitungan_pph_outgoing: string | null;
             update_ra_sesuai_vendor: boolean;
             tampilkan_biaya_ra: boolean;
             perhitungan_ppn_incoming: string | null;
-            /**
-             * Format: decimal
-             * @example 1500000.0000
-             */
-            pph_incoming_persen: string;
+            potong_pph_incoming: boolean;
             tampilkan_handling_incoming: boolean;
             /**
              * Format: decimal
@@ -19555,7 +21461,7 @@ export interface components {
              * Format: decimal
              * @example 1500000.0000
              */
-            saldo_awal_deposit: string;
+            readonly saldo_awal_deposit: string;
             /**
              * Format: decimal
              * @example 1500000.0000
@@ -19603,7 +21509,7 @@ export interface components {
         vendor: {
             /** Format: int64 */
             readonly id: number;
-            kode: string;
+            readonly kode: string;
             /**
              * Format: int64
              * @description FK -> port
@@ -19611,22 +21517,15 @@ export interface components {
             port_id: number;
             nama: string;
             alamat: string | null;
-            /**
-             * Format: int64
-             * @description FK -> kota
-             */
-            kota_id: number | null;
+            kota: string | null;
             telp: string | null;
             fax: string | null;
             kontak_person: string | null;
             email: string | null;
             no_hp1: string | null;
             no_hp2: string | null;
-            /**
-             * Format: decimal
-             * @example 1500000.0000
-             */
-            ppn_persen: string;
+            /** @enum {string} */
+            ppn_kategori: "TIDAK_ADA" | "BESARAN_TERTENTU" | "UMUM";
             is_aktif: boolean;
             /**
              * @description UTC, format YYYY-MM-DD HH:mm:ss
@@ -19642,7 +21541,7 @@ export interface components {
         vendor_ra: {
             /** Format: int64 */
             readonly id: number;
-            kode: string;
+            readonly kode: string;
             /**
              * Format: int64
              * @description FK -> port
@@ -19650,11 +21549,7 @@ export interface components {
             port_id: number;
             nama: string;
             alamat: string | null;
-            /**
-             * Format: int64
-             * @description FK -> kota
-             */
-            kota_id: number | null;
+            kota: string | null;
             telp: string | null;
             fax: string | null;
             kontak_person: string | null;
@@ -19676,22 +21571,24 @@ export interface components {
         akun: {
             /** Format: int64 */
             readonly id: number;
+            /** @description diisi saat tambah, diabaikan saat ubah */
             no_akun: string;
             nama: string;
             /**
              * Format: int64
-             * @description FK -> akun
+             * @description FK -> akun; diisi saat tambah, diabaikan saat ubah
              */
             parent_id: number | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description diisi saat tambah, diabaikan saat ubah
+             */
             tipe_akun: number;
-            normal_balance: string;
-            statement: string;
+            readonly normal_balance: string;
+            readonly statement: string;
             /** Format: int64 */
-            level: number;
-            is_postable: boolean;
-            is_kas: boolean;
-            is_bank: boolean;
+            readonly level: number;
+            readonly is_postable: boolean;
             is_aktif: boolean;
             /**
              * @description UTC, format YYYY-MM-DD HH:mm:ss
@@ -19703,10 +21600,6 @@ export interface components {
              * @example 2026-12-10 11:22:43
              */
             readonly updated_at: string | null;
-            /** @description Baris detail akun_eliminasi — hanya ada bila ?include=children */
-            eliminasi?: components["schemas"]["akun_eliminasi"][];
-            /** @description Baris detail akun_saldo_awal — hanya ada bila ?include=children */
-            saldo_awal?: components["schemas"]["akun_saldo_awal"][];
         };
         akun_saldo_awal: {
             /** Format: int64 */

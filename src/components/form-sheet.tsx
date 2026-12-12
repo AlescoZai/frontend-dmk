@@ -21,6 +21,7 @@ export function FormSheet({
   menyimpan,
   bisaSimpan,
   galat,
+  onMuatUlang,
   aksiKiri,
   onSubmit,
   children,
@@ -33,6 +34,7 @@ export function FormSheet({
   menyimpan: boolean
   bisaSimpan: boolean
   galat?: string
+  onMuatUlang?: () => void
   aksiKiri?: React.ReactNode
   onSubmit: React.FormEventHandler<HTMLFormElement>
   children: React.ReactNode
@@ -64,9 +66,19 @@ export function FormSheet({
           >
             <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4">
               {galat && (
-                <p role="alert" className="text-sm text-destructive">
-                  {galat}
-                </p>
+                <div role="alert" className="flex flex-col items-start gap-2">
+                  <p className="text-sm text-destructive">{galat}</p>
+                  {onMuatUlang && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={onMuatUlang}
+                    >
+                      Muat ulang data
+                    </Button>
+                  )}
+                </div>
               )}
               {children}
             </div>

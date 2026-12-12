@@ -46,7 +46,7 @@ import { toast } from "@/components/ui/toast"
 import { api, apiDaftar, ApiError } from "@/lib/api"
 import type { components } from "@/lib/api-schema"
 import { formatTanggal, tanggalOpsional, teksOpsional } from "@/lib/format"
-import { terapkanError } from "@/lib/form"
+import { KONFLIK, terapkanError } from "@/lib/form"
 import { useIzin } from "@/lib/izin"
 
 type Karyawan = components["schemas"]["employee"]
@@ -254,11 +254,26 @@ const skema = z
     tgl_masuk: tanggalOpsional,
     tgl_keluar: tanggalOpsional,
     is_aktif: z.boolean(),
+    updated_at: z.string().nullable(),
   })
   .refine((d) => !d.tgl_masuk || !d.tgl_keluar || d.tgl_keluar >= d.tgl_masuk, {
     path: ["tgl_keluar"],
     message: "Tidak boleh sebelum Tgl Masuk",
   })
+
+const nilaiAwal = (k: Karyawan | null, portId: number) => ({
+  nik: k?.nik ?? "",
+  nama: k?.nama ?? "",
+  port_id: k?.port_id ?? portId,
+  jabatan: k?.jabatan ?? "",
+  supervisor_id: k?.supervisor_id ?? null,
+  no_hp: k?.no_hp ?? "",
+  email: k?.email ?? "",
+  tgl_masuk: formatTanggal(k?.tgl_masuk),
+  tgl_keluar: formatTanggal(k?.tgl_keluar),
+  is_aktif: k?.is_aktif ?? true,
+  updated_at: k?.updated_at ?? null,
+})
 
 function FormKaryawan({
   karyawan,
@@ -282,18 +297,7 @@ function FormKaryawan({
 
   const form = useForm<z.input<typeof skema>, unknown, z.output<typeof skema>>({
     resolver: zodResolver(skema),
-    defaultValues: {
-      nik: karyawan?.nik ?? "",
-      nama: karyawan?.nama ?? "",
-      port_id: karyawan?.port_id ?? portId,
-      jabatan: karyawan?.jabatan ?? "",
-      supervisor_id: karyawan?.supervisor_id ?? null,
-      no_hp: karyawan?.no_hp ?? "",
-      email: karyawan?.email ?? "",
-      tgl_masuk: formatTanggal(karyawan?.tgl_masuk),
-      tgl_keluar: formatTanggal(karyawan?.tgl_keluar),
-      is_aktif: karyawan?.is_aktif ?? true,
-    },
+    defaultValues: nilaiAwal(karyawan, portId),
   })
   const { errors, isDirty } = form.formState
 
@@ -310,6 +314,14 @@ function FormKaryawan({
         : api<Karyawan>(`/employee/${karyawan.id}`, { method: "PATCH", body }),
     onSuccess: () =>
       selesai(baru ? "Karyawan ditambahkan" : "Karyawan disimpan"),
+    onError: (e) => terapkanError(form, e),
+  })
+  const muatUlang = useMutation({
+    mutationFn: () => api<Karyawan>(`/employee/${karyawan?.id}`),
+    onSuccess: (terbaru) => {
+      form.reset(nilaiAwal(terbaru, portId))
+      void queryClient.invalidateQueries({ queryKey: ["employee"] })
+    },
     onError: (e) => terapkanError(form, e),
   })
   const hapus = useMutation({
@@ -336,6 +348,9 @@ function FormKaryawan({
         menyimpan={simpan.isPending}
         bisaSimpan={bisaSimpan}
         galat={errors.root?.message}
+        onMuatUlang={
+          errors.root?.type === KONFLIK ? () => muatUlang.mutate() : undefined
+        }
         onSubmit={form.handleSubmit((d) => simpan.mutate(d))}
         aksiKiri={
           !baru &&
