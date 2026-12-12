@@ -17,6 +17,7 @@ import { Route as PortIndexRouteImport } from './routes/$port/index'
 import { Route as PortKatalogRouteImport } from './routes/$port/katalog'
 import { Route as PortMasterDataRouteRouteImport } from './routes/$port/master-data/route'
 import { Route as PortSistemRouteRouteImport } from './routes/$port/sistem/route'
+import { Route as PortMasterDataAkunRouteImport } from './routes/$port/master-data/akun'
 import { Route as PortMasterDataAreaRouteImport } from './routes/$port/master-data/area'
 import { Route as PortMasterDataGroupMaskapaiRouteImport } from './routes/$port/master-data/group-maskapai'
 import { Route as PortMasterDataJenisSpecificCargoRouteImport } from './routes/$port/master-data/jenis-specific-cargo'
@@ -68,6 +69,11 @@ const PortSistemRouteRoute = PortSistemRouteRouteImport.update({
   id: '/sistem',
   path: '/sistem',
   getParentRoute: () => PortRouteRoute,
+} as any)
+const PortMasterDataAkunRoute = PortMasterDataAkunRouteImport.update({
+  id: '/akun',
+  path: '/akun',
+  getParentRoute: () => PortMasterDataRouteRoute,
 } as any)
 const PortMasterDataAreaRoute = PortMasterDataAreaRouteImport.update({
   id: '/area',
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/master-data/akun': typeof PortMasterDataAkunRoute
   '/$port/master-data/area': typeof PortMasterDataAreaRoute
   '/$port/master-data/group-maskapai': typeof PortMasterDataGroupMaskapaiRoute
   '/$port/master-data/jenis-specific-cargo': typeof PortMasterDataJenisSpecificCargoRoute
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port': typeof PortIndexRoute
+  '/$port/master-data/akun': typeof PortMasterDataAkunRoute
   '/$port/master-data/area': typeof PortMasterDataAreaRoute
   '/$port/master-data/group-maskapai': typeof PortMasterDataGroupMaskapaiRoute
   '/$port/master-data/jenis-specific-cargo': typeof PortMasterDataJenisSpecificCargoRoute
@@ -178,6 +186,7 @@ export interface FileRoutesById {
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/master-data/akun': typeof PortMasterDataAkunRoute
   '/$port/master-data/area': typeof PortMasterDataAreaRoute
   '/$port/master-data/group-maskapai': typeof PortMasterDataGroupMaskapaiRoute
   '/$port/master-data/jenis-specific-cargo': typeof PortMasterDataJenisSpecificCargoRoute
@@ -201,6 +210,7 @@ export interface FileRouteTypes {
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
+    | '/$port/master-data/akun'
     | '/$port/master-data/area'
     | '/$port/master-data/group-maskapai'
     | '/$port/master-data/jenis-specific-cargo'
@@ -221,6 +231,7 @@ export interface FileRouteTypes {
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port'
+    | '/$port/master-data/akun'
     | '/$port/master-data/area'
     | '/$port/master-data/group-maskapai'
     | '/$port/master-data/jenis-specific-cargo'
@@ -242,6 +253,7 @@ export interface FileRouteTypes {
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
+    | '/$port/master-data/akun'
     | '/$port/master-data/area'
     | '/$port/master-data/group-maskapai'
     | '/$port/master-data/jenis-specific-cargo'
@@ -319,6 +331,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/$port/sistem'
       preLoaderRoute: typeof PortSistemRouteRouteImport
       parentRoute: typeof PortRouteRoute
+    }
+    '/$port/master-data/akun': {
+      id: '/$port/master-data/akun'
+      path: '/akun'
+      fullPath: '/$port/master-data/akun'
+      preLoaderRoute: typeof PortMasterDataAkunRouteImport
+      parentRoute: typeof PortMasterDataRouteRoute
     }
     '/$port/master-data/area': {
       id: '/$port/master-data/area'
@@ -401,6 +420,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface PortMasterDataRouteRouteChildren {
+  PortMasterDataAkunRoute: typeof PortMasterDataAkunRoute
   PortMasterDataAreaRoute: typeof PortMasterDataAreaRoute
   PortMasterDataGroupMaskapaiRoute: typeof PortMasterDataGroupMaskapaiRoute
   PortMasterDataJenisSpecificCargoRoute: typeof PortMasterDataJenisSpecificCargoRoute
@@ -411,6 +431,7 @@ interface PortMasterDataRouteRouteChildren {
 }
 
 const PortMasterDataRouteRouteChildren: PortMasterDataRouteRouteChildren = {
+  PortMasterDataAkunRoute: PortMasterDataAkunRoute,
   PortMasterDataAreaRoute: PortMasterDataAreaRoute,
   PortMasterDataGroupMaskapaiRoute: PortMasterDataGroupMaskapaiRoute,
   PortMasterDataJenisSpecificCargoRoute: PortMasterDataJenisSpecificCargoRoute,
