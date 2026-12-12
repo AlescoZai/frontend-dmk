@@ -427,7 +427,7 @@ export function AppShell() {
   return (
     <SidebarProvider>
       <SidebarDMK />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
           <Tooltip>
             <TooltipTrigger render={<SidebarTrigger className="-ml-1" />} />
