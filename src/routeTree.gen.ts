@@ -16,6 +16,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortIndexRouteImport } from './routes/$port/index'
 import { Route as PortKatalogRouteImport } from './routes/$port/katalog'
 import { Route as PortMasterDataRouteRouteImport } from './routes/$port/master-data/route'
+import { Route as PortPreferencesRouteRouteImport } from './routes/$port/preferences/route'
 import { Route as PortRatesRouteRouteImport } from './routes/$port/rates/route'
 import { Route as PortSistemRouteRouteImport } from './routes/$port/sistem/route'
 import { Route as PortMasterDataAkunRouteImport } from './routes/$port/master-data/akun'
@@ -26,6 +27,7 @@ import { Route as PortMasterDataKotaRouteImport } from './routes/$port/master-da
 import { Route as PortMasterDataPortRouteImport } from './routes/$port/master-data/port'
 import { Route as PortMasterDataVendorRouteImport } from './routes/$port/master-data/vendor'
 import { Route as PortMasterDataVendorRaRouteImport } from './routes/$port/master-data/vendor-ra'
+import { Route as PortPreferencesDefaultAkunRouteImport } from './routes/$port/preferences/default-akun'
 import { Route as PortRatesDoorAmbilRouteImport } from './routes/$port/rates/door-ambil'
 import { Route as PortRatesDoorKirimRouteImport } from './routes/$port/rates/door-kirim'
 import { Route as PortRatesIncomingWhRouteImport } from './routes/$port/rates/incoming-wh'
@@ -80,6 +82,11 @@ const PortMasterDataRouteRoute = PortMasterDataRouteRouteImport.update({
   path: '/master-data',
   getParentRoute: () => PortRouteRoute,
 } as any)
+const PortPreferencesRouteRoute = PortPreferencesRouteRouteImport.update({
+  id: '/preferences',
+  path: '/preferences',
+  getParentRoute: () => PortRouteRoute,
+} as any)
 const PortRatesRouteRoute = PortRatesRouteRouteImport.update({
   id: '/rates',
   path: '/rates',
@@ -132,6 +139,12 @@ const PortMasterDataVendorRaRoute = PortMasterDataVendorRaRouteImport.update({
   path: '/vendor-ra',
   getParentRoute: () => PortMasterDataRouteRoute,
 } as any)
+const PortPreferencesDefaultAkunRoute =
+  PortPreferencesDefaultAkunRouteImport.update({
+    id: '/default-akun',
+    path: '/default-akun',
+    getParentRoute: () => PortPreferencesRouteRoute,
+  } as any)
 const PortRatesDoorAmbilRoute = PortRatesDoorAmbilRouteImport.update({
   id: '/door-ambil',
   path: '/door-ambil',
@@ -233,6 +246,7 @@ export interface FileRoutesByFullPath {
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
+  '/$port/preferences': typeof PortPreferencesRouteRouteWithChildren
   '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
@@ -245,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/$port/master-data/port': typeof PortMasterDataPortRoute
   '/$port/master-data/vendor': typeof PortMasterDataVendorRoute
   '/$port/master-data/vendor-ra': typeof PortMasterDataVendorRaRoute
+  '/$port/preferences/default-akun': typeof PortPreferencesDefaultAkunRoute
   '/$port/rates/door-ambil': typeof PortRatesDoorAmbilRoute
   '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
   '/$port/rates/incoming-wh': typeof PortRatesIncomingWhRoute
@@ -269,6 +284,7 @@ export interface FileRoutesByTo {
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
+  '/$port/preferences': typeof PortPreferencesRouteRouteWithChildren
   '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
@@ -281,6 +297,7 @@ export interface FileRoutesByTo {
   '/$port/master-data/port': typeof PortMasterDataPortRoute
   '/$port/master-data/vendor': typeof PortMasterDataVendorRoute
   '/$port/master-data/vendor-ra': typeof PortMasterDataVendorRaRoute
+  '/$port/preferences/default-akun': typeof PortPreferencesDefaultAkunRoute
   '/$port/rates/door-ambil': typeof PortRatesDoorAmbilRoute
   '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
   '/$port/rates/incoming-wh': typeof PortRatesIncomingWhRoute
@@ -307,6 +324,7 @@ export interface FileRoutesById {
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
+  '/$port/preferences': typeof PortPreferencesRouteRouteWithChildren
   '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
@@ -319,6 +337,7 @@ export interface FileRoutesById {
   '/$port/master-data/port': typeof PortMasterDataPortRoute
   '/$port/master-data/vendor': typeof PortMasterDataVendorRoute
   '/$port/master-data/vendor-ra': typeof PortMasterDataVendorRaRoute
+  '/$port/preferences/default-akun': typeof PortPreferencesDefaultAkunRoute
   '/$port/rates/door-ambil': typeof PortRatesDoorAmbilRoute
   '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
   '/$port/rates/incoming-wh': typeof PortRatesIncomingWhRoute
@@ -346,6 +365,7 @@ export interface FileRouteTypes {
     | '/ganti-password'
     | '/login'
     | '/$port/master-data'
+    | '/$port/preferences'
     | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
@@ -358,6 +378,7 @@ export interface FileRouteTypes {
     | '/$port/master-data/port'
     | '/$port/master-data/vendor'
     | '/$port/master-data/vendor-ra'
+    | '/$port/preferences/default-akun'
     | '/$port/rates/door-ambil'
     | '/$port/rates/door-kirim'
     | '/$port/rates/incoming-wh'
@@ -382,6 +403,7 @@ export interface FileRouteTypes {
     | '/ganti-password'
     | '/login'
     | '/$port/master-data'
+    | '/$port/preferences'
     | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
@@ -394,6 +416,7 @@ export interface FileRouteTypes {
     | '/$port/master-data/port'
     | '/$port/master-data/vendor'
     | '/$port/master-data/vendor-ra'
+    | '/$port/preferences/default-akun'
     | '/$port/rates/door-ambil'
     | '/$port/rates/door-kirim'
     | '/$port/rates/incoming-wh'
@@ -419,6 +442,7 @@ export interface FileRouteTypes {
     | '/ganti-password'
     | '/login'
     | '/$port/master-data'
+    | '/$port/preferences'
     | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
@@ -431,6 +455,7 @@ export interface FileRouteTypes {
     | '/$port/master-data/port'
     | '/$port/master-data/vendor'
     | '/$port/master-data/vendor-ra'
+    | '/$port/preferences/default-akun'
     | '/$port/rates/door-ambil'
     | '/$port/rates/door-kirim'
     | '/$port/rates/incoming-wh'
@@ -509,6 +534,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortMasterDataRouteRouteImport
       parentRoute: typeof PortRouteRoute
     }
+    '/$port/preferences': {
+      id: '/$port/preferences'
+      path: '/preferences'
+      fullPath: '/$port/preferences'
+      preLoaderRoute: typeof PortPreferencesRouteRouteImport
+      parentRoute: typeof PortRouteRoute
+    }
     '/$port/rates': {
       id: '/$port/rates'
       path: '/rates'
@@ -578,6 +610,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/$port/master-data/vendor-ra'
       preLoaderRoute: typeof PortMasterDataVendorRaRouteImport
       parentRoute: typeof PortMasterDataRouteRoute
+    }
+    '/$port/preferences/default-akun': {
+      id: '/$port/preferences/default-akun'
+      path: '/default-akun'
+      fullPath: '/$port/preferences/default-akun'
+      preLoaderRoute: typeof PortPreferencesDefaultAkunRouteImport
+      parentRoute: typeof PortPreferencesRouteRoute
     }
     '/$port/rates/door-ambil': {
       id: '/$port/rates/door-ambil'
@@ -741,6 +780,17 @@ const PortMasterDataRouteRouteChildren: PortMasterDataRouteRouteChildren = {
 const PortMasterDataRouteRouteWithChildren =
   PortMasterDataRouteRoute._addFileChildren(PortMasterDataRouteRouteChildren)
 
+interface PortPreferencesRouteRouteChildren {
+  PortPreferencesDefaultAkunRoute: typeof PortPreferencesDefaultAkunRoute
+}
+
+const PortPreferencesRouteRouteChildren: PortPreferencesRouteRouteChildren = {
+  PortPreferencesDefaultAkunRoute: PortPreferencesDefaultAkunRoute,
+}
+
+const PortPreferencesRouteRouteWithChildren =
+  PortPreferencesRouteRoute._addFileChildren(PortPreferencesRouteRouteChildren)
+
 interface PortRatesRouteRouteChildren {
   PortRatesDoorAmbilRoute: typeof PortRatesDoorAmbilRoute
   PortRatesDoorKirimRoute: typeof PortRatesDoorKirimRoute
@@ -791,6 +841,7 @@ const PortSistemRouteRouteWithChildren = PortSistemRouteRoute._addFileChildren(
 
 interface PortRouteRouteChildren {
   PortMasterDataRouteRoute: typeof PortMasterDataRouteRouteWithChildren
+  PortPreferencesRouteRoute: typeof PortPreferencesRouteRouteWithChildren
   PortRatesRouteRoute: typeof PortRatesRouteRouteWithChildren
   PortSistemRouteRoute: typeof PortSistemRouteRouteWithChildren
   PortKatalogRoute: typeof PortKatalogRoute
@@ -799,6 +850,7 @@ interface PortRouteRouteChildren {
 
 const PortRouteRouteChildren: PortRouteRouteChildren = {
   PortMasterDataRouteRoute: PortMasterDataRouteRouteWithChildren,
+  PortPreferencesRouteRoute: PortPreferencesRouteRouteWithChildren,
   PortRatesRouteRoute: PortRatesRouteRouteWithChildren,
   PortSistemRouteRoute: PortSistemRouteRouteWithChildren,
   PortKatalogRoute: PortKatalogRoute,

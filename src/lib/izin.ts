@@ -21,6 +21,7 @@ export const RUTE_MENU = {
   "RT.OUT.MASKAPAI_VENDOR": "/$port/rates/maskapai-vendor",
   "RT.DOOR.AMBIL": "/$port/rates/door-ambil",
   "RT.DOOR.KIRIM": "/$port/rates/door-kirim",
+  "PF.DEFAULT_AKUN": "/$port/preferences/default-akun",
   "SYS.PENGGUNA": "/$port/sistem/pengguna",
   "SYS.ROLE": "/$port/sistem/role",
   "SYS.KARYAWAN": "/$port/sistem/karyawan",
