@@ -128,7 +128,12 @@ export function FormTarif({
   urlTambah: string
   urlRekam: (rekam: Nilai) => string
   onTersimpan: (data: Nilai) => unknown
-  kepala: React.ReactNode
+  kepala:
+    | React.ReactNode
+    | ((k: {
+        form: UseFormReturn<Nilai>
+        bisaSimpan: boolean
+      }) => React.ReactNode)
   penuh?: boolean
   induk?: Record<string, unknown>
 }) {
@@ -184,7 +189,7 @@ export function FormTarif({
 
   return (
     <div className="flex flex-col gap-4">
-      {kepala}
+      {typeof kepala === "function" ? kepala({ form, bisaSimpan }) : kepala}
 
       <form
         noValidate

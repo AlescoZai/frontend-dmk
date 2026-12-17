@@ -17,6 +17,7 @@ import {
 } from "@/components/form-tarif-port"
 import {
   nilaiAwal,
+  PPN_SMU_MODE,
   skemaDari,
   type IsianMaster,
 } from "@/components/halaman-master"
@@ -75,11 +76,7 @@ const KELOMPOK: { judul: string; isian: IsianMaster[] }[] = [
         jenis: "pilihan",
         nama: "ppn_smu_mode",
         label: "PPN Harga Pokok SMU",
-        opsi: [
-          { value: "TANPA_PPN", label: "Tanpa PPN" },
-          { value: "TANPA_BIAYA_DOKUMEN", label: "Tanpa Biaya Dokumen" },
-          { value: "TERMASUK_BIAYA_DOKUMEN", label: "Termasuk Biaya Dokumen" },
-        ],
+        opsi: PPN_SMU_MODE,
         bawaan: "TANPA_PPN",
       },
     ],
@@ -154,6 +151,44 @@ const KONFIG: KonfigTarifInduk = {
   saringan: [
     { param: "asal", kolom: "kota_asal_id", slug: "kota", judul: "Kota Asal" },
   ],
+  salin: {
+    syarat: "Tipe",
+    cocok: (s, t) => s.tipe_hitung_smu_per_kg === t.tipe_hitung_smu_per_kg,
+    sesuaikan: async (nilai, sumber, tujuan) => {
+      const tipe = Number(tujuan.tipe_hitung_smu_per_kg)
+      const peta = new Map<number, number>()
+      if (tipe === 2) {
+        const [a, b] = await Promise.all(
+          [sumber.id, tujuan.id].map((id) =>
+            api<Maskapai>(`/maskapai/${id}?include=children`)
+          )
+        )
+        const keTujuan = new Map((b.range_kg ?? []).map((r) => [r.kode, r.id]))
+        for (const r of a.range_kg ?? []) {
+          const id = keTujuan.get(r.kode)
+          if (id != null) peta.set(r.id, id)
+        }
+      }
+      const kota = nilai.kota as Segmen[]
+      const hasil = kota.flatMap((k) => {
+        if (tipe === 2) {
+          const id =
+            k.kelas == null && k.range_kg_id != null
+              ? peta.get(k.range_kg_id)
+              : undefined
+          return id != null ? [{ ...k, range_kg_id: id }] : []
+        }
+        const sah =
+          k.range_kg_id == null &&
+          (tipe === 3 ? k.kelas != null : k.kelas == null)
+        return sah ? [k] : []
+      })
+      return {
+        nilai: { ...nilai, kota: hasil },
+        dilewati: kota.length - hasil.length,
+      }
+    },
+  },
   skema: skemaDari(SEMUA_ISIAN).extend({
     port_id: z.number(),
     kota_asal_id: z.number(),

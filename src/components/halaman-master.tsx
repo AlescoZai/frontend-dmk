@@ -635,3 +635,9 @@ export const TIPE_DEPOSIT = [
   { value: "DEPOSIT_CHECKLIST", label: "Deposit Checklist" },
   { value: "DEPOSIT_PENAGIHAN", label: "Deposit Penagihan" },
 ]
+
+export const PPN_SMU_MODE = [
+  { value: "TANPA_PPN", label: "Tanpa PPN" },
+  { value: "TANPA_BIAYA_DOKUMEN", label: "Tanpa Biaya Dokumen" },
+  { value: "TERMASUK_BIAYA_DOKUMEN", label: "Termasuk Biaya Dokumen" },
+]

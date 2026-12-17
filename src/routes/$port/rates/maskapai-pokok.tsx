@@ -12,6 +12,7 @@ import { DaftarRincian } from "@/components/daftar-rincian"
 import type { KonteksTarif } from "@/components/form-tarif-port"
 import {
   nilaiAwal,
+  PPN_SMU_MODE,
   skemaDari,
   type IsianMaster,
 } from "@/components/halaman-master"
@@ -63,11 +64,7 @@ const KELOMPOK: { judul: string; isian: IsianMaster[] }[] = [
         jenis: "pilihan",
         nama: "ppn_smu_mode",
         label: "PPN SMU",
-        opsi: [
-          { value: "TANPA_PPN", label: "Tanpa PPN" },
-          { value: "TANPA_BIAYA_DOKUMEN", label: "Tanpa Biaya Dokumen" },
-          { value: "TERMASUK_BIAYA_DOKUMEN", label: "Termasuk Biaya Dokumen" },
-        ],
+        opsi: PPN_SMU_MODE,
         bawaan: "TANPA_PPN",
       },
     ],
@@ -132,6 +129,7 @@ const KONFIG: KonfigTarifInduk = {
     slug: "group-maskapai",
     judul: "Group Maskapai",
   },
+  salin: {},
   skema: skemaDari(SEMUA_ISIAN).extend({
     port_id: z.number(),
     group_maskapai_id: z.number(),

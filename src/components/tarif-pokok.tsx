@@ -33,6 +33,7 @@ export function konfigTarifPokok(o: {
   menu: string
   judul: string
   induk: KonfigTarifInduk["induk"]
+  salin?: KonfigTarifInduk["salin"]
 }): KonfigTarifInduk {
   return {
     ...o,

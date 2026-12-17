@@ -1,12 +1,12 @@
 import * as React from "react"
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   Link,
   useNavigate,
   useParams,
   useRouteContext,
 } from "@tanstack/react-router"
-import { ChevronLeftIcon } from "lucide-react"
+import { ChevronLeftIcon, CopyIcon } from "lucide-react"
 
 import { ComboboxFK } from "@/components/combobox-fk"
 import {
@@ -17,6 +17,23 @@ import {
 } from "@/components/form-tarif-port"
 import { TanpaAkses } from "@/components/halaman-list"
 import { GagalMuat } from "@/components/tabel-data"
+import { Button } from "@/components/ui/button"
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import {
   Empty,
   EmptyDescription,
@@ -25,15 +42,19 @@ import {
 } from "@/components/ui/empty"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Spinner } from "@/components/ui/spinner"
+import { toast } from "@/components/ui/toast"
 import { api, apiSemua } from "@/lib/api"
 import type { CariInduk } from "@/lib/cari"
 import { useIzin } from "@/lib/izin"
 import { cn } from "@/lib/utils"
 
-type Induk = { id: number; kode: string; nama: string } & Record<
+export type Induk = { id: number; kode: string; nama: string } & Record<
   string,
   unknown
 >
+
+type SumberSalin = { induk: Induk; tarif: Nilai }
 
 type Saringan = {
   param: "asal" | "vendor"
@@ -51,8 +72,19 @@ export type KonfigTarifInduk = IntiTarif & {
     judul: string
     perPort?: boolean
     keterangan?: (induk: Induk) => string | undefined
+    ambil?: (portId: number) => Promise<Induk[]>
+    kosong?: string
   }
   saringan?: Saringan[]
+  salin?: {
+    syarat?: string
+    cocok?: (sumber: Induk, tujuan: Induk) => boolean
+    sesuaikan?: (
+      nilai: Nilai,
+      sumber: Induk,
+      tujuan: Induk
+    ) => Promise<{ nilai: Nilai; dilewati: number }>
+  }
   nilai: (rekam: Nilai | null, portId: number, indukId: number) => Nilai
 }
 
@@ -90,12 +122,19 @@ function DuaPanel({ cfg, from, indukId, pilihan = {} }: Props) {
   const portId = me.port_akses.find((p) => p.inisial === port)!.id
   const [cari, setCari] = React.useState("")
   const daftarInduk = useQuery({
-    queryKey: [cfg.induk.slug, "semua", cfg.induk.perPort ? portId : null],
+    queryKey: [
+      cfg.induk.slug,
+      "semua",
+      cfg.induk.perPort ? portId : null,
+      cfg.induk.ambil ? cfg.slug : null,
+    ],
     queryFn: () =>
-      apiSemua<Induk>(`/${cfg.induk.slug}`, {
-        port_id: cfg.induk.perPort ? portId : undefined,
-        sort: "kode",
-      }),
+      cfg.induk.ambil
+        ? cfg.induk.ambil(portId)
+        : apiSemua<Induk>(`/${cfg.induk.slug}`, {
+            port_id: cfg.induk.perPort ? portId : undefined,
+            sort: "kode",
+          }),
   })
   const daftarTarif = useQuery({
     queryKey: [cfg.slug, "daftar", portId],
@@ -195,7 +234,10 @@ function DuaPanel({ cfg, from, indukId, pilihan = {} }: Props) {
             ) : daftarInduk.data.length === 0 ? (
               <Kosong
                 judul={`Belum ada ${cfg.induk.judul}`}
-                teks={`Tambahkan ${cfg.induk.judul} di Master Data dulu.`}
+                teks={
+                  cfg.induk.kosong ??
+                  `Tambahkan ${cfg.induk.judul} di Master Data dulu.`
+                }
               />
             ) : (
               <div className="flex flex-col gap-2">
@@ -277,6 +319,14 @@ function DuaPanel({ cfg, from, indukId, pilihan = {} }: Props) {
                 tarif={tarifDari.get(terpilih.id)}
                 portId={portId}
                 pilihan={kunciPilihan}
+                sumber={daftarInduk.data!.flatMap((i) => {
+                  const t = tarifDari.get(i.id)
+                  return i.id !== terpilih.id &&
+                    t &&
+                    (cfg.salin?.cocok?.(i, terpilih) ?? true)
+                    ? [{ induk: i, tarif: t }]
+                    : []
+                })}
               />
             )}
           </section>
@@ -292,12 +342,14 @@ function MuatTarifInduk({
   tarif,
   portId,
   pilihan,
+  sumber,
 }: {
   cfg: KonfigTarifInduk
   induk: Induk
   tarif?: Nilai
   portId: number
   pilihan: Record<string, unknown>
+  sumber: SumberSalin[]
 }) {
   const queryClient = useQueryClient()
   const q = useQuery({
@@ -310,6 +362,10 @@ function MuatTarifInduk({
     return <GagalMuat onCobaLagi={() => void q.refetch()} />
   }
   const rekam = tarif ? (q.data ?? null) : null
+  const nilai = (r: Nilai | null) => ({
+    ...cfg.nilai(r, portId, induk.id),
+    ...pilihan,
+  })
 
   return (
     <FormTarif
@@ -317,7 +373,7 @@ function MuatTarifInduk({
       inti={cfg}
       rekam={rekam}
       portId={portId}
-      nilai={(r) => ({ ...cfg.nilai(r, portId, induk.id), ...pilihan })}
+      nilai={nilai}
       urlTambah={`/${cfg.slug}`}
       urlRekam={(r) => `/${cfg.slug}/${r.id}`}
       onTersimpan={async (data) => {
@@ -326,16 +382,177 @@ function MuatTarifInduk({
       }}
       penuh={false}
       induk={induk}
-      kepala={
-        <div className="flex flex-col gap-1">
-          <h2 className="text-base font-medium">
-            {induk.kode} — {induk.nama}
-          </h2>
-          {!rekam && (
-            <p className="text-sm text-muted-foreground">Tarif belum diisi.</p>
+      kepala={({ form, bisaSimpan }) => (
+        <div className="flex flex-wrap items-start gap-2">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <h2 className="text-base font-medium">
+              {induk.kode} — {induk.nama}
+            </h2>
+            {!rekam && (
+              <p className="text-sm text-muted-foreground">
+                Tarif belum diisi.
+              </p>
+            )}
+          </div>
+          {cfg.salin && bisaSimpan && (
+            <SalinDari
+              cfg={cfg}
+              induk={induk}
+              sumber={sumber}
+              nilai={nilai}
+              onSalin={(n) =>
+                form.reset(
+                  { ...n, updated_at: form.getValues("updated_at") },
+                  { keepDefaultValues: true }
+                )
+              }
+            />
           )}
         </div>
-      }
+      )}
     />
+  )
+}
+
+const tanpaId = (v: unknown): unknown =>
+  Array.isArray(v)
+    ? v.map(tanpaId)
+    : v && typeof v === "object"
+      ? Object.fromEntries(
+          Object.entries(v)
+            .filter(([k]) => k !== "id")
+            .map(([k, x]) => [k, tanpaId(x)])
+        )
+      : v
+
+function SalinDari({
+  cfg,
+  induk,
+  sumber,
+  nilai,
+  onSalin,
+}: {
+  cfg: KonfigTarifInduk
+  induk: Induk
+  sumber: SumberSalin[]
+  nilai: (r: Nilai) => Nilai
+  onSalin: (nilai: Nilai) => void
+}) {
+  const queryClient = useQueryClient()
+  const [buka, setBuka] = React.useState(false)
+  const [pilih, setPilih] = React.useState<SumberSalin | null>(null)
+  const lingkup = [
+    ...(cfg.saringan ?? []).map((s) => s.judul),
+    cfg.salin?.syarat,
+  ].filter(Boolean)
+
+  const salin = useMutation({
+    mutationFn: async (s: SumberSalin) => {
+      const rekam = await queryClient.fetchQuery({
+        queryKey: [cfg.slug, "detail", s.tarif.id],
+        queryFn: () =>
+          api<Nilai>(`/${cfg.slug}/${s.tarif.id}?include=children`),
+      })
+      const dasar = tanpaId(nilai(rekam)) as Nilai
+      return cfg.salin?.sesuaikan
+        ? cfg.salin.sesuaikan(dasar, s.induk, induk)
+        : { nilai: dasar, dilewati: 0 }
+    },
+    onSuccess: (hasil, s) => {
+      onSalin(hasil.nilai)
+      tutup()
+      toast.add({
+        title: `Isian disalin dari ${labelKode(s.induk)}`,
+        description: `${hasil.dilewati ? `${hasil.dilewati} baris tidak cocok dengan ${induk.kode} dan dilewati. ` : ""}Belum tersimpan — periksa lalu tekan Simpan.`,
+        type: "success",
+      })
+    },
+  })
+
+  function tutup() {
+    setBuka(false)
+    setPilih(null)
+    salin.reset()
+  }
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        onClick={() => setBuka(true)}
+      >
+        <CopyIcon />
+        Salin dari…
+      </Button>
+      <Dialog open={buka} onOpenChange={(b) => (b ? setBuka(true) : tutup())}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Salin tarif dari…</DialogTitle>
+            <DialogDescription>
+              Semua isian tarif {induk.kode} — {induk.nama} di layar ini akan
+              diganti dengan isian dari {cfg.induk.judul} yang dipilih. Belum
+              ada yang tersimpan sampai Anda menekan Simpan.
+            </DialogDescription>
+          </DialogHeader>
+          {sumber.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              Belum ada {cfg.induk.judul} lain yang sudah bertarif
+              {lingkup.length > 0 &&
+                ` dengan ${lingkup.join(" dan ")} yang sama`}
+              .
+            </p>
+          ) : (
+            <div className="flex flex-col gap-1">
+              <label htmlFor="salin-sumber" className="text-sm font-medium">
+                {cfg.induk.judul} sumber
+              </label>
+              <Combobox<SumberSalin>
+                items={sumber}
+                value={pilih}
+                onValueChange={setPilih}
+                itemToStringLabel={(s) => labelKode(s.induk)}
+                isItemEqualToValue={(a, b) => a.induk.id === b.induk.id}
+              >
+                <ComboboxInput
+                  id="salin-sumber"
+                  placeholder="Ketik untuk mencari…"
+                  showClear
+                />
+                <ComboboxContent>
+                  <ComboboxEmpty>Tidak ditemukan</ComboboxEmpty>
+                  <ComboboxList>
+                    {(s: SumberSalin) => (
+                      <ComboboxItem key={s.induk.id} value={s}>
+                        {labelKode(s.induk)}
+                      </ComboboxItem>
+                    )}
+                  </ComboboxList>
+                </ComboboxContent>
+              </Combobox>
+            </div>
+          )}
+          {salin.isError && (
+            <p role="alert" className="text-sm text-destructive">
+              Tarif sumber gagal dimuat. Coba lagi.
+            </p>
+          )}
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={tutup}>
+              Batal
+            </Button>
+            <Button
+              type="button"
+              disabled={!pilih || salin.isPending}
+              onClick={() => pilih && salin.mutate(pilih)}
+            >
+              {salin.isPending && <Spinner />}
+              Salin
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }

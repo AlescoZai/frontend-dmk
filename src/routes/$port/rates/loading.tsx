@@ -13,6 +13,7 @@ const KONFIG = konfigTarifPokok({
     slug: "group-maskapai",
     judul: "Group Maskapai",
   },
+  salin: {},
 })
 
 export const Route = createFileRoute("/$port/rates/loading")({
