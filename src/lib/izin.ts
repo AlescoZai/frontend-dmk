@@ -11,6 +11,8 @@ export const RUTE_MENU = {
   "MD.GROUP_MASKAPAI": "/$port/master-data/group-maskapai",
   "MD.MASKAPAI": "/$port/master-data/maskapai",
   "MD.AKUN": "/$port/master-data/akun",
+  "RT.IN.WAREHOUSE": "/$port/rates/incoming-wh",
+  "RT.OUT.WAREHOUSE": "/$port/rates/outgoing-wh",
   "RT.OUT.RA_JUAL": "/$port/rates/ra-jual",
   "RT.DOOR.AMBIL": "/$port/rates/door-ambil",
   "RT.DOOR.KIRIM": "/$port/rates/door-kirim",

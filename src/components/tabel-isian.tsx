@@ -1,6 +1,7 @@
 import { PlusIcon, Trash2Icon } from "lucide-react"
 import {
   Controller,
+  get,
   useFieldArray,
   type Control,
   type UseFormReturn,
@@ -54,7 +55,7 @@ export function TabelIsian({
     name: nama,
     keyName: "kunci",
   })
-  const galat = (form.formState.errors as Record<string, unknown>)[nama] as
+  const galat = get(form.formState.errors, nama) as
     | (Record<number, Record<string, Galat>> & {
         message?: string
         root?: Galat

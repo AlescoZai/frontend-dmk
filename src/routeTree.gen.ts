@@ -28,6 +28,8 @@ import { Route as PortMasterDataVendorRouteImport } from './routes/$port/master-
 import { Route as PortMasterDataVendorRaRouteImport } from './routes/$port/master-data/vendor-ra'
 import { Route as PortRatesDoorAmbilRouteImport } from './routes/$port/rates/door-ambil'
 import { Route as PortRatesDoorKirimRouteImport } from './routes/$port/rates/door-kirim'
+import { Route as PortRatesIncomingWhRouteImport } from './routes/$port/rates/incoming-wh'
+import { Route as PortRatesOutgoingWhRouteImport } from './routes/$port/rates/outgoing-wh'
 import { Route as PortRatesRaJualRouteImport } from './routes/$port/rates/ra-jual'
 import { Route as PortSistemAuditLogRouteImport } from './routes/$port/sistem/audit-log'
 import { Route as PortSistemKaryawanRouteImport } from './routes/$port/sistem/karyawan'
@@ -135,6 +137,16 @@ const PortRatesDoorKirimRoute = PortRatesDoorKirimRouteImport.update({
   path: '/door-kirim',
   getParentRoute: () => PortRatesRouteRoute,
 } as any)
+const PortRatesIncomingWhRoute = PortRatesIncomingWhRouteImport.update({
+  id: '/incoming-wh',
+  path: '/incoming-wh',
+  getParentRoute: () => PortRatesRouteRoute,
+} as any)
+const PortRatesOutgoingWhRoute = PortRatesOutgoingWhRouteImport.update({
+  id: '/outgoing-wh',
+  path: '/outgoing-wh',
+  getParentRoute: () => PortRatesRouteRoute,
+} as any)
 const PortRatesRaJualRoute = PortRatesRaJualRouteImport.update({
   id: '/ra-jual',
   path: '/ra-jual',
@@ -205,6 +217,8 @@ export interface FileRoutesByFullPath {
   '/$port/master-data/vendor-ra': typeof PortMasterDataVendorRaRoute
   '/$port/rates/door-ambil': typeof PortRatesDoorAmbilRoute
   '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
+  '/$port/rates/incoming-wh': typeof PortRatesIncomingWhRoute
+  '/$port/rates/outgoing-wh': typeof PortRatesOutgoingWhRoute
   '/$port/rates/ra-jual': typeof PortRatesRaJualRoute
   '/$port/sistem/audit-log': typeof PortSistemAuditLogRoute
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
@@ -234,6 +248,8 @@ export interface FileRoutesByTo {
   '/$port/master-data/vendor-ra': typeof PortMasterDataVendorRaRoute
   '/$port/rates/door-ambil': typeof PortRatesDoorAmbilRoute
   '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
+  '/$port/rates/incoming-wh': typeof PortRatesIncomingWhRoute
+  '/$port/rates/outgoing-wh': typeof PortRatesOutgoingWhRoute
   '/$port/rates/ra-jual': typeof PortRatesRaJualRoute
   '/$port/sistem/audit-log': typeof PortSistemAuditLogRoute
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
@@ -265,6 +281,8 @@ export interface FileRoutesById {
   '/$port/master-data/vendor-ra': typeof PortMasterDataVendorRaRoute
   '/$port/rates/door-ambil': typeof PortRatesDoorAmbilRoute
   '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
+  '/$port/rates/incoming-wh': typeof PortRatesIncomingWhRoute
+  '/$port/rates/outgoing-wh': typeof PortRatesOutgoingWhRoute
   '/$port/rates/ra-jual': typeof PortRatesRaJualRoute
   '/$port/sistem/audit-log': typeof PortSistemAuditLogRoute
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
@@ -297,6 +315,8 @@ export interface FileRouteTypes {
     | '/$port/master-data/vendor-ra'
     | '/$port/rates/door-ambil'
     | '/$port/rates/door-kirim'
+    | '/$port/rates/incoming-wh'
+    | '/$port/rates/outgoing-wh'
     | '/$port/rates/ra-jual'
     | '/$port/sistem/audit-log'
     | '/$port/sistem/karyawan'
@@ -326,6 +346,8 @@ export interface FileRouteTypes {
     | '/$port/master-data/vendor-ra'
     | '/$port/rates/door-ambil'
     | '/$port/rates/door-kirim'
+    | '/$port/rates/incoming-wh'
+    | '/$port/rates/outgoing-wh'
     | '/$port/rates/ra-jual'
     | '/$port/sistem/audit-log'
     | '/$port/sistem/karyawan'
@@ -356,6 +378,8 @@ export interface FileRouteTypes {
     | '/$port/master-data/vendor-ra'
     | '/$port/rates/door-ambil'
     | '/$port/rates/door-kirim'
+    | '/$port/rates/incoming-wh'
+    | '/$port/rates/outgoing-wh'
     | '/$port/rates/ra-jual'
     | '/$port/sistem/audit-log'
     | '/$port/sistem/karyawan'
@@ -509,6 +533,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortRatesDoorKirimRouteImport
       parentRoute: typeof PortRatesRouteRoute
     }
+    '/$port/rates/incoming-wh': {
+      id: '/$port/rates/incoming-wh'
+      path: '/incoming-wh'
+      fullPath: '/$port/rates/incoming-wh'
+      preLoaderRoute: typeof PortRatesIncomingWhRouteImport
+      parentRoute: typeof PortRatesRouteRoute
+    }
+    '/$port/rates/outgoing-wh': {
+      id: '/$port/rates/outgoing-wh'
+      path: '/outgoing-wh'
+      fullPath: '/$port/rates/outgoing-wh'
+      preLoaderRoute: typeof PortRatesOutgoingWhRouteImport
+      parentRoute: typeof PortRatesRouteRoute
+    }
     '/$port/rates/ra-jual': {
       id: '/$port/rates/ra-jual'
       path: '/ra-jual'
@@ -611,12 +649,16 @@ const PortMasterDataRouteRouteWithChildren =
 interface PortRatesRouteRouteChildren {
   PortRatesDoorAmbilRoute: typeof PortRatesDoorAmbilRoute
   PortRatesDoorKirimRoute: typeof PortRatesDoorKirimRoute
+  PortRatesIncomingWhRoute: typeof PortRatesIncomingWhRoute
+  PortRatesOutgoingWhRoute: typeof PortRatesOutgoingWhRoute
   PortRatesRaJualRoute: typeof PortRatesRaJualRoute
 }
 
 const PortRatesRouteRouteChildren: PortRatesRouteRouteChildren = {
   PortRatesDoorAmbilRoute: PortRatesDoorAmbilRoute,
   PortRatesDoorKirimRoute: PortRatesDoorKirimRoute,
+  PortRatesIncomingWhRoute: PortRatesIncomingWhRoute,
+  PortRatesOutgoingWhRoute: PortRatesOutgoingWhRoute,
   PortRatesRaJualRoute: PortRatesRaJualRoute,
 }
 

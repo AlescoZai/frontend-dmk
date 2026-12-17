@@ -1,9 +1,15 @@
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form"
-import type { z } from "zod"
+import { z } from "zod"
 
 import { ApiError } from "@/lib/api"
 
 export const KONFLIK = "UPDATE_CONFLICT"
+
+export const ANGKA = z
+  .string()
+  .nullable()
+  .transform((v) => v ?? "0")
+export const PERSEN = ANGKA.refine((v) => Number(v) <= 100, "Maksimal 100")
 
 export const unik =
   (kunci: string, pesan: string) =>
