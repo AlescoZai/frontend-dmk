@@ -5,6 +5,10 @@ export type CariMaster = {
   q?: string
 }
 
+export const cariInduk = (s: Record<string, unknown>): { induk?: number } => ({
+  induk: Number(s.induk) > 0 ? Math.floor(Number(s.induk)) : undefined,
+})
+
 export const cariMaster =
   (urut: string[]) =>
   (s: Record<string, unknown>): CariMaster => ({

@@ -22,6 +22,7 @@ import { toast } from "@/components/ui/toast"
 import { api, ApiError } from "@/lib/api"
 import { KONFLIK, terapkanError } from "@/lib/form"
 import { useIzin } from "@/lib/izin"
+import { cn } from "@/lib/utils"
 
 export type Nilai = Record<string, unknown>
 
@@ -32,14 +33,27 @@ export type KonteksTarif = {
   bidang: (daftar: IsianMaster[]) => React.ReactNode
 }
 
-export type KonfigTarif = {
-  slug: string
+export type IntiTarif = {
   menu: string
   judul: string
-  keterangan: string
   skema: z.ZodType<Nilai, Nilai>
-  nilai: (rekam: Nilai | null, portId: number) => Nilai
   Isi: React.ComponentType<KonteksTarif>
+}
+
+export type KonfigTarif = IntiTarif & {
+  slug: string
+  keterangan: string
+  nilai: (rekam: Nilai | null, portId: number) => Nilai
+}
+
+export function MemuatTarif() {
+  return (
+    <div className="flex flex-col gap-3">
+      {Array.from({ length: 4 }, (_, i) => (
+        <Skeleton key={i} className="h-10" />
+      ))}
+    </div>
+  )
 }
 
 export function HalamanTarifPort({ cfg }: { cfg: KonfigTarif }) {
@@ -49,11 +63,13 @@ export function HalamanTarifPort({ cfg }: { cfg: KonfigTarif }) {
 }
 
 function MuatTarif({ cfg }: { cfg: KonfigTarif }) {
+  const queryClient = useQueryClient()
   const { me } = useRouteContext({ from: "/$port" })
   const { port } = useParams({ from: "/$port" })
   const portId = me.port_akses.find((p) => p.inisial === port)!.id
+  const kunci = [cfg.slug, portId]
   const q = useQuery({
-    queryKey: [cfg.slug, portId],
+    queryKey: kunci,
     queryFn: async () => {
       try {
         return await api<Nilai>(`/${cfg.slug}/${portId}?include=children`)
@@ -63,48 +79,61 @@ function MuatTarif({ cfg }: { cfg: KonfigTarif }) {
       }
     },
   })
-  if (q.status === "pending") {
-    return (
-      <div className="flex flex-col gap-3">
-        {Array.from({ length: 4 }, (_, i) => (
-          <Skeleton key={i} className="h-10" />
-        ))}
-      </div>
-    )
-  }
+  if (q.status === "pending") return <MemuatTarif />
   if (q.status === "error") {
     return <GagalMuat onCobaLagi={() => void q.refetch()} />
   }
   return (
     <FormTarif
       key={`${portId}-${q.data ? "ada" : "baru"}`}
-      cfg={cfg}
+      inti={cfg}
       rekam={q.data}
       portId={portId}
-      port={port}
+      nilai={(r) => cfg.nilai(r, portId)}
+      urlTambah={`/${cfg.slug}`}
+      urlRekam={() => `/${cfg.slug}/${portId}`}
+      onTersimpan={(data) => queryClient.setQueryData(kunci, data)}
+      kepala={
+        <div className="flex flex-col gap-1">
+          <h1 className="text-lg font-semibold">{cfg.judul}</h1>
+          <p className="text-sm text-muted-foreground">
+            {q.data
+              ? `${cfg.keterangan} untuk port ${port}.`
+              : `Tarif ${cfg.judul} port ${port} belum diisi.`}
+          </p>
+        </div>
+      }
     />
   )
 }
 
-function FormTarif({
-  cfg,
+export function FormTarif({
+  inti,
   rekam,
   portId,
-  port,
+  nilai,
+  urlTambah,
+  urlRekam,
+  onTersimpan,
+  kepala,
+  penuh = true,
 }: {
-  cfg: KonfigTarif
+  inti: IntiTarif
   rekam: Nilai | null
   portId: number
-  port: string
+  nilai: (rekam: Nilai | null) => Nilai
+  urlTambah: string
+  urlRekam: (rekam: Nilai) => string
+  onTersimpan: (data: Nilai) => unknown
+  kepala: React.ReactNode
+  penuh?: boolean
 }) {
   const bisa = useIzin()
-  const queryClient = useQueryClient()
-  const baru = rekam === null
-  const bisaSimpan = bisa(cfg.menu, baru ? "ADD" : "EDIT")
+  const bisaSimpan = bisa(inti.menu, rekam ? "EDIT" : "ADD")
 
   const form = useForm<Nilai>({
-    resolver: zodResolver(cfg.skema) as unknown as Resolver<Nilai>,
-    defaultValues: cfg.nilai(rekam, portId),
+    resolver: zodResolver(inti.skema) as unknown as Resolver<Nilai>,
+    defaultValues: nilai(rekam),
   })
   const { isDirty, errors } = form.formState
 
@@ -114,24 +143,24 @@ function FormTarif({
     withResolver: true,
   })
 
-  function terima(data: Nilai) {
-    form.reset(cfg.nilai(data, portId))
-    queryClient.setQueryData([cfg.slug, portId], data)
+  async function terima(data: Nilai) {
+    form.reset(nilai(data))
+    await onTersimpan(data)
   }
 
   const simpan = useMutation({
     mutationFn: (body: Nilai) =>
-      baru
-        ? api<Nilai>(`/${cfg.slug}`, { method: "POST", body })
-        : api<Nilai>(`/${cfg.slug}/${portId}`, { method: "PATCH", body }),
-    onSuccess: (data) => {
-      terima(data)
-      toast.add({ title: `Tarif ${cfg.judul} disimpan`, type: "success" })
+      rekam
+        ? api<Nilai>(urlRekam(rekam), { method: "PATCH", body })
+        : api<Nilai>(urlTambah, { method: "POST", body }),
+    onSuccess: async (data) => {
+      await terima(data)
+      toast.add({ title: `Tarif ${inti.judul} disimpan`, type: "success" })
     },
     onError: (e) => terapkanError(form, e),
   })
   const muatUlang = useMutation({
-    mutationFn: () => api<Nilai>(`/${cfg.slug}/${portId}?include=children`),
+    mutationFn: () => api<Nilai>(`${urlRekam(rekam!)}?include=children`),
     onSuccess: terima,
     onError: (e) => terapkanError(form, e),
   })
@@ -147,18 +176,11 @@ function FormTarif({
         bisaSimpan={bisaSimpan}
       />
     ))
-  const { Isi } = cfg
+  const { Isi } = inti
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-lg font-semibold">{cfg.judul}</h1>
-        <p className="text-sm text-muted-foreground">
-          {baru
-            ? `Tarif ${cfg.judul} port ${port} belum diisi.`
-            : `${cfg.keterangan} untuk port ${port}.`}
-        </p>
-      </div>
+      {kepala}
 
       <form
         noValidate
@@ -189,7 +211,12 @@ function FormTarif({
           />
         </fieldset>
         {bisaSimpan && (
-          <div className="sticky bottom-0 -mx-4 flex items-center gap-2 border-t bg-background px-4 py-3 md:-mx-6 md:px-6">
+          <div
+            className={cn(
+              "sticky bottom-0 flex items-center gap-2 border-t bg-background py-3",
+              penuh && "-mx-4 px-4 md:-mx-6 md:px-6"
+            )}
+          >
             <div className="ml-auto flex gap-2">
               <Button
                 type="button"
@@ -211,7 +238,7 @@ function FormTarif({
       <Konfirmasi
         open={blocker.status === "blocked"}
         judul="Buang perubahan?"
-        deskripsi={`Perubahan tarif ${cfg.judul} yang belum disimpan akan hilang.`}
+        deskripsi={`Perubahan tarif ${inti.judul} yang belum disimpan akan hilang.`}
         aksi="Buang"
         destruktif
         onYa={() => blocker.proceed?.()}
