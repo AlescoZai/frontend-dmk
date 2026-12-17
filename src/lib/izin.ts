@@ -16,6 +16,7 @@ export const RUTE_MENU = {
   "RT.OUT.RA_POKOK": "/$port/rates/ra-pokok",
   "RT.OUT.RA_JUAL": "/$port/rates/ra-jual",
   "RT.OUT.LOADING": "/$port/rates/loading",
+  "RT.OUT.MASKAPAI_POKOK": "/$port/rates/maskapai-pokok",
   "RT.DOOR.AMBIL": "/$port/rates/door-ambil",
   "RT.DOOR.KIRIM": "/$port/rates/door-kirim",
   "SYS.PENGGUNA": "/$port/sistem/pengguna",
