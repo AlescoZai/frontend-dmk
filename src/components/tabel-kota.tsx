@@ -19,21 +19,14 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { apiDaftar } from "@/lib/api"
+import { apiSemua } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
 type Kota = { id: number; kode: string; nama: string }
 
 const labelKota = (k: Record<string, unknown>) => `${k.kode} — ${k.nama}`
 
-async function semuaKota() {
-  const hasil: Kota[] = []
-  for (let page = 1; ; page++) {
-    const r = await apiDaftar<Kota>("/kota", { page, limit: 100, sort: "kode" })
-    hasil.push(...r.data)
-    if (page >= r.meta.totalPages) return hasil
-  }
-}
+const semuaKota = () => apiSemua<Kota>("/kota", { sort: "kode" })
 
 export function TabelKota({
   form,
@@ -42,6 +35,7 @@ export function TabelKota({
   judulKota = "Kota Tujuan",
   kosong,
   bisaSimpan,
+  segmen,
 }: {
   form: UseFormReturn<Record<string, unknown>>
   nama: string
@@ -49,6 +43,7 @@ export function TabelKota({
   judulKota?: string
   kosong: string
   bisaSimpan: boolean
+  segmen?: Record<string, unknown>
 }) {
   const control = form.control as unknown as Control<
     Record<string, Record<string, unknown>[]>
@@ -68,8 +63,15 @@ export function TabelKota({
   const label = new Map((kota.data ?? []).map((k) => [k.id, labelKota(k)]))
   const teks = (i: number) =>
     label.get(fields[i].kota_id as number) ?? `Kota #${fields[i].kota_id}`
+  const diSegmen = (i: number) =>
+    !segmen ||
+    Object.entries(segmen).every(([k, v]) => (fields[i][k] ?? null) === v)
+  const idDasar = segmen
+    ? [nama, ...Object.values(segmen).map((v) => v ?? "x")].join("-")
+    : nama
   const urut = fields
     .map((_, i) => i)
+    .filter(diSegmen)
     .sort((a, b) => teks(a).localeCompare(teks(b)))
   const q = cari.trim().toLowerCase()
   const cocok = (i: number) => !q || teks(i).toLowerCase().includes(q)
@@ -77,17 +79,18 @@ export function TabelKota({
     { message?: string; root?: { message?: string } } | undefined
   const pesan = galat?.message ?? galat?.root?.message
   const grid = {
-    gridTemplateColumns: `minmax(0,1fr) ${kolom.map(() => "9rem").join(" ")} auto`,
+    gridTemplateColumns: `minmax(10rem,1fr) ${kolom.map(() => "9rem").join(" ")} auto`,
   }
 
   function tambah(id: number | null) {
     if (id == null) return
-    if (fields.some((f) => f.kota_id === id)) {
+    if (urut.some((i) => fields[i].kota_id === id)) {
       toast.add({ title: "Kota itu sudah ada di tabel", type: "info" })
       return
     }
     append({
       kota_id: id,
+      ...segmen,
       ...Object.fromEntries(kolom.map((k) => [k.nama, "0"])),
     })
   }
@@ -100,13 +103,13 @@ export function TabelKota({
         </p>
       )}
       <div className="flex flex-wrap items-end gap-3">
-        {fields.length > 0 && (
+        {urut.length > 0 && (
           <div className="flex w-full flex-col gap-1 sm:w-56">
-            <label htmlFor={`${nama}-cari`} className="text-sm font-medium">
+            <label htmlFor={`${idDasar}-cari`} className="text-sm font-medium">
               Cari kota
             </label>
             <Input
-              id={`${nama}-cari`}
+              id={`${idDasar}-cari`}
               type="search"
               value={cari}
               onChange={(e) => setCari(e.target.value)}
@@ -116,12 +119,15 @@ export function TabelKota({
         )}
         {bisaSimpan && (
           <div className="flex w-full flex-col gap-1 sm:w-72">
-            <label htmlFor={`${nama}-tambah`} className="text-sm font-medium">
+            <label
+              htmlFor={`${idDasar}-tambah`}
+              className="text-sm font-medium"
+            >
               Tambah kota
             </label>
             <ComboboxFK<Kota>
               key={fields.length}
-              id={`${nama}-tambah`}
+              id={`${idDasar}-tambah`}
               slug="kota"
               nilai={null}
               onUbah={tambah}
@@ -130,14 +136,14 @@ export function TabelKota({
           </div>
         )}
         <p className="text-sm text-muted-foreground sm:ml-auto">
-          {fields.length} kota
+          {urut.length} kota
         </p>
       </div>
 
-      {fields.length === 0 ? (
+      {urut.length === 0 ? (
         <p className="text-sm text-muted-foreground">{kosong}</p>
       ) : (
-        <div className="flex flex-col gap-2">
+        <div className="-mx-1 flex flex-col gap-2 overflow-x-auto px-1 pb-1">
           <div className="grid gap-2 text-sm font-medium" style={grid}>
             <span>{judulKota}</span>
             {kolom.map((k) => (

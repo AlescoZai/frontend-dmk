@@ -142,6 +142,18 @@ export async function apiDaftar<T>(
   return { data, meta: meta! }
 }
 
+export async function apiSemua<T>(
+  path: string,
+  params: Record<string, string | number | boolean | undefined> = {}
+) {
+  const hasil: T[] = []
+  for (let page = 1; ; page++) {
+    const r = await apiDaftar<T>(path, { ...params, page, limit: 100 })
+    hasil.push(...r.data)
+    if (page >= r.meta.totalPages) return hasil
+  }
+}
+
 export async function login(username: string, password: string) {
   const { data } = await kirim<Sesi>("/auth/login", "POST", {
     username,

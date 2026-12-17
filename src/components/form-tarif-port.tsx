@@ -31,12 +31,14 @@ export type KonteksTarif = {
   bisaSimpan: boolean
   portId: number
   bidang: (daftar: IsianMaster[]) => React.ReactNode
+  induk?: Record<string, unknown>
 }
 
 export type IntiTarif = {
   menu: string
   judul: string
   skema: z.ZodType<Nilai, Nilai>
+  kirim?: (nilai: Nilai) => Nilai
   Isi: React.ComponentType<KonteksTarif>
 }
 
@@ -117,6 +119,7 @@ export function FormTarif({
   onTersimpan,
   kepala,
   penuh = true,
+  induk,
 }: {
   inti: IntiTarif
   rekam: Nilai | null
@@ -127,6 +130,7 @@ export function FormTarif({
   onTersimpan: (data: Nilai) => unknown
   kepala: React.ReactNode
   penuh?: boolean
+  induk?: Record<string, unknown>
 }) {
   const bisa = useIzin()
   const bisaSimpan = bisa(inti.menu, rekam ? "EDIT" : "ADD")
@@ -184,7 +188,9 @@ export function FormTarif({
 
       <form
         noValidate
-        onSubmit={form.handleSubmit((d) => simpan.mutate(d))}
+        onSubmit={form.handleSubmit((d) =>
+          simpan.mutate(inti.kirim ? inti.kirim(d) : d)
+        )}
         className="flex flex-col gap-4"
       >
         {errors.root?.message && (
@@ -208,6 +214,7 @@ export function FormTarif({
             bisaSimpan={bisaSimpan}
             portId={portId}
             bidang={bidang}
+            induk={induk}
           />
         </fieldset>
         {bisaSimpan && (

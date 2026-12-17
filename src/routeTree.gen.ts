@@ -30,6 +30,7 @@ import { Route as PortRatesDoorAmbilRouteImport } from './routes/$port/rates/doo
 import { Route as PortRatesDoorKirimRouteImport } from './routes/$port/rates/door-kirim'
 import { Route as PortRatesIncomingWhRouteImport } from './routes/$port/rates/incoming-wh'
 import { Route as PortRatesLoadingRouteImport } from './routes/$port/rates/loading'
+import { Route as PortRatesMaskapaiJualRouteImport } from './routes/$port/rates/maskapai-jual'
 import { Route as PortRatesMaskapaiPokokRouteImport } from './routes/$port/rates/maskapai-pokok'
 import { Route as PortRatesOutgoingWhRouteImport } from './routes/$port/rates/outgoing-wh'
 import { Route as PortRatesRaJualRouteImport } from './routes/$port/rates/ra-jual'
@@ -150,6 +151,11 @@ const PortRatesLoadingRoute = PortRatesLoadingRouteImport.update({
   path: '/loading',
   getParentRoute: () => PortRatesRouteRoute,
 } as any)
+const PortRatesMaskapaiJualRoute = PortRatesMaskapaiJualRouteImport.update({
+  id: '/maskapai-jual',
+  path: '/maskapai-jual',
+  getParentRoute: () => PortRatesRouteRoute,
+} as any)
 const PortRatesMaskapaiPokokRoute = PortRatesMaskapaiPokokRouteImport.update({
   id: '/maskapai-pokok',
   path: '/maskapai-pokok',
@@ -237,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
   '/$port/rates/incoming-wh': typeof PortRatesIncomingWhRoute
   '/$port/rates/loading': typeof PortRatesLoadingRoute
+  '/$port/rates/maskapai-jual': typeof PortRatesMaskapaiJualRoute
   '/$port/rates/maskapai-pokok': typeof PortRatesMaskapaiPokokRoute
   '/$port/rates/outgoing-wh': typeof PortRatesOutgoingWhRoute
   '/$port/rates/ra-jual': typeof PortRatesRaJualRoute
@@ -271,6 +278,7 @@ export interface FileRoutesByTo {
   '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
   '/$port/rates/incoming-wh': typeof PortRatesIncomingWhRoute
   '/$port/rates/loading': typeof PortRatesLoadingRoute
+  '/$port/rates/maskapai-jual': typeof PortRatesMaskapaiJualRoute
   '/$port/rates/maskapai-pokok': typeof PortRatesMaskapaiPokokRoute
   '/$port/rates/outgoing-wh': typeof PortRatesOutgoingWhRoute
   '/$port/rates/ra-jual': typeof PortRatesRaJualRoute
@@ -307,6 +315,7 @@ export interface FileRoutesById {
   '/$port/rates/door-kirim': typeof PortRatesDoorKirimRoute
   '/$port/rates/incoming-wh': typeof PortRatesIncomingWhRoute
   '/$port/rates/loading': typeof PortRatesLoadingRoute
+  '/$port/rates/maskapai-jual': typeof PortRatesMaskapaiJualRoute
   '/$port/rates/maskapai-pokok': typeof PortRatesMaskapaiPokokRoute
   '/$port/rates/outgoing-wh': typeof PortRatesOutgoingWhRoute
   '/$port/rates/ra-jual': typeof PortRatesRaJualRoute
@@ -344,6 +353,7 @@ export interface FileRouteTypes {
     | '/$port/rates/door-kirim'
     | '/$port/rates/incoming-wh'
     | '/$port/rates/loading'
+    | '/$port/rates/maskapai-jual'
     | '/$port/rates/maskapai-pokok'
     | '/$port/rates/outgoing-wh'
     | '/$port/rates/ra-jual'
@@ -378,6 +388,7 @@ export interface FileRouteTypes {
     | '/$port/rates/door-kirim'
     | '/$port/rates/incoming-wh'
     | '/$port/rates/loading'
+    | '/$port/rates/maskapai-jual'
     | '/$port/rates/maskapai-pokok'
     | '/$port/rates/outgoing-wh'
     | '/$port/rates/ra-jual'
@@ -413,6 +424,7 @@ export interface FileRouteTypes {
     | '/$port/rates/door-kirim'
     | '/$port/rates/incoming-wh'
     | '/$port/rates/loading'
+    | '/$port/rates/maskapai-jual'
     | '/$port/rates/maskapai-pokok'
     | '/$port/rates/outgoing-wh'
     | '/$port/rates/ra-jual'
@@ -583,6 +595,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortRatesLoadingRouteImport
       parentRoute: typeof PortRatesRouteRoute
     }
+    '/$port/rates/maskapai-jual': {
+      id: '/$port/rates/maskapai-jual'
+      path: '/maskapai-jual'
+      fullPath: '/$port/rates/maskapai-jual'
+      preLoaderRoute: typeof PortRatesMaskapaiJualRouteImport
+      parentRoute: typeof PortRatesRouteRoute
+    }
     '/$port/rates/maskapai-pokok': {
       id: '/$port/rates/maskapai-pokok'
       path: '/maskapai-pokok'
@@ -708,6 +727,7 @@ interface PortRatesRouteRouteChildren {
   PortRatesDoorKirimRoute: typeof PortRatesDoorKirimRoute
   PortRatesIncomingWhRoute: typeof PortRatesIncomingWhRoute
   PortRatesLoadingRoute: typeof PortRatesLoadingRoute
+  PortRatesMaskapaiJualRoute: typeof PortRatesMaskapaiJualRoute
   PortRatesMaskapaiPokokRoute: typeof PortRatesMaskapaiPokokRoute
   PortRatesOutgoingWhRoute: typeof PortRatesOutgoingWhRoute
   PortRatesRaJualRoute: typeof PortRatesRaJualRoute
@@ -719,6 +739,7 @@ const PortRatesRouteRouteChildren: PortRatesRouteRouteChildren = {
   PortRatesDoorKirimRoute: PortRatesDoorKirimRoute,
   PortRatesIncomingWhRoute: PortRatesIncomingWhRoute,
   PortRatesLoadingRoute: PortRatesLoadingRoute,
+  PortRatesMaskapaiJualRoute: PortRatesMaskapaiJualRoute,
   PortRatesMaskapaiPokokRoute: PortRatesMaskapaiPokokRoute,
   PortRatesOutgoingWhRoute: PortRatesOutgoingWhRoute,
   PortRatesRaJualRoute: PortRatesRaJualRoute,
