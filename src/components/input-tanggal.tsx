@@ -9,6 +9,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group"
+import { Label } from "@/components/ui/label"
 import {
   Popover,
   PopoverContent,
@@ -35,6 +36,36 @@ function dariTanggal(t: Date) {
   const pad = (n: number) => String(n).padStart(2, "0")
   return formatTanggal(
     `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`
+  )
+}
+
+export function FilterTanggal({
+  id,
+  label,
+  nilai,
+  onUbah,
+}: {
+  id: string
+  label: string
+  nilai?: string
+  onUbah: (iso?: string) => void
+}) {
+  const [teks, setTeks] = React.useState(nilai ? formatTanggal(nilai) : "")
+  return (
+    <div className="flex items-center gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      <div className="w-36">
+        <InputTanggal
+          id={id}
+          value={teks}
+          onChange={(t) => {
+            setTeks(t)
+            const iso = uraiTanggal(t)
+            if (t === "" || iso) onUbah(iso ?? undefined)
+          }}
+        />
+      </div>
+    </div>
   )
 }
 

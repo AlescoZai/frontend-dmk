@@ -14,11 +14,18 @@ import { Route as PortRouteRouteImport } from './routes/$port/route'
 import { Route as GantiPasswordRouteImport } from './routes/ganti-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortIndexRouteImport } from './routes/$port/index'
+import { Route as PortCargoRouteRouteImport } from './routes/$port/cargo/route'
 import { Route as PortKatalogRouteImport } from './routes/$port/katalog'
 import { Route as PortMasterDataRouteRouteImport } from './routes/$port/master-data/route'
 import { Route as PortPreferencesRouteRouteImport } from './routes/$port/preferences/route'
 import { Route as PortRatesRouteRouteImport } from './routes/$port/rates/route'
 import { Route as PortSistemRouteRouteImport } from './routes/$port/sistem/route'
+import { Route as PortCargoChecklistIncomingRouteImport } from './routes/$port/cargo/checklist-incoming'
+import { Route as PortCargoChecklistOutgoingRouteImport } from './routes/$port/cargo/checklist-outgoing'
+import { Route as PortCargoChecklistWarehouseRouteImport } from './routes/$port/cargo/checklist-warehouse'
+import { Route as PortCargoListRatesRouteImport } from './routes/$port/cargo/list-rates'
+import { Route as PortCargoMonitoringOutgoingRouteImport } from './routes/$port/cargo/monitoring-outgoing'
+import { Route as PortCargoStokSmuRouteImport } from './routes/$port/cargo/stok-smu'
 import { Route as PortMasterDataAkunRouteImport } from './routes/$port/master-data/akun'
 import { Route as PortMasterDataAreaRouteImport } from './routes/$port/master-data/area'
 import { Route as PortMasterDataGroupMaskapaiRouteImport } from './routes/$port/master-data/group-maskapai'
@@ -42,6 +49,10 @@ import { Route as PortSistemAuditLogRouteImport } from './routes/$port/sistem/au
 import { Route as PortSistemKaryawanRouteImport } from './routes/$port/sistem/karyawan'
 import { Route as PortSistemPenggunaRouteImport } from './routes/$port/sistem/pengguna'
 import { Route as PortSistemRoleRouteImport } from './routes/$port/sistem/role'
+import { Route as PortCargoTtIncomingIndexRouteImport } from './routes/$port/cargo/tt-incoming/index'
+import { Route as PortCargoTtIncomingIdRouteImport } from './routes/$port/cargo/tt-incoming/$id'
+import { Route as PortCargoTtOutgoingIndexRouteImport } from './routes/$port/cargo/tt-outgoing/index'
+import { Route as PortCargoTtOutgoingIdRouteImport } from './routes/$port/cargo/tt-outgoing/$id'
 import { Route as PortMasterDataKonsumenIndexRouteImport } from './routes/$port/master-data/konsumen/index'
 import { Route as PortMasterDataKonsumenIdRouteImport } from './routes/$port/master-data/konsumen/$id'
 import { Route as PortMasterDataMaskapaiIndexRouteImport } from './routes/$port/master-data/maskapai/index'
@@ -72,6 +83,11 @@ const PortIndexRoute = PortIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PortRouteRoute,
 } as any)
+const PortCargoRouteRoute = PortCargoRouteRouteImport.update({
+  id: '/cargo',
+  path: '/cargo',
+  getParentRoute: () => PortRouteRoute,
+} as any)
 const PortKatalogRoute = PortKatalogRouteImport.update({
   id: '/katalog',
   path: '/katalog',
@@ -96,6 +112,40 @@ const PortSistemRouteRoute = PortSistemRouteRouteImport.update({
   id: '/sistem',
   path: '/sistem',
   getParentRoute: () => PortRouteRoute,
+} as any)
+const PortCargoChecklistIncomingRoute =
+  PortCargoChecklistIncomingRouteImport.update({
+    id: '/checklist-incoming',
+    path: '/checklist-incoming',
+    getParentRoute: () => PortCargoRouteRoute,
+  } as any)
+const PortCargoChecklistOutgoingRoute =
+  PortCargoChecklistOutgoingRouteImport.update({
+    id: '/checklist-outgoing',
+    path: '/checklist-outgoing',
+    getParentRoute: () => PortCargoRouteRoute,
+  } as any)
+const PortCargoChecklistWarehouseRoute =
+  PortCargoChecklistWarehouseRouteImport.update({
+    id: '/checklist-warehouse',
+    path: '/checklist-warehouse',
+    getParentRoute: () => PortCargoRouteRoute,
+  } as any)
+const PortCargoListRatesRoute = PortCargoListRatesRouteImport.update({
+  id: '/list-rates',
+  path: '/list-rates',
+  getParentRoute: () => PortCargoRouteRoute,
+} as any)
+const PortCargoMonitoringOutgoingRoute =
+  PortCargoMonitoringOutgoingRouteImport.update({
+    id: '/monitoring-outgoing',
+    path: '/monitoring-outgoing',
+    getParentRoute: () => PortCargoRouteRoute,
+  } as any)
+const PortCargoStokSmuRoute = PortCargoStokSmuRouteImport.update({
+  id: '/stok-smu',
+  path: '/stok-smu',
+  getParentRoute: () => PortCargoRouteRoute,
 } as any)
 const PortMasterDataAkunRoute = PortMasterDataAkunRouteImport.update({
   id: '/akun',
@@ -215,6 +265,28 @@ const PortSistemRoleRoute = PortSistemRoleRouteImport.update({
   path: '/role',
   getParentRoute: () => PortSistemRouteRoute,
 } as any)
+const PortCargoTtIncomingIndexRoute =
+  PortCargoTtIncomingIndexRouteImport.update({
+    id: '/tt-incoming/',
+    path: '/tt-incoming/',
+    getParentRoute: () => PortCargoRouteRoute,
+  } as any)
+const PortCargoTtIncomingIdRoute = PortCargoTtIncomingIdRouteImport.update({
+  id: '/tt-incoming/$id',
+  path: '/tt-incoming/$id',
+  getParentRoute: () => PortCargoRouteRoute,
+} as any)
+const PortCargoTtOutgoingIndexRoute =
+  PortCargoTtOutgoingIndexRouteImport.update({
+    id: '/tt-outgoing/',
+    path: '/tt-outgoing/',
+    getParentRoute: () => PortCargoRouteRoute,
+  } as any)
+const PortCargoTtOutgoingIdRoute = PortCargoTtOutgoingIdRouteImport.update({
+  id: '/tt-outgoing/$id',
+  path: '/tt-outgoing/$id',
+  getParentRoute: () => PortCargoRouteRoute,
+} as any)
 const PortMasterDataKonsumenIndexRoute =
   PortMasterDataKonsumenIndexRouteImport.update({
     id: '/konsumen/',
@@ -245,12 +317,19 @@ export interface FileRoutesByFullPath {
   '/$port': typeof PortRouteRouteWithChildren
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
+  '/$port/cargo': typeof PortCargoRouteRouteWithChildren
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
   '/$port/preferences': typeof PortPreferencesRouteRouteWithChildren
   '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/cargo/checklist-incoming': typeof PortCargoChecklistIncomingRoute
+  '/$port/cargo/checklist-outgoing': typeof PortCargoChecklistOutgoingRoute
+  '/$port/cargo/checklist-warehouse': typeof PortCargoChecklistWarehouseRoute
+  '/$port/cargo/list-rates': typeof PortCargoListRatesRoute
+  '/$port/cargo/monitoring-outgoing': typeof PortCargoMonitoringOutgoingRoute
+  '/$port/cargo/stok-smu': typeof PortCargoStokSmuRoute
   '/$port/master-data/akun': typeof PortMasterDataAkunRoute
   '/$port/master-data/area': typeof PortMasterDataAreaRoute
   '/$port/master-data/group-maskapai': typeof PortMasterDataGroupMaskapaiRoute
@@ -274,8 +353,12 @@ export interface FileRoutesByFullPath {
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
   '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
   '/$port/sistem/role': typeof PortSistemRoleRoute
+  '/$port/cargo/tt-incoming/$id': typeof PortCargoTtIncomingIdRoute
+  '/$port/cargo/tt-outgoing/$id': typeof PortCargoTtOutgoingIdRoute
   '/$port/master-data/konsumen/$id': typeof PortMasterDataKonsumenIdRoute
   '/$port/master-data/maskapai/$id': typeof PortMasterDataMaskapaiIdRoute
+  '/$port/cargo/tt-incoming/': typeof PortCargoTtIncomingIndexRoute
+  '/$port/cargo/tt-outgoing/': typeof PortCargoTtOutgoingIndexRoute
   '/$port/master-data/konsumen/': typeof PortMasterDataKonsumenIndexRoute
   '/$port/master-data/maskapai/': typeof PortMasterDataMaskapaiIndexRoute
 }
@@ -283,12 +366,19 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
+  '/$port/cargo': typeof PortCargoRouteRouteWithChildren
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
   '/$port/preferences': typeof PortPreferencesRouteRouteWithChildren
   '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port': typeof PortIndexRoute
+  '/$port/cargo/checklist-incoming': typeof PortCargoChecklistIncomingRoute
+  '/$port/cargo/checklist-outgoing': typeof PortCargoChecklistOutgoingRoute
+  '/$port/cargo/checklist-warehouse': typeof PortCargoChecklistWarehouseRoute
+  '/$port/cargo/list-rates': typeof PortCargoListRatesRoute
+  '/$port/cargo/monitoring-outgoing': typeof PortCargoMonitoringOutgoingRoute
+  '/$port/cargo/stok-smu': typeof PortCargoStokSmuRoute
   '/$port/master-data/akun': typeof PortMasterDataAkunRoute
   '/$port/master-data/area': typeof PortMasterDataAreaRoute
   '/$port/master-data/group-maskapai': typeof PortMasterDataGroupMaskapaiRoute
@@ -312,8 +402,12 @@ export interface FileRoutesByTo {
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
   '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
   '/$port/sistem/role': typeof PortSistemRoleRoute
+  '/$port/cargo/tt-incoming/$id': typeof PortCargoTtIncomingIdRoute
+  '/$port/cargo/tt-outgoing/$id': typeof PortCargoTtOutgoingIdRoute
   '/$port/master-data/konsumen/$id': typeof PortMasterDataKonsumenIdRoute
   '/$port/master-data/maskapai/$id': typeof PortMasterDataMaskapaiIdRoute
+  '/$port/cargo/tt-incoming': typeof PortCargoTtIncomingIndexRoute
+  '/$port/cargo/tt-outgoing': typeof PortCargoTtOutgoingIndexRoute
   '/$port/master-data/konsumen': typeof PortMasterDataKonsumenIndexRoute
   '/$port/master-data/maskapai': typeof PortMasterDataMaskapaiIndexRoute
 }
@@ -323,12 +417,19 @@ export interface FileRoutesById {
   '/$port': typeof PortRouteRouteWithChildren
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
+  '/$port/cargo': typeof PortCargoRouteRouteWithChildren
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
   '/$port/preferences': typeof PortPreferencesRouteRouteWithChildren
   '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/cargo/checklist-incoming': typeof PortCargoChecklistIncomingRoute
+  '/$port/cargo/checklist-outgoing': typeof PortCargoChecklistOutgoingRoute
+  '/$port/cargo/checklist-warehouse': typeof PortCargoChecklistWarehouseRoute
+  '/$port/cargo/list-rates': typeof PortCargoListRatesRoute
+  '/$port/cargo/monitoring-outgoing': typeof PortCargoMonitoringOutgoingRoute
+  '/$port/cargo/stok-smu': typeof PortCargoStokSmuRoute
   '/$port/master-data/akun': typeof PortMasterDataAkunRoute
   '/$port/master-data/area': typeof PortMasterDataAreaRoute
   '/$port/master-data/group-maskapai': typeof PortMasterDataGroupMaskapaiRoute
@@ -352,8 +453,12 @@ export interface FileRoutesById {
   '/$port/sistem/karyawan': typeof PortSistemKaryawanRoute
   '/$port/sistem/pengguna': typeof PortSistemPenggunaRoute
   '/$port/sistem/role': typeof PortSistemRoleRoute
+  '/$port/cargo/tt-incoming/$id': typeof PortCargoTtIncomingIdRoute
+  '/$port/cargo/tt-outgoing/$id': typeof PortCargoTtOutgoingIdRoute
   '/$port/master-data/konsumen/$id': typeof PortMasterDataKonsumenIdRoute
   '/$port/master-data/maskapai/$id': typeof PortMasterDataMaskapaiIdRoute
+  '/$port/cargo/tt-incoming/': typeof PortCargoTtIncomingIndexRoute
+  '/$port/cargo/tt-outgoing/': typeof PortCargoTtOutgoingIndexRoute
   '/$port/master-data/konsumen/': typeof PortMasterDataKonsumenIndexRoute
   '/$port/master-data/maskapai/': typeof PortMasterDataMaskapaiIndexRoute
 }
@@ -364,12 +469,19 @@ export interface FileRouteTypes {
     | '/$port'
     | '/ganti-password'
     | '/login'
+    | '/$port/cargo'
     | '/$port/master-data'
     | '/$port/preferences'
     | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
+    | '/$port/cargo/checklist-incoming'
+    | '/$port/cargo/checklist-outgoing'
+    | '/$port/cargo/checklist-warehouse'
+    | '/$port/cargo/list-rates'
+    | '/$port/cargo/monitoring-outgoing'
+    | '/$port/cargo/stok-smu'
     | '/$port/master-data/akun'
     | '/$port/master-data/area'
     | '/$port/master-data/group-maskapai'
@@ -393,8 +505,12 @@ export interface FileRouteTypes {
     | '/$port/sistem/karyawan'
     | '/$port/sistem/pengguna'
     | '/$port/sistem/role'
+    | '/$port/cargo/tt-incoming/$id'
+    | '/$port/cargo/tt-outgoing/$id'
     | '/$port/master-data/konsumen/$id'
     | '/$port/master-data/maskapai/$id'
+    | '/$port/cargo/tt-incoming/'
+    | '/$port/cargo/tt-outgoing/'
     | '/$port/master-data/konsumen/'
     | '/$port/master-data/maskapai/'
   fileRoutesByTo: FileRoutesByTo
@@ -402,12 +518,19 @@ export interface FileRouteTypes {
     | '/'
     | '/ganti-password'
     | '/login'
+    | '/$port/cargo'
     | '/$port/master-data'
     | '/$port/preferences'
     | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port'
+    | '/$port/cargo/checklist-incoming'
+    | '/$port/cargo/checklist-outgoing'
+    | '/$port/cargo/checklist-warehouse'
+    | '/$port/cargo/list-rates'
+    | '/$port/cargo/monitoring-outgoing'
+    | '/$port/cargo/stok-smu'
     | '/$port/master-data/akun'
     | '/$port/master-data/area'
     | '/$port/master-data/group-maskapai'
@@ -431,8 +554,12 @@ export interface FileRouteTypes {
     | '/$port/sistem/karyawan'
     | '/$port/sistem/pengguna'
     | '/$port/sistem/role'
+    | '/$port/cargo/tt-incoming/$id'
+    | '/$port/cargo/tt-outgoing/$id'
     | '/$port/master-data/konsumen/$id'
     | '/$port/master-data/maskapai/$id'
+    | '/$port/cargo/tt-incoming'
+    | '/$port/cargo/tt-outgoing'
     | '/$port/master-data/konsumen'
     | '/$port/master-data/maskapai'
   id:
@@ -441,12 +568,19 @@ export interface FileRouteTypes {
     | '/$port'
     | '/ganti-password'
     | '/login'
+    | '/$port/cargo'
     | '/$port/master-data'
     | '/$port/preferences'
     | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
+    | '/$port/cargo/checklist-incoming'
+    | '/$port/cargo/checklist-outgoing'
+    | '/$port/cargo/checklist-warehouse'
+    | '/$port/cargo/list-rates'
+    | '/$port/cargo/monitoring-outgoing'
+    | '/$port/cargo/stok-smu'
     | '/$port/master-data/akun'
     | '/$port/master-data/area'
     | '/$port/master-data/group-maskapai'
@@ -470,8 +604,12 @@ export interface FileRouteTypes {
     | '/$port/sistem/karyawan'
     | '/$port/sistem/pengguna'
     | '/$port/sistem/role'
+    | '/$port/cargo/tt-incoming/$id'
+    | '/$port/cargo/tt-outgoing/$id'
     | '/$port/master-data/konsumen/$id'
     | '/$port/master-data/maskapai/$id'
+    | '/$port/cargo/tt-incoming/'
+    | '/$port/cargo/tt-outgoing/'
     | '/$port/master-data/konsumen/'
     | '/$port/master-data/maskapai/'
   fileRoutesById: FileRoutesById
@@ -520,6 +658,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortIndexRouteImport
       parentRoute: typeof PortRouteRoute
     }
+    '/$port/cargo': {
+      id: '/$port/cargo'
+      path: '/cargo'
+      fullPath: '/$port/cargo'
+      preLoaderRoute: typeof PortCargoRouteRouteImport
+      parentRoute: typeof PortRouteRoute
+    }
     '/$port/katalog': {
       id: '/$port/katalog'
       path: '/katalog'
@@ -554,6 +699,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/$port/sistem'
       preLoaderRoute: typeof PortSistemRouteRouteImport
       parentRoute: typeof PortRouteRoute
+    }
+    '/$port/cargo/checklist-incoming': {
+      id: '/$port/cargo/checklist-incoming'
+      path: '/checklist-incoming'
+      fullPath: '/$port/cargo/checklist-incoming'
+      preLoaderRoute: typeof PortCargoChecklistIncomingRouteImport
+      parentRoute: typeof PortCargoRouteRoute
+    }
+    '/$port/cargo/checklist-outgoing': {
+      id: '/$port/cargo/checklist-outgoing'
+      path: '/checklist-outgoing'
+      fullPath: '/$port/cargo/checklist-outgoing'
+      preLoaderRoute: typeof PortCargoChecklistOutgoingRouteImport
+      parentRoute: typeof PortCargoRouteRoute
+    }
+    '/$port/cargo/checklist-warehouse': {
+      id: '/$port/cargo/checklist-warehouse'
+      path: '/checklist-warehouse'
+      fullPath: '/$port/cargo/checklist-warehouse'
+      preLoaderRoute: typeof PortCargoChecklistWarehouseRouteImport
+      parentRoute: typeof PortCargoRouteRoute
+    }
+    '/$port/cargo/list-rates': {
+      id: '/$port/cargo/list-rates'
+      path: '/list-rates'
+      fullPath: '/$port/cargo/list-rates'
+      preLoaderRoute: typeof PortCargoListRatesRouteImport
+      parentRoute: typeof PortCargoRouteRoute
+    }
+    '/$port/cargo/monitoring-outgoing': {
+      id: '/$port/cargo/monitoring-outgoing'
+      path: '/monitoring-outgoing'
+      fullPath: '/$port/cargo/monitoring-outgoing'
+      preLoaderRoute: typeof PortCargoMonitoringOutgoingRouteImport
+      parentRoute: typeof PortCargoRouteRoute
+    }
+    '/$port/cargo/stok-smu': {
+      id: '/$port/cargo/stok-smu'
+      path: '/stok-smu'
+      fullPath: '/$port/cargo/stok-smu'
+      preLoaderRoute: typeof PortCargoStokSmuRouteImport
+      parentRoute: typeof PortCargoRouteRoute
     }
     '/$port/master-data/akun': {
       id: '/$port/master-data/akun'
@@ -716,6 +903,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortSistemRoleRouteImport
       parentRoute: typeof PortSistemRouteRoute
     }
+    '/$port/cargo/tt-incoming/': {
+      id: '/$port/cargo/tt-incoming/'
+      path: '/tt-incoming'
+      fullPath: '/$port/cargo/tt-incoming/'
+      preLoaderRoute: typeof PortCargoTtIncomingIndexRouteImport
+      parentRoute: typeof PortCargoRouteRoute
+    }
+    '/$port/cargo/tt-incoming/$id': {
+      id: '/$port/cargo/tt-incoming/$id'
+      path: '/tt-incoming/$id'
+      fullPath: '/$port/cargo/tt-incoming/$id'
+      preLoaderRoute: typeof PortCargoTtIncomingIdRouteImport
+      parentRoute: typeof PortCargoRouteRoute
+    }
+    '/$port/cargo/tt-outgoing/': {
+      id: '/$port/cargo/tt-outgoing/'
+      path: '/tt-outgoing'
+      fullPath: '/$port/cargo/tt-outgoing/'
+      preLoaderRoute: typeof PortCargoTtOutgoingIndexRouteImport
+      parentRoute: typeof PortCargoRouteRoute
+    }
+    '/$port/cargo/tt-outgoing/$id': {
+      id: '/$port/cargo/tt-outgoing/$id'
+      path: '/tt-outgoing/$id'
+      fullPath: '/$port/cargo/tt-outgoing/$id'
+      preLoaderRoute: typeof PortCargoTtOutgoingIdRouteImport
+      parentRoute: typeof PortCargoRouteRoute
+    }
     '/$port/master-data/konsumen/': {
       id: '/$port/master-data/konsumen/'
       path: '/konsumen'
@@ -746,6 +961,36 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface PortCargoRouteRouteChildren {
+  PortCargoChecklistIncomingRoute: typeof PortCargoChecklistIncomingRoute
+  PortCargoChecklistOutgoingRoute: typeof PortCargoChecklistOutgoingRoute
+  PortCargoChecklistWarehouseRoute: typeof PortCargoChecklistWarehouseRoute
+  PortCargoListRatesRoute: typeof PortCargoListRatesRoute
+  PortCargoMonitoringOutgoingRoute: typeof PortCargoMonitoringOutgoingRoute
+  PortCargoStokSmuRoute: typeof PortCargoStokSmuRoute
+  PortCargoTtIncomingIdRoute: typeof PortCargoTtIncomingIdRoute
+  PortCargoTtOutgoingIdRoute: typeof PortCargoTtOutgoingIdRoute
+  PortCargoTtIncomingIndexRoute: typeof PortCargoTtIncomingIndexRoute
+  PortCargoTtOutgoingIndexRoute: typeof PortCargoTtOutgoingIndexRoute
+}
+
+const PortCargoRouteRouteChildren: PortCargoRouteRouteChildren = {
+  PortCargoChecklistIncomingRoute: PortCargoChecklistIncomingRoute,
+  PortCargoChecklistOutgoingRoute: PortCargoChecklistOutgoingRoute,
+  PortCargoChecklistWarehouseRoute: PortCargoChecklistWarehouseRoute,
+  PortCargoListRatesRoute: PortCargoListRatesRoute,
+  PortCargoMonitoringOutgoingRoute: PortCargoMonitoringOutgoingRoute,
+  PortCargoStokSmuRoute: PortCargoStokSmuRoute,
+  PortCargoTtIncomingIdRoute: PortCargoTtIncomingIdRoute,
+  PortCargoTtOutgoingIdRoute: PortCargoTtOutgoingIdRoute,
+  PortCargoTtIncomingIndexRoute: PortCargoTtIncomingIndexRoute,
+  PortCargoTtOutgoingIndexRoute: PortCargoTtOutgoingIndexRoute,
+}
+
+const PortCargoRouteRouteWithChildren = PortCargoRouteRoute._addFileChildren(
+  PortCargoRouteRouteChildren,
+)
 
 interface PortMasterDataRouteRouteChildren {
   PortMasterDataAkunRoute: typeof PortMasterDataAkunRoute
@@ -840,6 +1085,7 @@ const PortSistemRouteRouteWithChildren = PortSistemRouteRoute._addFileChildren(
 )
 
 interface PortRouteRouteChildren {
+  PortCargoRouteRoute: typeof PortCargoRouteRouteWithChildren
   PortMasterDataRouteRoute: typeof PortMasterDataRouteRouteWithChildren
   PortPreferencesRouteRoute: typeof PortPreferencesRouteRouteWithChildren
   PortRatesRouteRoute: typeof PortRatesRouteRouteWithChildren
@@ -849,6 +1095,7 @@ interface PortRouteRouteChildren {
 }
 
 const PortRouteRouteChildren: PortRouteRouteChildren = {
+  PortCargoRouteRoute: PortCargoRouteRouteWithChildren,
   PortMasterDataRouteRoute: PortMasterDataRouteRouteWithChildren,
   PortPreferencesRouteRoute: PortPreferencesRouteRouteWithChildren,
   PortRatesRouteRoute: PortRatesRouteRouteWithChildren,

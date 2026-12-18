@@ -77,3 +77,6 @@ export const teksOpsional = (maks: number) =>
     .trim()
     .max(maks, `Maksimal ${maks} karakter`)
     .transform((s) => s || null)
+
+export const hariIni = (zona: string) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: zona }).format(new Date())

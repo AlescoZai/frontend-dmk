@@ -11,6 +11,7 @@ export function InputAngka({
   desimal = 2,
   invalid,
   disabled,
+  "aria-label": ariaLabel,
 }: {
   id?: string
   value: string | null
@@ -19,6 +20,7 @@ export function InputAngka({
   desimal?: number
   invalid?: boolean
   disabled?: boolean
+  "aria-label"?: string
 }) {
   const [teks, setTeks] = React.useState<string | null>(null)
 
@@ -29,6 +31,7 @@ export function InputAngka({
       autoComplete="off"
       className="text-right tabular-nums"
       aria-invalid={invalid}
+      aria-label={ariaLabel}
       disabled={disabled}
       value={teks ?? formatAngka(value, desimal)}
       onFocus={() => setTeks(teksEdit(value))}

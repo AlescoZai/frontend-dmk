@@ -14896,7 +14896,77 @@ export interface paths {
             };
         };
         put?: never;
-        post?: never;
+        /** Buat batch Stok SMU (Range atau Jumlah, maks. 1.000) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IsianStokSmu"];
+                };
+            };
+            responses: {
+                /** @description Batch tersimpan */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["stok_smu_batch"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Konflik: SMU dipakai TT aktif / sudah void / sudah ditagih / versi basi */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -14960,7 +15030,60 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        delete?: never;
+        /** Hapus satu SMU stok (hanya yang Tersedia) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path: {
+                    /** @description Primary key record */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Terhapus */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description SMU sudah terpakai atau void */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -15038,7 +15161,77 @@ export interface paths {
             };
         };
         put?: never;
-        post?: never;
+        /** Simpan TT Outgoing: nomor, tarif, snapshot, jurnal dalam satu transaksi */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IsianTtOutgoing"];
+                };
+            };
+            responses: {
+                /** @description Tersimpan */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["TtOutgoingLengkap"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Konflik: SMU dipakai TT aktif / sudah void / sudah ditagih / versi basi */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -15108,7 +15301,80 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /** Ubah isian non-uang TT Outgoing; field lain → 422 */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path: {
+                    /** @description Primary key record */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UbahTtOutgoing"];
+                };
+            };
+            responses: {
+                /** @description Terubah */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["TtOutgoingLengkap"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Konflik: SMU dipakai TT aktif / sudah void / sudah ditagih / versi basi */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         trace?: never;
     };
     "/api/v1/tt-incoming": {
@@ -15183,7 +15449,77 @@ export interface paths {
             };
         };
         put?: never;
-        post?: never;
+        /** Simpan TT Incoming: nomor, tarif, snapshot, jurnal dalam satu transaksi */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IsianTtIncoming"];
+                };
+            };
+            responses: {
+                /** @description Tersimpan */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["TtIncomingLengkap"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Konflik: SMU dipakai TT aktif / sudah void / sudah ditagih / versi basi */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -15253,7 +15589,80 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /** Ubah isian non-uang TT Incoming; field lain → 422 */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path: {
+                    /** @description Primary key record */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UbahTtIncoming"];
+                };
+            };
+            responses: {
+                /** @description Terubah */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["TtIncomingLengkap"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Konflik: SMU dipakai TT aktif / sudah void / sudah ditagih / versi basi */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         trace?: never;
     };
     "/api/v1/checklist-incoming": {
@@ -15264,7 +15673,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Daftar checklist_incoming (pagination) — baca-saja, penulisan lewat service khusus
+         * Daftar checklist_incoming (pagination)
          * @description Filter: tambahkan query param nama kolom apa pun untuk filter exact (contoh ?kode=SUB), atau suffix __gte, __lte, __gt, __lt, __ne, __like (contoh ?grand_total_biaya__gte=1000000).
          */
         get: {
@@ -15328,7 +15737,124 @@ export interface paths {
             };
         };
         put?: never;
-        post?: never;
+        /** Buat checklist_incoming baru */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: int64
+                         * @description FK -> port
+                         */
+                        port_id: number;
+                        /** Format: date */
+                        tanggal: string;
+                        no_smu: string;
+                        /**
+                         * Format: int64
+                         * @description FK -> maskapai
+                         */
+                        maskapai_id: number;
+                        flight?: string | null;
+                        /**
+                         * Format: int64
+                         * @description FK -> konsumen
+                         */
+                        konsumen_id?: number | null;
+                        /**
+                         * Format: int64
+                         * @description FK -> kota
+                         */
+                        kota_asal_id?: number | null;
+                        penerima_nama?: string | null;
+                        /** @enum {string|null} */
+                        jenis_cargo?: "GENERAL" | "SPECIFIC" | null;
+                        /**
+                         * Format: int64
+                         * @description FK -> jenis_specific_cargo
+                         */
+                        jenis_specific_cargo_id?: number | null;
+                        /** Format: int64 */
+                        jml_koli_manifest?: number;
+                        /** Format: int64 */
+                        jml_koli_fisik?: number;
+                        /**
+                         * Format: decimal
+                         * @example 1500000.0000
+                         */
+                        jml_kg_manifest?: string;
+                        /**
+                         * Format: decimal
+                         * @example 1500000.0000
+                         */
+                        jml_kg_fisik?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Terbuat */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["checklist_incoming"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Duplikat / konflik idempotency */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -15390,12 +15916,309 @@ export interface paths {
                 };
             };
         };
-        put?: never;
+        /** Ganti seluruh checklist_incoming (array detail: baris ber-id diubah, tanpa id ditambah, yang tidak dikirim dihapus) */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path: {
+                    /** @description Primary key record */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: int64
+                         * @description FK -> port
+                         */
+                        port_id: number;
+                        /** Format: date */
+                        tanggal: string;
+                        no_smu: string;
+                        /**
+                         * Format: int64
+                         * @description FK -> maskapai
+                         */
+                        maskapai_id: number;
+                        flight?: string | null;
+                        /**
+                         * Format: int64
+                         * @description FK -> konsumen
+                         */
+                        konsumen_id?: number | null;
+                        /**
+                         * Format: int64
+                         * @description FK -> kota
+                         */
+                        kota_asal_id?: number | null;
+                        penerima_nama?: string | null;
+                        /** @enum {string|null} */
+                        jenis_cargo?: "GENERAL" | "SPECIFIC" | null;
+                        /**
+                         * Format: int64
+                         * @description FK -> jenis_specific_cargo
+                         */
+                        jenis_specific_cargo_id?: number | null;
+                        /** Format: int64 */
+                        jml_koli_manifest?: number;
+                        /** Format: int64 */
+                        jml_koli_fisik?: number;
+                        /**
+                         * Format: decimal
+                         * @example 1500000.0000
+                         */
+                        jml_kg_manifest?: string;
+                        /**
+                         * Format: decimal
+                         * @example 1500000.0000
+                         */
+                        jml_kg_fisik?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Terupdate */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["checklist_incoming"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         post?: never;
-        delete?: never;
+        /** Hapus checklist_incoming */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path: {
+                    /** @description Primary key record */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Terhapus */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: {
+                                deleted: boolean;
+                                id: string;
+                            };
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Masih dirujuk data lain */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
-        patch?: never;
+        /** Update sebagian checklist_incoming */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path: {
+                    /** @description Primary key record */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: int64
+                         * @description FK -> port
+                         */
+                        port_id?: number;
+                        /** Format: date */
+                        tanggal?: string;
+                        no_smu?: string;
+                        /**
+                         * Format: int64
+                         * @description FK -> maskapai
+                         */
+                        maskapai_id?: number;
+                        flight?: string | null;
+                        /**
+                         * Format: int64
+                         * @description FK -> konsumen
+                         */
+                        konsumen_id?: number | null;
+                        /**
+                         * Format: int64
+                         * @description FK -> kota
+                         */
+                        kota_asal_id?: number | null;
+                        penerima_nama?: string | null;
+                        /** @enum {string|null} */
+                        jenis_cargo?: "GENERAL" | "SPECIFIC" | null;
+                        /**
+                         * Format: int64
+                         * @description FK -> jenis_specific_cargo
+                         */
+                        jenis_specific_cargo_id?: number | null;
+                        /** Format: int64 */
+                        jml_koli_manifest?: number;
+                        /** Format: int64 */
+                        jml_koli_fisik?: number;
+                        /**
+                         * Format: decimal
+                         * @example 1500000.0000
+                         */
+                        jml_kg_manifest?: string;
+                        /**
+                         * Format: decimal
+                         * @example 1500000.0000
+                         */
+                        jml_kg_fisik?: string;
+                        /** @description Opsional: updated_at yang dibaca klien. Bila data sudah berubah → 409 UPDATE_CONFLICT */
+                        updated_at?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Terupdate */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["checklist_incoming"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Data sudah diubah pengguna lain (UPDATE_CONFLICT) / duplikat */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal / FK tidak ditemukan */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
         trace?: never;
     };
     "/api/v1/pembayaran-tunai": {
@@ -18678,6 +19501,760 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tt-outgoing/hitung": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hitung TT Outgoing tanpa menyimpan (F8 Set Rate / Ref. Rate) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IsianTtOutgoing"];
+                };
+            };
+            responses: {
+                /** @description Hasil mesin tarif */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["HasilTtOutgoing"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tt-outgoing/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Void TT Outgoing (jurnal pembalik) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path: {
+                    /** @description Primary key record */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Void"];
+                };
+            };
+            responses: {
+                /** @description Ter-void */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["TtOutgoingLengkap"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Konflik: SMU dipakai TT aktif / sudah void / sudah ditagih / versi basi */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tt-incoming/hitung": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hitung TT Incoming tanpa menyimpan (F8 Set Rate / Ref. Rate) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IsianTtIncoming"];
+                };
+            };
+            responses: {
+                /** @description Hasil mesin tarif */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["HasilTtIncoming"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tt-incoming/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Void TT Incoming (jurnal pembalik) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path: {
+                    /** @description Primary key record */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Void"];
+                };
+            };
+            responses: {
+                /** @description Ter-void */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["TtIncomingLengkap"];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Konflik: SMU dipakai TT aktif / sudah void / sudah ditagih / versi basi */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checklist-outgoing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daftar Checklist Outgoing */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Nomor halaman */
+                    page?: number;
+                    /** @description Jumlah per halaman (maks 100) */
+                    limit?: number;
+                    /** @description Pencarian teks bebas pada kolom teks */
+                    q?: string;
+                    /** @description Kolom pengurutan (nama field apa pun) */
+                    sort?: string;
+                    order?: "asc" | "desc";
+                    dari?: string;
+                    sampai?: string;
+                    no_smu?: string;
+                    maskapai_id?: number;
+                    status_outgoing?: "IN_PROGRESS" | "COMPLETE";
+                    status_warehouse?: "IN_PROGRESS" | "BERANGKAT" | "TUNDA" | "GAGAL_BERANGKAT" | "COMPLETE" | "TERBUKA";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Daftar */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["BarisChecklistOutgoing"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
+                            };
+                            requestId: string;
+                        };
+                    };
+                };
+            };
+        };
+        /** Simpan grid Checklist Outgoing (maks. 500 baris, satu transaksi) */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SimpanChecklistOutgoing"];
+                };
+            };
+            responses: {
+                /** @description Tersimpan */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["tt_outgoing_checklist"][];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Konflik: SMU dipakai TT aktif / sudah void / sudah ditagih / versi basi */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checklist-warehouse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daftar Checklist Warehouse */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Nomor halaman */
+                    page?: number;
+                    /** @description Jumlah per halaman (maks 100) */
+                    limit?: number;
+                    /** @description Pencarian teks bebas pada kolom teks */
+                    q?: string;
+                    /** @description Kolom pengurutan (nama field apa pun) */
+                    sort?: string;
+                    order?: "asc" | "desc";
+                    dari?: string;
+                    sampai?: string;
+                    no_smu?: string;
+                    maskapai_id?: number;
+                    status_outgoing?: "IN_PROGRESS" | "COMPLETE";
+                    status_warehouse?: "IN_PROGRESS" | "BERANGKAT" | "TUNDA" | "GAGAL_BERANGKAT" | "COMPLETE" | "TERBUKA";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Daftar */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["BarisChecklistOutgoing"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
+                            };
+                            requestId: string;
+                        };
+                    };
+                };
+            };
+        };
+        /** Simpan grid Checklist Warehouse (maks. 500 baris, satu transaksi) */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Kunci unik per aksi (UUID). Request ulang dengan key & body sama mengembalikan respons yang sama tanpa efek ganda. */
+                    "Idempotency-Key"?: string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SimpanChecklistWarehouse"];
+                };
+            };
+            responses: {
+                /** @description Tersimpan */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["tt_outgoing_warehouse"][];
+                            requestId: string;
+                        };
+                    };
+                };
+                /** @description Konflik: SMU dipakai TT aktif / sudah void / sudah ditagih / versi basi */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+                /** @description Validasi gagal, TARIF_TIDAK_ADA, DEFAULT_AKUN_BELUM_DIATUR, PERIODE_TERTUTUP, dst. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example false */
+                            success?: boolean;
+                            error?: {
+                                /** @example VALIDATION_ERROR */
+                                code?: string;
+                                message?: string;
+                                details?: unknown;
+                            };
+                            requestId?: string;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/monitoring-outgoing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Monitoring Outgoing */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Nomor halaman */
+                    page?: number;
+                    /** @description Jumlah per halaman (maks 100) */
+                    limit?: number;
+                    /** @description Pencarian teks bebas pada kolom teks */
+                    q?: string;
+                    /** @description Kolom pengurutan (nama field apa pun) */
+                    sort?: string;
+                    order?: "asc" | "desc";
+                    dari?: string;
+                    sampai?: string;
+                    no_smu?: string;
+                    maskapai_id?: number;
+                    status_outgoing?: "IN_PROGRESS" | "COMPLETE";
+                    status_warehouse?: "IN_PROGRESS" | "BERANGKAT" | "TUNDA" | "GAGAL_BERANGKAT" | "COMPLETE" | "TERBUKA";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Daftar */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["BarisChecklistOutgoing"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
+                            };
+                            requestId: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/list-rates-outgoing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Rates Outgoing (Maskapai Jual per kota) */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Nomor halaman */
+                    page?: number;
+                    /** @description Jumlah per halaman (maks 100) */
+                    limit?: number;
+                    q?: string;
+                    /** @description Kolom pengurutan (nama field apa pun) */
+                    sort?: string;
+                    order?: "asc" | "desc";
+                    maskapai_id?: number;
+                    kota_asal_id?: number;
+                    kota_tujuan_id?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Daftar */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["BarisRateOutgoing"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
+                            };
+                            requestId: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/daftar-stok-smu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daftar Stok SMU */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Nomor halaman */
+                    page?: number;
+                    /** @description Jumlah per halaman (maks 100) */
+                    limit?: number;
+                    q?: string;
+                    /** @description Kolom pengurutan (nama field apa pun) */
+                    sort?: string;
+                    order?: "asc" | "desc";
+                    dari?: string;
+                    sampai?: string;
+                    status?: "TERSEDIA" | "TERPAKAI" | "VOID";
+                    maskapai_id?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Daftar */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @example true */
+                            success: boolean;
+                            data: components["schemas"]["BarisStokSmu"][];
+                            meta: {
+                                page: number;
+                                limit: number;
+                                total: number;
+                                totalPages: number;
+                            };
+                            requestId: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -18867,6 +20444,317 @@ export interface components {
             modul: string;
             urutan: number;
             aksi: components["schemas"]["AksiMatriks"][];
+        };
+        IsianTtOutgoing: {
+            port_id: number;
+            /**
+             * Format: date
+             * @description kosong = hari ini (zona port); tidak boleh masa depan
+             */
+            tgl_outgoing?: string | null;
+            /** @description kosong = UMUM */
+            konsumen_id?: number | null;
+            maskapai_id: number;
+            no_smu: string;
+            flight?: string | null;
+            beli_dari_vendor?: boolean;
+            vendor_id?: number | null;
+            /** @enum {string} */
+            jenis_cargo: "GENERAL" | "SPECIFIC";
+            jenis_specific_cargo_id?: number | null;
+            layanan_pengiriman?: string | null;
+            kota_asal_id: number;
+            area_asal_id?: number | null;
+            kota_tujuan_id: number;
+            area_tujuan_id?: number | null;
+            is_transit?: boolean;
+            pengirim_nama?: string | null;
+            pengirim_alamat?: string | null;
+            pengirim_telp?: string | null;
+            pengirim_hp: string | null;
+            pengirim_email?: string | null;
+            penerima_nama?: string | null;
+            penerima_alamat?: string | null;
+            penerima_telp?: string | null;
+            penerima_hp?: string | null;
+            penerima_email?: string | null;
+            catatan?: string | null;
+            barang: {
+                jumlah_koli: number;
+                jenis_barang: string;
+                /** @example 0.0000 */
+                panjang_cm: string;
+                /** @example 0.0000 */
+                lebar_cm: string;
+                /** @example 0.0000 */
+                tinggi_cm: string;
+                /** @example 0.0000 */
+                berat_kg: string;
+                /** @example 0.0000 */
+                sc_heavy_persen?: string;
+                keterangan?: string | null;
+            }[];
+            tambahan?: {
+                /** @enum {string} */
+                komponen: "PACKING" | "EXTRA_LOADING" | "DOOR" | "KARANTINA" | "LOADING" | "LAYANAN" | "LAIN";
+                /** @example 0.0000 */
+                qty: string;
+                /** @example 0.0000 */
+                tarif: string;
+            }[];
+            manual?: {
+                /** @enum {string} */
+                komponen: "PPN_SMU" | "PREMI" | "DG" | "IHC" | "SC_HEAVY";
+                /** @example 0.0000 */
+                jual?: string;
+                /** @example 0.0000 */
+                pokok?: string;
+            }[];
+            /** @example 0.0000 */
+            diskon?: string;
+            is_pph_dipotong?: boolean;
+        };
+        HasilTtOutgoing: {
+            barang: {
+                kg_per_koli: string;
+                jumlah_kg: string;
+            }[];
+            total_koli: number;
+            total_berat_kg: string;
+            berat_dikenakan_kg: string;
+            /** @example 0.0000 */
+            tarif_per_kg: string;
+            /** @example 0.0000 */
+            surcharge_persen: string;
+            /** @example 0.0000 */
+            surcharge_wh_persen: string;
+            biaya: {
+                komponen: string;
+                qty: string;
+                /** @example 0.0000 */
+                tarif: string;
+                /** @example 0.0000 */
+                nilai_pokok: string;
+                /** @example 0.0000 */
+                nilai_jual: string;
+            }[];
+            /** @example 0.0000 */
+            sub_total: string;
+            /** @example 0.0000 */
+            diskon: string;
+            /** @example 0.0000 */
+            ppn_persen: string;
+            /** @example 0.0000 */
+            ppn: string;
+            /** @example 0.0000 */
+            pph_jasa: string;
+            /** @example 0.0000 */
+            grand_total: string;
+        };
+        TtOutgoingLengkap: components["schemas"]["tt_outgoing"] & {
+            barang: components["schemas"]["tt_outgoing_barang"][];
+            biaya: components["schemas"]["tt_outgoing_biaya"][];
+            checklist: components["schemas"]["tt_outgoing_checklist"][];
+            warehouse: components["schemas"]["tt_outgoing_warehouse"][];
+        };
+        UbahTtOutgoing: {
+            /** @description versi yang dibuka (null bila belum pernah diubah) */
+            updated_at: string | null;
+            flight?: string | null;
+            area_asal_id?: number | null;
+            area_tujuan_id?: number | null;
+            catatan?: string | null;
+            /** @description Chg SMU */
+            no_smu?: string;
+            pengirim_nama?: string | null;
+            pengirim_alamat?: string | null;
+            pengirim_telp?: string | null;
+            pengirim_hp?: string | null;
+            pengirim_email?: string | null;
+            penerima_nama?: string | null;
+            penerima_alamat?: string | null;
+            penerima_telp?: string | null;
+            penerima_hp?: string | null;
+            penerima_email?: string | null;
+        };
+        Void: {
+            alasan: string;
+        };
+        IsianTtIncoming: {
+            port_id: number;
+            /** Format: date */
+            tgl_incoming?: string | null;
+            penerima_nama: string | null;
+            penerima_alamat?: string | null;
+            penerima_telp?: string | null;
+            penerima_hp: string | null;
+            penerima_email?: string | null;
+            catatan?: string | null;
+            is_pph_dipotong?: boolean;
+            smu: {
+                checklist_incoming_id: number;
+                pengirim_nama: string;
+                pengirim_alamat: string;
+                print_smu?: boolean;
+                /** @example 0.0000 */
+                jasa_door_qty?: string;
+                /** @example 0.0000 */
+                jasa_door_tarif?: string;
+                /** @example 0.0000 */
+                jasa_tampung_qty?: string;
+                /** @example 0.0000 */
+                jasa_tampung_tarif?: string;
+                /** @example 0.0000 */
+                jasa_lain_qty?: string;
+                /** @example 0.0000 */
+                jasa_lain_tarif?: string;
+            }[];
+        };
+        HasilTtIncoming: {
+            jml_smu: number;
+            total_koli: number;
+            total_berat_kg: string;
+            biaya_admin_qty_smu?: number;
+            /** @example 0.0000 */
+            biaya_admin_tarif?: string;
+            /** @example 0.0000 */
+            biaya_admin: string;
+            biaya_qty_koli?: number;
+            biaya_qty_kg?: string;
+            /** @example 0.0000 */
+            biaya_tarif_per_kg?: string;
+            /** @example 0.0000 */
+            biaya_dikenakan: string;
+            /** @example 0.0000 */
+            surcharge_wh_persen?: string;
+            /** @example 0.0000 */
+            surcharge_wh?: string;
+            /** @example 0.0000 */
+            handling_charge: string;
+            /** @example 0.0000 */
+            total_biaya_print_smu: string;
+            /** @example 0.0000 */
+            total_jasa_door: string;
+            /** @example 0.0000 */
+            total_jasa_tampung: string;
+            /** @example 0.0000 */
+            total_jasa_lain: string;
+            /** @example 0.0000 */
+            ppn_persen: string;
+            /** @example 0.0000 */
+            ppn: string;
+            /** @example 0.0000 */
+            pph: string;
+            /** @example 0.0000 */
+            grand_total: string;
+            /** @example 0.0000 */
+            pokok_warehouse: string;
+            smu: {
+                /** @example 0.0000 */
+                biaya_print_smu: string;
+            }[];
+        };
+        TtIncomingLengkap: components["schemas"]["tt_incoming"] & {
+            smu: components["schemas"]["tt_incoming_smu"][];
+        };
+        UbahTtIncoming: {
+            updated_at: string | null;
+            penerima_nama?: string | null;
+            penerima_alamat?: string | null;
+            penerima_telp?: string | null;
+            penerima_hp?: string | null;
+            penerima_email?: string | null;
+            catatan?: string | null;
+        };
+        BarisChecklistOutgoing: {
+            tt_outgoing_id: number;
+            no_tt: string;
+            tgl_outgoing: string;
+            port_id: number;
+            no_smu: string;
+            maskapai_id: number;
+            maskapai_nama: string;
+            is_void: boolean;
+            pengirim_nama?: string | null;
+            kota_tujuan_id: number;
+            kota_tujuan_kode: string;
+            total_koli: number;
+            berat_dikenakan_kg: string;
+            /** @enum {string} */
+            status_outgoing: "IN_PROGRESS" | "COMPLETE";
+            complete_outgoing: boolean;
+            tgl_checklist_outgoing?: string | null;
+            tgl_update_outgoing?: string | null;
+            keterangan_outgoing?: string | null;
+            /** @enum {string} */
+            status_warehouse: "IN_PROGRESS" | "BERANGKAT" | "TUNDA" | "GAGAL_BERANGKAT";
+            complete_warehouse: boolean;
+            tgl_update_warehouse?: string | null;
+            keterangan_warehouse?: string | null;
+        };
+        SimpanChecklistOutgoing: {
+            baris: {
+                tt_outgoing_id: number;
+                is_complete: boolean;
+                keterangan?: string | null;
+                /** @description versi (tgl_update_outgoing) */
+                tgl_update: string | null;
+            }[];
+        };
+        SimpanChecklistWarehouse: {
+            baris: {
+                tt_outgoing_id: number;
+                /** @enum {string} */
+                status: "IN_PROGRESS" | "BERANGKAT" | "TUNDA" | "GAGAL_BERANGKAT";
+                keterangan?: string | null;
+                tgl_update: string | null;
+            }[];
+        };
+        BarisRateOutgoing: {
+            port_id: number;
+            maskapai_id: number;
+            maskapai_nama: string;
+            kota_asal_id: number;
+            kota_asal_kode: string;
+            kota_tujuan_id: number;
+            kota_tujuan_kode: string;
+            range_kg_kode?: string | null;
+            /** @example 0.0000 */
+            harga_jual_allin: string;
+            /** @example 0.0000 */
+            harga_minimum: string;
+            /** @example 0.0000 */
+            harga_jual_dok: string;
+            /** @example 0.0000 */
+            harga_jual_void: string;
+        };
+        IsianStokSmu: {
+            port_id: number;
+            /** Format: date */
+            tanggal?: string | null;
+            maskapai_id: number;
+            /** @description tanda # = nomor urut, contoh "126 1467 ###" */
+            format_input: string;
+            maks_poin?: number | null;
+            nilai_awal: number;
+            /** @description isi ini ATAU jumlah */
+            nilai_akhir?: number | null;
+            /** @description maks. 1.000 */
+            jumlah?: number | null;
+        };
+        BarisStokSmu: {
+            id: number;
+            no_smu: string;
+            /** @enum {string} */
+            status: "TERSEDIA" | "TERPAKAI" | "VOID";
+            maskapai_id: number;
+            maskapai_nama: string;
+            batch_id: number;
+            tanggal: string;
+            tt_outgoing_id?: number | null;
+            no_tt?: string | null;
+            username?: string | null;
+            created_at: string;
         };
         kota: {
             /** Format: int64 */
@@ -20669,7 +22557,8 @@ export interface components {
              * @description FK -> maskapai
              */
             maskapai_id: number;
-            no_smu: string | null;
+            no_smu: string;
+            readonly no_smu_aktif: string;
             /**
              * Format: int64
              * @description FK -> stok_smu
@@ -20758,6 +22647,11 @@ export interface components {
              * @example 1500000.0000
              */
             diskon: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            ppn_persen: string;
             /**
              * Format: decimal
              * @example 1500000.0000
@@ -20898,7 +22792,7 @@ export interface components {
              */
             tt_outgoing_id: number;
             /** @enum {string} */
-            status: "IN_PROGRESS" | "COMPLETE";
+            readonly status: "IN_PROGRESS" | "COMPLETE";
             is_complete: boolean;
             /** Format: date */
             tgl_checklist: string | null;
@@ -21051,6 +22945,11 @@ export interface components {
              * Format: decimal
              * @example 1500000.0000
              */
+            ppn_persen: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
             ppn: string;
             is_pph_dipotong: boolean;
             /**
@@ -21063,6 +22962,11 @@ export interface components {
              * @example 1500000.0000
              */
             grand_total: string;
+            /**
+             * Format: decimal
+             * @example 1500000.0000
+             */
+            pokok_warehouse: string;
             catatan: string | null;
             /** @enum {string} */
             sts_pembayaran: "BELUM" | "DITAGIH" | "LUNAS" | "SEBAGIAN";
@@ -21074,6 +22978,7 @@ export interface components {
              * @description FK -> app_user
              */
             void_by: number | null;
+            void_alasan: string | null;
             /**
              * @description UTC, format YYYY-MM-DD HH:mm:ss
              * @example 2026-12-10 11:22:43
@@ -21223,8 +23128,8 @@ export interface components {
              * Format: int64
              * @description FK -> tt_incoming
              */
-            tt_incoming_id: number | null;
-            sts_tt: string | null;
+            readonly tt_incoming_id: number | null;
+            readonly sts_tt: string;
             /**
              * @description UTC, format YYYY-MM-DD HH:mm:ss
              * @example 2026-12-10 11:22:43
@@ -21235,6 +23140,16 @@ export interface components {
              * @description FK -> app_user
              */
             readonly created_by: number | null;
+            /**
+             * @description UTC, format YYYY-MM-DD HH:mm:ss
+             * @example 2026-12-10 11:22:43
+             */
+            readonly updated_at: string | null;
+            /**
+             * Format: int64
+             * @description FK -> app_user
+             */
+            readonly updated_by: number | null;
         };
         pembayaran_tunai: {
             /** Format: int64 */

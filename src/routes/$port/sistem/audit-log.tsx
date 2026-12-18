@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { XIcon } from "lucide-react"
 
 import { HalamanList, TanpaAkses } from "@/components/halaman-list"
-import { InputTanggal } from "@/components/input-tanggal"
+import { FilterTanggal } from "@/components/input-tanggal"
 import { StatusBadge, type Status } from "@/components/status-badge"
 import { kolomUntuk, Paginasi, TabelData } from "@/components/tabel-data"
 import { Button } from "@/components/ui/button"
@@ -14,7 +14,6 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty"
-import { Label } from "@/components/ui/label"
 import {
   Select,
   SelectContent,
@@ -40,13 +39,8 @@ import {
 } from "@/components/ui/table"
 import { apiDaftar } from "@/lib/api"
 import type { components } from "@/lib/api-schema"
-import {
-  batasHariUtc,
-  formatTanggal,
-  formatWaktu,
-  labelZona,
-  uraiTanggal,
-} from "@/lib/format"
+import { teksIso } from "@/lib/cari"
+import { batasHariUtc, formatWaktu, labelZona } from "@/lib/format"
 import { useIzin } from "@/lib/izin"
 
 type AuditLog = components["schemas"]["AuditLog"]
@@ -90,9 +84,6 @@ const PILIHAN_KEJADIAN = [
   { value: "semua", label: "Semua kejadian" },
   ...Object.entries(KEJADIAN).map(([value, label]) => ({ value, label })),
 ]
-const ISO = /^\d{4}-\d{2}-\d{2}$/
-const teksIso = (v: unknown) =>
-  typeof v === "string" && ISO.test(v) ? v : undefined
 
 export const Route = createFileRoute("/$port/sistem/audit-log")({
   staticData: { title: "Audit Log" },
@@ -336,36 +327,6 @@ function DaftarAudit() {
         />
       )}
     </HalamanList>
-  )
-}
-
-function FilterTanggal({
-  id,
-  label,
-  nilai,
-  onUbah,
-}: {
-  id: string
-  label: string
-  nilai?: string
-  onUbah: (iso?: string) => void
-}) {
-  const [teks, setTeks] = React.useState(nilai ? formatTanggal(nilai) : "")
-  return (
-    <div className="flex items-center gap-2">
-      <Label htmlFor={id}>{label}</Label>
-      <div className="w-36">
-        <InputTanggal
-          id={id}
-          value={teks}
-          onChange={(t) => {
-            setTeks(t)
-            const iso = uraiTanggal(t)
-            if (t === "" || iso) onUbah(iso ?? undefined)
-          }}
-        />
-      </div>
-    </div>
   )
 }
 

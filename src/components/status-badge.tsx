@@ -19,6 +19,17 @@ export const STATUS = {
   "Login akun nonaktif": "warning",
   "Sesi dipakai ulang": "warning",
   VOID: "destructive",
+  Belum: "muted",
+  Ditagih: "info",
+  Sebagian: "warning",
+  Lunas: "success",
+  "In Progress": "warning",
+  Complete: "success",
+  Berangkat: "success",
+  Tunda: "warning",
+  "Gagal Berangkat": "destructive",
+  Tersedia: "success",
+  Terpakai: "muted",
 } as const satisfies Record<string, keyof typeof NADA>
 
 export type Status = keyof typeof STATUS

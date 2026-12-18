@@ -22,6 +22,7 @@ import { ComboboxFK } from "@/components/combobox-fk"
 import { FormSheet } from "@/components/form-sheet"
 import { HalamanList, TanpaAkses } from "@/components/halaman-list"
 import { InputAngka } from "@/components/input-angka"
+import { InputTanggal } from "@/components/input-tanggal"
 import { Isian } from "@/components/isian"
 import { Konfirmasi } from "@/components/konfirmasi"
 import { StatusBadge } from "@/components/status-badge"
@@ -48,7 +49,13 @@ import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
 import { api, apiDaftar, ApiError } from "@/lib/api"
 import type { CariMaster } from "@/lib/cari"
-import { teksOpsional } from "@/lib/format"
+import {
+  formatTanggal,
+  hariIni,
+  tanggalOpsional,
+  teksOpsional,
+  uraiTanggal,
+} from "@/lib/format"
 import { KONFLIK, terapkanError } from "@/lib/form"
 import { useIzin } from "@/lib/izin"
 
@@ -78,10 +85,12 @@ export type IsianMaster = Dasar &
         filter?: Record<string, string | number | boolean | undefined>
         filterDari?: Record<string, string>
         nonaktif?: boolean
+        perPort?: boolean
       }
     | { jenis: "ya-tidak"; bawaan?: boolean }
     | { jenis: "port-aktif" }
     | { jenis: "angka"; persen?: boolean; desimal?: number }
+    | { jenis: "tanggal" }
   )
 
 export type KonfigMaster<T extends Rekam> = {
@@ -97,6 +106,7 @@ export type KonfigMaster<T extends Rekam> = {
   placeholderCari?: string
   kolomNama?: keyof T & string
   isian: (rekam: T | null) => IsianMaster[]
+  kunci?: (rekam: T) => string | undefined
 }
 
 const idUrl = <T extends Rekam>(cfg: KonfigMaster<T>, rekam: T) =>
@@ -158,6 +168,14 @@ export function skemaDari(isian: IsianMaster[]) {
       bentuk[i.nama] = z.boolean()
     } else if (i.jenis === "port-aktif") {
       bentuk[i.nama] = z.number()
+    } else if (i.jenis === "tanggal") {
+      bentuk[i.nama] = i.wajib
+        ? z
+            .string()
+            .trim()
+            .refine((t) => uraiTanggal(t) !== null, "Format tanggal dd/mm/yyyy")
+            .transform((t) => uraiTanggal(t))
+        : tanggalOpsional
     } else if (i.jenis === "angka") {
       bentuk[i.nama] = z
         .string()
@@ -183,6 +201,11 @@ export function nilaiAwal(
     else if (i.jenis === "ya-tidak") v[i.nama] = lama ?? i.bawaan ?? true
     else if (i.jenis === "port-aktif") v[i.nama] = lama ?? portId
     else if (i.jenis === "angka") v[i.nama] = lama ?? "0"
+    else if (i.jenis === "tanggal")
+      v[i.nama] = formatTanggal(
+        (lama as string | undefined) ??
+          hariIni(Intl.DateTimeFormat().resolvedOptions().timeZone)
+      )
   }
   return v
 }
@@ -315,7 +338,8 @@ function FormMaster<T extends Rekam>({
   const [tanyaHapus, setTanyaHapus] = React.useState(false)
   const [isian] = React.useState(() => cfg.isian(rekam))
   const baru = rekam === null
-  const bisaSimpan = bisa(cfg.menu, baru ? "ADD" : "EDIT")
+  const terkunci = rekam ? cfg.kunci?.(rekam) : undefined
+  const bisaSimpan = bisa(cfg.menu, baru ? "ADD" : "EDIT") && !terkunci
   const baris = rekam as Baris | null
   const url = rekam && `/${cfg.slug}/${idUrl(cfg, rekam)}`
 
@@ -377,13 +401,14 @@ function FormMaster<T extends Rekam>({
         kotor={isDirty}
         menyimpan={simpan.isPending}
         bisaSimpan={bisaSimpan}
-        galat={errors.root?.message}
+        galat={errors.root?.message ?? terkunci}
         onMuatUlang={
           errors.root?.type === KONFLIK ? () => muatUlang.mutate() : undefined
         }
         onSubmit={form.handleSubmit((d) => simpan.mutate(d))}
         aksiKiri={
           !baru &&
+          !terkunci &&
           bisa(cfg.menu, "DELETE") && (
             <Button
               type="button"
@@ -450,6 +475,7 @@ export function Bidang({
   const { me } = useRouteContext({ from: "/$port" })
   const { port } = useParams({ from: "/$port" })
   const asal = i.jenis === "fk" ? (i.filterDari ?? {}) : {}
+  const portId = me.port_akses.find((x) => x.inisial === port)?.id
   const nilaiAsal = useWatch({
     control: form.control,
     name: Object.values(asal),
@@ -530,6 +556,23 @@ export function Bidang({
         )}
       />
     )
+  } else if (i.jenis === "tanggal") {
+    kendali = (
+      <Controller
+        control={form.control}
+        name={i.nama}
+        render={({ field }) => (
+          <InputTanggal
+            id={id}
+            value={field.value as string}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            disabled={!bisaSimpan}
+            invalid={Boolean(galat)}
+          />
+        )}
+      />
+    )
   } else if (i.jenis === "teks-panjang") {
     kendali = (
       <Textarea
@@ -578,6 +621,7 @@ export function Bidang({
             label={i.labelFk}
             filter={{
               ...i.filter,
+              ...(i.perPort ? { port_id: portId } : {}),
               ...Object.fromEntries(
                 Object.keys(asal).map((k, n) => [
                   k,
