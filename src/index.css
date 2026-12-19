@@ -64,35 +64,35 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.488 0.243 264.376);
+    --primary: oklch(0.35 0.098 270.8); /* navy logo DMK #28356d */
     --primary-foreground: oklch(0.97 0.014 254.604);
-    --secondary: oklch(0.9 0.085 300);
-    --secondary-foreground: oklch(0.38 0.18 300);
+    --secondary: oklch(0.93 0.03 262);
+    --secondary-foreground: oklch(0.35 0.098 270.8);
     --muted: oklch(0.97 0 0);
     --muted-foreground: oklch(0.5 0 0);
-    --accent: oklch(0.97 0 0);
+    --accent: oklch(0.95 0.02 262);
     --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.505 0.213 27.518);
+    --destructive: oklch(0.534 0.217 26.8); /* merah logo DMK #cd0017 */
     --success: oklch(0.448 0.119 151.328);
     --warning: oklch(0.473 0.137 46.201);
     --info: oklch(0.5 0.134 242.749);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
+    --ring: oklch(0.513 0.127 262.5); /* biru logo DMK #3e64af */
+    --chart-1: oklch(0.513 0.127 262.5);
+    --chart-2: oklch(0.534 0.217 26.8);
+    --chart-3: oklch(0.837 0.077 239.5);
+    --chart-4: oklch(0.35 0.098 270.8);
     --chart-5: oklch(0.269 0 0);
     --radius: 0.625rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.546 0.245 262.881);
+    --sidebar-primary: oklch(0.35 0.098 270.8);
     --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
-    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent: oklch(0.95 0.02 262);
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar-ring: oklch(0.513 0.127 262.5);
 }
 
 .dark {
@@ -102,34 +102,34 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.424 0.199 265.638);
+    --primary: oklch(0.62 0.13 262.5); /* biru logo DMK, diterangkan untuk tema gelap */
     --primary-foreground: oklch(0.97 0.014 254.604);
-    --secondary: oklch(0.32 0.06 300);
-    --secondary-foreground: oklch(0.9 0.06 300);
+    --secondary: oklch(0.32 0.05 262);
+    --secondary-foreground: oklch(0.9 0.04 262);
     --muted: oklch(0.269 0 0);
     --muted-foreground: oklch(0.708 0 0);
     --accent: oklch(0.269 0 0);
     --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
+    --destructive: oklch(0.68 0.19 26.8); /* merah logo DMK, diterangkan */
     --success: oklch(0.792 0.209 151.711);
     --warning: oklch(0.828 0.189 84.429);
     --info: oklch(0.746 0.16 232.661);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
+    --ring: oklch(0.62 0.13 262.5);
+    --chart-1: oklch(0.62 0.13 262.5);
+    --chart-2: oklch(0.68 0.19 26.8);
+    --chart-3: oklch(0.837 0.077 239.5);
+    --chart-4: oklch(0.5 0.1 270.8);
     --chart-5: oklch(0.269 0 0);
     --sidebar: oklch(0.205 0 0);
     --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.623 0.214 259.815);
+    --sidebar-primary: oklch(0.62 0.13 262.5);
     --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
     --sidebar-accent: oklch(0.269 0 0);
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar-ring: oklch(0.62 0.13 262.5);
 }
 
 @layer base {

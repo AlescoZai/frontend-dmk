@@ -247,8 +247,12 @@ function SidebarDMK() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <span className="truncate px-2 text-base font-semibold group-data-[collapsible=icon]:hidden">
-          DMK
+        <span className="w-fit rounded-md bg-white px-1.5 py-0.5 group-data-[collapsible=icon]:hidden">
+          <img
+            src="/logo-dmk.png"
+            alt="DMK Cargo & Freight Forwarding"
+            className="h-7 w-auto"
+          />
         </span>
         <SidebarInput
           ref={kotakCari}

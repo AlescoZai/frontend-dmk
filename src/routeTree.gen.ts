@@ -14,18 +14,46 @@ import { Route as PortRouteRouteImport } from './routes/$port/route'
 import { Route as GantiPasswordRouteImport } from './routes/ganti-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortIndexRouteImport } from './routes/$port/index'
+import { Route as PortAccountingRouteRouteImport } from './routes/$port/accounting/route'
 import { Route as PortCargoRouteRouteImport } from './routes/$port/cargo/route'
+import { Route as PortFinanceRouteRouteImport } from './routes/$port/finance/route'
 import { Route as PortKatalogRouteImport } from './routes/$port/katalog'
 import { Route as PortMasterDataRouteRouteImport } from './routes/$port/master-data/route'
 import { Route as PortPreferencesRouteRouteImport } from './routes/$port/preferences/route'
 import { Route as PortRatesRouteRouteImport } from './routes/$port/rates/route'
 import { Route as PortSistemRouteRouteImport } from './routes/$port/sistem/route'
+import { Route as PortAccountingBankRouteImport } from './routes/$port/accounting/bank'
+import { Route as PortAccountingDefaultAkunRouteImport } from './routes/$port/accounting/default-akun'
+import { Route as PortAccountingHistoryAkunRouteImport } from './routes/$port/accounting/history-akun'
+import { Route as PortAccountingJurnalUmumRouteImport } from './routes/$port/accounting/jurnal-umum'
+import { Route as PortAccountingKasRouteImport } from './routes/$port/accounting/kas'
+import { Route as PortAccountingRekonsiliasiBankRouteImport } from './routes/$port/accounting/rekonsiliasi-bank'
 import { Route as PortCargoChecklistIncomingRouteImport } from './routes/$port/cargo/checklist-incoming'
 import { Route as PortCargoChecklistOutgoingRouteImport } from './routes/$port/cargo/checklist-outgoing'
 import { Route as PortCargoChecklistWarehouseRouteImport } from './routes/$port/cargo/checklist-warehouse'
 import { Route as PortCargoListRatesRouteImport } from './routes/$port/cargo/list-rates'
 import { Route as PortCargoMonitoringOutgoingRouteImport } from './routes/$port/cargo/monitoring-outgoing'
 import { Route as PortCargoStokSmuRouteImport } from './routes/$port/cargo/stok-smu'
+import { Route as PortFinanceChecklistDoIncomingRouteImport } from './routes/$port/finance/checklist-do-incoming'
+import { Route as PortFinanceChecklistDoOutgoingRouteImport } from './routes/$port/finance/checklist-do-outgoing'
+import { Route as PortFinanceChecklistDoRaRouteImport } from './routes/$port/finance/checklist-do-ra'
+import { Route as PortFinanceChecklistMaskapaiRouteImport } from './routes/$port/finance/checklist-maskapai'
+import { Route as PortFinanceDepositKonsumenRouteImport } from './routes/$port/finance/deposit-konsumen'
+import { Route as PortFinanceDepositMaskapaiRouteImport } from './routes/$port/finance/deposit-maskapai'
+import { Route as PortFinanceDepositRaRouteImport } from './routes/$port/finance/deposit-ra'
+import { Route as PortFinanceDepositWarehouseRouteImport } from './routes/$port/finance/deposit-warehouse'
+import { Route as PortFinancePembayaranKonsumenRouteImport } from './routes/$port/finance/pembayaran-konsumen'
+import { Route as PortFinancePembayaranLoadingRouteImport } from './routes/$port/finance/pembayaran-loading'
+import { Route as PortFinancePembayaranMaskapaiRouteImport } from './routes/$port/finance/pembayaran-maskapai'
+import { Route as PortFinancePembayaranTunaiRouteImport } from './routes/$port/finance/pembayaran-tunai'
+import { Route as PortFinancePembayaranVendorRouteImport } from './routes/$port/finance/pembayaran-vendor'
+import { Route as PortFinancePenagihanLoadingRouteImport } from './routes/$port/finance/penagihan-loading'
+import { Route as PortFinancePenagihanMaskapaiRouteImport } from './routes/$port/finance/penagihan-maskapai'
+import { Route as PortFinancePenagihanOutgoingRouteImport } from './routes/$port/finance/penagihan-outgoing'
+import { Route as PortFinancePenagihanSmuRouteImport } from './routes/$port/finance/penagihan-smu'
+import { Route as PortFinancePenagihanVendorRouteImport } from './routes/$port/finance/penagihan-vendor'
+import { Route as PortFinancePenagihanWhIncomingRouteImport } from './routes/$port/finance/penagihan-wh-incoming'
+import { Route as PortFinancePenagihanWhOutgoingRouteImport } from './routes/$port/finance/penagihan-wh-outgoing'
 import { Route as PortMasterDataAkunRouteImport } from './routes/$port/master-data/akun'
 import { Route as PortMasterDataAreaRouteImport } from './routes/$port/master-data/area'
 import { Route as PortMasterDataGroupMaskapaiRouteImport } from './routes/$port/master-data/group-maskapai'
@@ -83,9 +111,19 @@ const PortIndexRoute = PortIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PortRouteRoute,
 } as any)
+const PortAccountingRouteRoute = PortAccountingRouteRouteImport.update({
+  id: '/accounting',
+  path: '/accounting',
+  getParentRoute: () => PortRouteRoute,
+} as any)
 const PortCargoRouteRoute = PortCargoRouteRouteImport.update({
   id: '/cargo',
   path: '/cargo',
+  getParentRoute: () => PortRouteRoute,
+} as any)
+const PortFinanceRouteRoute = PortFinanceRouteRouteImport.update({
+  id: '/finance',
+  path: '/finance',
   getParentRoute: () => PortRouteRoute,
 } as any)
 const PortKatalogRoute = PortKatalogRouteImport.update({
@@ -113,6 +151,40 @@ const PortSistemRouteRoute = PortSistemRouteRouteImport.update({
   path: '/sistem',
   getParentRoute: () => PortRouteRoute,
 } as any)
+const PortAccountingBankRoute = PortAccountingBankRouteImport.update({
+  id: '/bank',
+  path: '/bank',
+  getParentRoute: () => PortAccountingRouteRoute,
+} as any)
+const PortAccountingDefaultAkunRoute =
+  PortAccountingDefaultAkunRouteImport.update({
+    id: '/default-akun',
+    path: '/default-akun',
+    getParentRoute: () => PortAccountingRouteRoute,
+  } as any)
+const PortAccountingHistoryAkunRoute =
+  PortAccountingHistoryAkunRouteImport.update({
+    id: '/history-akun',
+    path: '/history-akun',
+    getParentRoute: () => PortAccountingRouteRoute,
+  } as any)
+const PortAccountingJurnalUmumRoute =
+  PortAccountingJurnalUmumRouteImport.update({
+    id: '/jurnal-umum',
+    path: '/jurnal-umum',
+    getParentRoute: () => PortAccountingRouteRoute,
+  } as any)
+const PortAccountingKasRoute = PortAccountingKasRouteImport.update({
+  id: '/kas',
+  path: '/kas',
+  getParentRoute: () => PortAccountingRouteRoute,
+} as any)
+const PortAccountingRekonsiliasiBankRoute =
+  PortAccountingRekonsiliasiBankRouteImport.update({
+    id: '/rekonsiliasi-bank',
+    path: '/rekonsiliasi-bank',
+    getParentRoute: () => PortAccountingRouteRoute,
+  } as any)
 const PortCargoChecklistIncomingRoute =
   PortCargoChecklistIncomingRouteImport.update({
     id: '/checklist-incoming',
@@ -147,6 +219,124 @@ const PortCargoStokSmuRoute = PortCargoStokSmuRouteImport.update({
   path: '/stok-smu',
   getParentRoute: () => PortCargoRouteRoute,
 } as any)
+const PortFinanceChecklistDoIncomingRoute =
+  PortFinanceChecklistDoIncomingRouteImport.update({
+    id: '/checklist-do-incoming',
+    path: '/checklist-do-incoming',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinanceChecklistDoOutgoingRoute =
+  PortFinanceChecklistDoOutgoingRouteImport.update({
+    id: '/checklist-do-outgoing',
+    path: '/checklist-do-outgoing',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinanceChecklistDoRaRoute =
+  PortFinanceChecklistDoRaRouteImport.update({
+    id: '/checklist-do-ra',
+    path: '/checklist-do-ra',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinanceChecklistMaskapaiRoute =
+  PortFinanceChecklistMaskapaiRouteImport.update({
+    id: '/checklist-maskapai',
+    path: '/checklist-maskapai',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinanceDepositKonsumenRoute =
+  PortFinanceDepositKonsumenRouteImport.update({
+    id: '/deposit-konsumen',
+    path: '/deposit-konsumen',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinanceDepositMaskapaiRoute =
+  PortFinanceDepositMaskapaiRouteImport.update({
+    id: '/deposit-maskapai',
+    path: '/deposit-maskapai',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinanceDepositRaRoute = PortFinanceDepositRaRouteImport.update({
+  id: '/deposit-ra',
+  path: '/deposit-ra',
+  getParentRoute: () => PortFinanceRouteRoute,
+} as any)
+const PortFinanceDepositWarehouseRoute =
+  PortFinanceDepositWarehouseRouteImport.update({
+    id: '/deposit-warehouse',
+    path: '/deposit-warehouse',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePembayaranKonsumenRoute =
+  PortFinancePembayaranKonsumenRouteImport.update({
+    id: '/pembayaran-konsumen',
+    path: '/pembayaran-konsumen',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePembayaranLoadingRoute =
+  PortFinancePembayaranLoadingRouteImport.update({
+    id: '/pembayaran-loading',
+    path: '/pembayaran-loading',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePembayaranMaskapaiRoute =
+  PortFinancePembayaranMaskapaiRouteImport.update({
+    id: '/pembayaran-maskapai',
+    path: '/pembayaran-maskapai',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePembayaranTunaiRoute =
+  PortFinancePembayaranTunaiRouteImport.update({
+    id: '/pembayaran-tunai',
+    path: '/pembayaran-tunai',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePembayaranVendorRoute =
+  PortFinancePembayaranVendorRouteImport.update({
+    id: '/pembayaran-vendor',
+    path: '/pembayaran-vendor',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePenagihanLoadingRoute =
+  PortFinancePenagihanLoadingRouteImport.update({
+    id: '/penagihan-loading',
+    path: '/penagihan-loading',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePenagihanMaskapaiRoute =
+  PortFinancePenagihanMaskapaiRouteImport.update({
+    id: '/penagihan-maskapai',
+    path: '/penagihan-maskapai',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePenagihanOutgoingRoute =
+  PortFinancePenagihanOutgoingRouteImport.update({
+    id: '/penagihan-outgoing',
+    path: '/penagihan-outgoing',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePenagihanSmuRoute = PortFinancePenagihanSmuRouteImport.update({
+  id: '/penagihan-smu',
+  path: '/penagihan-smu',
+  getParentRoute: () => PortFinanceRouteRoute,
+} as any)
+const PortFinancePenagihanVendorRoute =
+  PortFinancePenagihanVendorRouteImport.update({
+    id: '/penagihan-vendor',
+    path: '/penagihan-vendor',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePenagihanWhIncomingRoute =
+  PortFinancePenagihanWhIncomingRouteImport.update({
+    id: '/penagihan-wh-incoming',
+    path: '/penagihan-wh-incoming',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
+const PortFinancePenagihanWhOutgoingRoute =
+  PortFinancePenagihanWhOutgoingRouteImport.update({
+    id: '/penagihan-wh-outgoing',
+    path: '/penagihan-wh-outgoing',
+    getParentRoute: () => PortFinanceRouteRoute,
+  } as any)
 const PortMasterDataAkunRoute = PortMasterDataAkunRouteImport.update({
   id: '/akun',
   path: '/akun',
@@ -317,19 +507,47 @@ export interface FileRoutesByFullPath {
   '/$port': typeof PortRouteRouteWithChildren
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
+  '/$port/accounting': typeof PortAccountingRouteRouteWithChildren
   '/$port/cargo': typeof PortCargoRouteRouteWithChildren
+  '/$port/finance': typeof PortFinanceRouteRouteWithChildren
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
   '/$port/preferences': typeof PortPreferencesRouteRouteWithChildren
   '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/accounting/bank': typeof PortAccountingBankRoute
+  '/$port/accounting/default-akun': typeof PortAccountingDefaultAkunRoute
+  '/$port/accounting/history-akun': typeof PortAccountingHistoryAkunRoute
+  '/$port/accounting/jurnal-umum': typeof PortAccountingJurnalUmumRoute
+  '/$port/accounting/kas': typeof PortAccountingKasRoute
+  '/$port/accounting/rekonsiliasi-bank': typeof PortAccountingRekonsiliasiBankRoute
   '/$port/cargo/checklist-incoming': typeof PortCargoChecklistIncomingRoute
   '/$port/cargo/checklist-outgoing': typeof PortCargoChecklistOutgoingRoute
   '/$port/cargo/checklist-warehouse': typeof PortCargoChecklistWarehouseRoute
   '/$port/cargo/list-rates': typeof PortCargoListRatesRoute
   '/$port/cargo/monitoring-outgoing': typeof PortCargoMonitoringOutgoingRoute
   '/$port/cargo/stok-smu': typeof PortCargoStokSmuRoute
+  '/$port/finance/checklist-do-incoming': typeof PortFinanceChecklistDoIncomingRoute
+  '/$port/finance/checklist-do-outgoing': typeof PortFinanceChecklistDoOutgoingRoute
+  '/$port/finance/checklist-do-ra': typeof PortFinanceChecklistDoRaRoute
+  '/$port/finance/checklist-maskapai': typeof PortFinanceChecklistMaskapaiRoute
+  '/$port/finance/deposit-konsumen': typeof PortFinanceDepositKonsumenRoute
+  '/$port/finance/deposit-maskapai': typeof PortFinanceDepositMaskapaiRoute
+  '/$port/finance/deposit-ra': typeof PortFinanceDepositRaRoute
+  '/$port/finance/deposit-warehouse': typeof PortFinanceDepositWarehouseRoute
+  '/$port/finance/pembayaran-konsumen': typeof PortFinancePembayaranKonsumenRoute
+  '/$port/finance/pembayaran-loading': typeof PortFinancePembayaranLoadingRoute
+  '/$port/finance/pembayaran-maskapai': typeof PortFinancePembayaranMaskapaiRoute
+  '/$port/finance/pembayaran-tunai': typeof PortFinancePembayaranTunaiRoute
+  '/$port/finance/pembayaran-vendor': typeof PortFinancePembayaranVendorRoute
+  '/$port/finance/penagihan-loading': typeof PortFinancePenagihanLoadingRoute
+  '/$port/finance/penagihan-maskapai': typeof PortFinancePenagihanMaskapaiRoute
+  '/$port/finance/penagihan-outgoing': typeof PortFinancePenagihanOutgoingRoute
+  '/$port/finance/penagihan-smu': typeof PortFinancePenagihanSmuRoute
+  '/$port/finance/penagihan-vendor': typeof PortFinancePenagihanVendorRoute
+  '/$port/finance/penagihan-wh-incoming': typeof PortFinancePenagihanWhIncomingRoute
+  '/$port/finance/penagihan-wh-outgoing': typeof PortFinancePenagihanWhOutgoingRoute
   '/$port/master-data/akun': typeof PortMasterDataAkunRoute
   '/$port/master-data/area': typeof PortMasterDataAreaRoute
   '/$port/master-data/group-maskapai': typeof PortMasterDataGroupMaskapaiRoute
@@ -366,19 +584,47 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
+  '/$port/accounting': typeof PortAccountingRouteRouteWithChildren
   '/$port/cargo': typeof PortCargoRouteRouteWithChildren
+  '/$port/finance': typeof PortFinanceRouteRouteWithChildren
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
   '/$port/preferences': typeof PortPreferencesRouteRouteWithChildren
   '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port': typeof PortIndexRoute
+  '/$port/accounting/bank': typeof PortAccountingBankRoute
+  '/$port/accounting/default-akun': typeof PortAccountingDefaultAkunRoute
+  '/$port/accounting/history-akun': typeof PortAccountingHistoryAkunRoute
+  '/$port/accounting/jurnal-umum': typeof PortAccountingJurnalUmumRoute
+  '/$port/accounting/kas': typeof PortAccountingKasRoute
+  '/$port/accounting/rekonsiliasi-bank': typeof PortAccountingRekonsiliasiBankRoute
   '/$port/cargo/checklist-incoming': typeof PortCargoChecklistIncomingRoute
   '/$port/cargo/checklist-outgoing': typeof PortCargoChecklistOutgoingRoute
   '/$port/cargo/checklist-warehouse': typeof PortCargoChecklistWarehouseRoute
   '/$port/cargo/list-rates': typeof PortCargoListRatesRoute
   '/$port/cargo/monitoring-outgoing': typeof PortCargoMonitoringOutgoingRoute
   '/$port/cargo/stok-smu': typeof PortCargoStokSmuRoute
+  '/$port/finance/checklist-do-incoming': typeof PortFinanceChecklistDoIncomingRoute
+  '/$port/finance/checklist-do-outgoing': typeof PortFinanceChecklistDoOutgoingRoute
+  '/$port/finance/checklist-do-ra': typeof PortFinanceChecklistDoRaRoute
+  '/$port/finance/checklist-maskapai': typeof PortFinanceChecklistMaskapaiRoute
+  '/$port/finance/deposit-konsumen': typeof PortFinanceDepositKonsumenRoute
+  '/$port/finance/deposit-maskapai': typeof PortFinanceDepositMaskapaiRoute
+  '/$port/finance/deposit-ra': typeof PortFinanceDepositRaRoute
+  '/$port/finance/deposit-warehouse': typeof PortFinanceDepositWarehouseRoute
+  '/$port/finance/pembayaran-konsumen': typeof PortFinancePembayaranKonsumenRoute
+  '/$port/finance/pembayaran-loading': typeof PortFinancePembayaranLoadingRoute
+  '/$port/finance/pembayaran-maskapai': typeof PortFinancePembayaranMaskapaiRoute
+  '/$port/finance/pembayaran-tunai': typeof PortFinancePembayaranTunaiRoute
+  '/$port/finance/pembayaran-vendor': typeof PortFinancePembayaranVendorRoute
+  '/$port/finance/penagihan-loading': typeof PortFinancePenagihanLoadingRoute
+  '/$port/finance/penagihan-maskapai': typeof PortFinancePenagihanMaskapaiRoute
+  '/$port/finance/penagihan-outgoing': typeof PortFinancePenagihanOutgoingRoute
+  '/$port/finance/penagihan-smu': typeof PortFinancePenagihanSmuRoute
+  '/$port/finance/penagihan-vendor': typeof PortFinancePenagihanVendorRoute
+  '/$port/finance/penagihan-wh-incoming': typeof PortFinancePenagihanWhIncomingRoute
+  '/$port/finance/penagihan-wh-outgoing': typeof PortFinancePenagihanWhOutgoingRoute
   '/$port/master-data/akun': typeof PortMasterDataAkunRoute
   '/$port/master-data/area': typeof PortMasterDataAreaRoute
   '/$port/master-data/group-maskapai': typeof PortMasterDataGroupMaskapaiRoute
@@ -417,19 +663,47 @@ export interface FileRoutesById {
   '/$port': typeof PortRouteRouteWithChildren
   '/ganti-password': typeof GantiPasswordRoute
   '/login': typeof LoginRoute
+  '/$port/accounting': typeof PortAccountingRouteRouteWithChildren
   '/$port/cargo': typeof PortCargoRouteRouteWithChildren
+  '/$port/finance': typeof PortFinanceRouteRouteWithChildren
   '/$port/master-data': typeof PortMasterDataRouteRouteWithChildren
   '/$port/preferences': typeof PortPreferencesRouteRouteWithChildren
   '/$port/rates': typeof PortRatesRouteRouteWithChildren
   '/$port/sistem': typeof PortSistemRouteRouteWithChildren
   '/$port/katalog': typeof PortKatalogRoute
   '/$port/': typeof PortIndexRoute
+  '/$port/accounting/bank': typeof PortAccountingBankRoute
+  '/$port/accounting/default-akun': typeof PortAccountingDefaultAkunRoute
+  '/$port/accounting/history-akun': typeof PortAccountingHistoryAkunRoute
+  '/$port/accounting/jurnal-umum': typeof PortAccountingJurnalUmumRoute
+  '/$port/accounting/kas': typeof PortAccountingKasRoute
+  '/$port/accounting/rekonsiliasi-bank': typeof PortAccountingRekonsiliasiBankRoute
   '/$port/cargo/checklist-incoming': typeof PortCargoChecklistIncomingRoute
   '/$port/cargo/checklist-outgoing': typeof PortCargoChecklistOutgoingRoute
   '/$port/cargo/checklist-warehouse': typeof PortCargoChecklistWarehouseRoute
   '/$port/cargo/list-rates': typeof PortCargoListRatesRoute
   '/$port/cargo/monitoring-outgoing': typeof PortCargoMonitoringOutgoingRoute
   '/$port/cargo/stok-smu': typeof PortCargoStokSmuRoute
+  '/$port/finance/checklist-do-incoming': typeof PortFinanceChecklistDoIncomingRoute
+  '/$port/finance/checklist-do-outgoing': typeof PortFinanceChecklistDoOutgoingRoute
+  '/$port/finance/checklist-do-ra': typeof PortFinanceChecklistDoRaRoute
+  '/$port/finance/checklist-maskapai': typeof PortFinanceChecklistMaskapaiRoute
+  '/$port/finance/deposit-konsumen': typeof PortFinanceDepositKonsumenRoute
+  '/$port/finance/deposit-maskapai': typeof PortFinanceDepositMaskapaiRoute
+  '/$port/finance/deposit-ra': typeof PortFinanceDepositRaRoute
+  '/$port/finance/deposit-warehouse': typeof PortFinanceDepositWarehouseRoute
+  '/$port/finance/pembayaran-konsumen': typeof PortFinancePembayaranKonsumenRoute
+  '/$port/finance/pembayaran-loading': typeof PortFinancePembayaranLoadingRoute
+  '/$port/finance/pembayaran-maskapai': typeof PortFinancePembayaranMaskapaiRoute
+  '/$port/finance/pembayaran-tunai': typeof PortFinancePembayaranTunaiRoute
+  '/$port/finance/pembayaran-vendor': typeof PortFinancePembayaranVendorRoute
+  '/$port/finance/penagihan-loading': typeof PortFinancePenagihanLoadingRoute
+  '/$port/finance/penagihan-maskapai': typeof PortFinancePenagihanMaskapaiRoute
+  '/$port/finance/penagihan-outgoing': typeof PortFinancePenagihanOutgoingRoute
+  '/$port/finance/penagihan-smu': typeof PortFinancePenagihanSmuRoute
+  '/$port/finance/penagihan-vendor': typeof PortFinancePenagihanVendorRoute
+  '/$port/finance/penagihan-wh-incoming': typeof PortFinancePenagihanWhIncomingRoute
+  '/$port/finance/penagihan-wh-outgoing': typeof PortFinancePenagihanWhOutgoingRoute
   '/$port/master-data/akun': typeof PortMasterDataAkunRoute
   '/$port/master-data/area': typeof PortMasterDataAreaRoute
   '/$port/master-data/group-maskapai': typeof PortMasterDataGroupMaskapaiRoute
@@ -469,19 +743,47 @@ export interface FileRouteTypes {
     | '/$port'
     | '/ganti-password'
     | '/login'
+    | '/$port/accounting'
     | '/$port/cargo'
+    | '/$port/finance'
     | '/$port/master-data'
     | '/$port/preferences'
     | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
+    | '/$port/accounting/bank'
+    | '/$port/accounting/default-akun'
+    | '/$port/accounting/history-akun'
+    | '/$port/accounting/jurnal-umum'
+    | '/$port/accounting/kas'
+    | '/$port/accounting/rekonsiliasi-bank'
     | '/$port/cargo/checklist-incoming'
     | '/$port/cargo/checklist-outgoing'
     | '/$port/cargo/checklist-warehouse'
     | '/$port/cargo/list-rates'
     | '/$port/cargo/monitoring-outgoing'
     | '/$port/cargo/stok-smu'
+    | '/$port/finance/checklist-do-incoming'
+    | '/$port/finance/checklist-do-outgoing'
+    | '/$port/finance/checklist-do-ra'
+    | '/$port/finance/checklist-maskapai'
+    | '/$port/finance/deposit-konsumen'
+    | '/$port/finance/deposit-maskapai'
+    | '/$port/finance/deposit-ra'
+    | '/$port/finance/deposit-warehouse'
+    | '/$port/finance/pembayaran-konsumen'
+    | '/$port/finance/pembayaran-loading'
+    | '/$port/finance/pembayaran-maskapai'
+    | '/$port/finance/pembayaran-tunai'
+    | '/$port/finance/pembayaran-vendor'
+    | '/$port/finance/penagihan-loading'
+    | '/$port/finance/penagihan-maskapai'
+    | '/$port/finance/penagihan-outgoing'
+    | '/$port/finance/penagihan-smu'
+    | '/$port/finance/penagihan-vendor'
+    | '/$port/finance/penagihan-wh-incoming'
+    | '/$port/finance/penagihan-wh-outgoing'
     | '/$port/master-data/akun'
     | '/$port/master-data/area'
     | '/$port/master-data/group-maskapai'
@@ -518,19 +820,47 @@ export interface FileRouteTypes {
     | '/'
     | '/ganti-password'
     | '/login'
+    | '/$port/accounting'
     | '/$port/cargo'
+    | '/$port/finance'
     | '/$port/master-data'
     | '/$port/preferences'
     | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port'
+    | '/$port/accounting/bank'
+    | '/$port/accounting/default-akun'
+    | '/$port/accounting/history-akun'
+    | '/$port/accounting/jurnal-umum'
+    | '/$port/accounting/kas'
+    | '/$port/accounting/rekonsiliasi-bank'
     | '/$port/cargo/checklist-incoming'
     | '/$port/cargo/checklist-outgoing'
     | '/$port/cargo/checklist-warehouse'
     | '/$port/cargo/list-rates'
     | '/$port/cargo/monitoring-outgoing'
     | '/$port/cargo/stok-smu'
+    | '/$port/finance/checklist-do-incoming'
+    | '/$port/finance/checklist-do-outgoing'
+    | '/$port/finance/checklist-do-ra'
+    | '/$port/finance/checklist-maskapai'
+    | '/$port/finance/deposit-konsumen'
+    | '/$port/finance/deposit-maskapai'
+    | '/$port/finance/deposit-ra'
+    | '/$port/finance/deposit-warehouse'
+    | '/$port/finance/pembayaran-konsumen'
+    | '/$port/finance/pembayaran-loading'
+    | '/$port/finance/pembayaran-maskapai'
+    | '/$port/finance/pembayaran-tunai'
+    | '/$port/finance/pembayaran-vendor'
+    | '/$port/finance/penagihan-loading'
+    | '/$port/finance/penagihan-maskapai'
+    | '/$port/finance/penagihan-outgoing'
+    | '/$port/finance/penagihan-smu'
+    | '/$port/finance/penagihan-vendor'
+    | '/$port/finance/penagihan-wh-incoming'
+    | '/$port/finance/penagihan-wh-outgoing'
     | '/$port/master-data/akun'
     | '/$port/master-data/area'
     | '/$port/master-data/group-maskapai'
@@ -568,19 +898,47 @@ export interface FileRouteTypes {
     | '/$port'
     | '/ganti-password'
     | '/login'
+    | '/$port/accounting'
     | '/$port/cargo'
+    | '/$port/finance'
     | '/$port/master-data'
     | '/$port/preferences'
     | '/$port/rates'
     | '/$port/sistem'
     | '/$port/katalog'
     | '/$port/'
+    | '/$port/accounting/bank'
+    | '/$port/accounting/default-akun'
+    | '/$port/accounting/history-akun'
+    | '/$port/accounting/jurnal-umum'
+    | '/$port/accounting/kas'
+    | '/$port/accounting/rekonsiliasi-bank'
     | '/$port/cargo/checklist-incoming'
     | '/$port/cargo/checklist-outgoing'
     | '/$port/cargo/checklist-warehouse'
     | '/$port/cargo/list-rates'
     | '/$port/cargo/monitoring-outgoing'
     | '/$port/cargo/stok-smu'
+    | '/$port/finance/checklist-do-incoming'
+    | '/$port/finance/checklist-do-outgoing'
+    | '/$port/finance/checklist-do-ra'
+    | '/$port/finance/checklist-maskapai'
+    | '/$port/finance/deposit-konsumen'
+    | '/$port/finance/deposit-maskapai'
+    | '/$port/finance/deposit-ra'
+    | '/$port/finance/deposit-warehouse'
+    | '/$port/finance/pembayaran-konsumen'
+    | '/$port/finance/pembayaran-loading'
+    | '/$port/finance/pembayaran-maskapai'
+    | '/$port/finance/pembayaran-tunai'
+    | '/$port/finance/pembayaran-vendor'
+    | '/$port/finance/penagihan-loading'
+    | '/$port/finance/penagihan-maskapai'
+    | '/$port/finance/penagihan-outgoing'
+    | '/$port/finance/penagihan-smu'
+    | '/$port/finance/penagihan-vendor'
+    | '/$port/finance/penagihan-wh-incoming'
+    | '/$port/finance/penagihan-wh-outgoing'
     | '/$port/master-data/akun'
     | '/$port/master-data/area'
     | '/$port/master-data/group-maskapai'
@@ -658,11 +1016,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortIndexRouteImport
       parentRoute: typeof PortRouteRoute
     }
+    '/$port/accounting': {
+      id: '/$port/accounting'
+      path: '/accounting'
+      fullPath: '/$port/accounting'
+      preLoaderRoute: typeof PortAccountingRouteRouteImport
+      parentRoute: typeof PortRouteRoute
+    }
     '/$port/cargo': {
       id: '/$port/cargo'
       path: '/cargo'
       fullPath: '/$port/cargo'
       preLoaderRoute: typeof PortCargoRouteRouteImport
+      parentRoute: typeof PortRouteRoute
+    }
+    '/$port/finance': {
+      id: '/$port/finance'
+      path: '/finance'
+      fullPath: '/$port/finance'
+      preLoaderRoute: typeof PortFinanceRouteRouteImport
       parentRoute: typeof PortRouteRoute
     }
     '/$port/katalog': {
@@ -699,6 +1071,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/$port/sistem'
       preLoaderRoute: typeof PortSistemRouteRouteImport
       parentRoute: typeof PortRouteRoute
+    }
+    '/$port/accounting/bank': {
+      id: '/$port/accounting/bank'
+      path: '/bank'
+      fullPath: '/$port/accounting/bank'
+      preLoaderRoute: typeof PortAccountingBankRouteImport
+      parentRoute: typeof PortAccountingRouteRoute
+    }
+    '/$port/accounting/default-akun': {
+      id: '/$port/accounting/default-akun'
+      path: '/default-akun'
+      fullPath: '/$port/accounting/default-akun'
+      preLoaderRoute: typeof PortAccountingDefaultAkunRouteImport
+      parentRoute: typeof PortAccountingRouteRoute
+    }
+    '/$port/accounting/history-akun': {
+      id: '/$port/accounting/history-akun'
+      path: '/history-akun'
+      fullPath: '/$port/accounting/history-akun'
+      preLoaderRoute: typeof PortAccountingHistoryAkunRouteImport
+      parentRoute: typeof PortAccountingRouteRoute
+    }
+    '/$port/accounting/jurnal-umum': {
+      id: '/$port/accounting/jurnal-umum'
+      path: '/jurnal-umum'
+      fullPath: '/$port/accounting/jurnal-umum'
+      preLoaderRoute: typeof PortAccountingJurnalUmumRouteImport
+      parentRoute: typeof PortAccountingRouteRoute
+    }
+    '/$port/accounting/kas': {
+      id: '/$port/accounting/kas'
+      path: '/kas'
+      fullPath: '/$port/accounting/kas'
+      preLoaderRoute: typeof PortAccountingKasRouteImport
+      parentRoute: typeof PortAccountingRouteRoute
+    }
+    '/$port/accounting/rekonsiliasi-bank': {
+      id: '/$port/accounting/rekonsiliasi-bank'
+      path: '/rekonsiliasi-bank'
+      fullPath: '/$port/accounting/rekonsiliasi-bank'
+      preLoaderRoute: typeof PortAccountingRekonsiliasiBankRouteImport
+      parentRoute: typeof PortAccountingRouteRoute
     }
     '/$port/cargo/checklist-incoming': {
       id: '/$port/cargo/checklist-incoming'
@@ -741,6 +1155,146 @@ declare module '@tanstack/react-router' {
       fullPath: '/$port/cargo/stok-smu'
       preLoaderRoute: typeof PortCargoStokSmuRouteImport
       parentRoute: typeof PortCargoRouteRoute
+    }
+    '/$port/finance/checklist-do-incoming': {
+      id: '/$port/finance/checklist-do-incoming'
+      path: '/checklist-do-incoming'
+      fullPath: '/$port/finance/checklist-do-incoming'
+      preLoaderRoute: typeof PortFinanceChecklistDoIncomingRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/checklist-do-outgoing': {
+      id: '/$port/finance/checklist-do-outgoing'
+      path: '/checklist-do-outgoing'
+      fullPath: '/$port/finance/checklist-do-outgoing'
+      preLoaderRoute: typeof PortFinanceChecklistDoOutgoingRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/checklist-do-ra': {
+      id: '/$port/finance/checklist-do-ra'
+      path: '/checklist-do-ra'
+      fullPath: '/$port/finance/checklist-do-ra'
+      preLoaderRoute: typeof PortFinanceChecklistDoRaRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/checklist-maskapai': {
+      id: '/$port/finance/checklist-maskapai'
+      path: '/checklist-maskapai'
+      fullPath: '/$port/finance/checklist-maskapai'
+      preLoaderRoute: typeof PortFinanceChecklistMaskapaiRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/deposit-konsumen': {
+      id: '/$port/finance/deposit-konsumen'
+      path: '/deposit-konsumen'
+      fullPath: '/$port/finance/deposit-konsumen'
+      preLoaderRoute: typeof PortFinanceDepositKonsumenRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/deposit-maskapai': {
+      id: '/$port/finance/deposit-maskapai'
+      path: '/deposit-maskapai'
+      fullPath: '/$port/finance/deposit-maskapai'
+      preLoaderRoute: typeof PortFinanceDepositMaskapaiRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/deposit-ra': {
+      id: '/$port/finance/deposit-ra'
+      path: '/deposit-ra'
+      fullPath: '/$port/finance/deposit-ra'
+      preLoaderRoute: typeof PortFinanceDepositRaRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/deposit-warehouse': {
+      id: '/$port/finance/deposit-warehouse'
+      path: '/deposit-warehouse'
+      fullPath: '/$port/finance/deposit-warehouse'
+      preLoaderRoute: typeof PortFinanceDepositWarehouseRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/pembayaran-konsumen': {
+      id: '/$port/finance/pembayaran-konsumen'
+      path: '/pembayaran-konsumen'
+      fullPath: '/$port/finance/pembayaran-konsumen'
+      preLoaderRoute: typeof PortFinancePembayaranKonsumenRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/pembayaran-loading': {
+      id: '/$port/finance/pembayaran-loading'
+      path: '/pembayaran-loading'
+      fullPath: '/$port/finance/pembayaran-loading'
+      preLoaderRoute: typeof PortFinancePembayaranLoadingRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/pembayaran-maskapai': {
+      id: '/$port/finance/pembayaran-maskapai'
+      path: '/pembayaran-maskapai'
+      fullPath: '/$port/finance/pembayaran-maskapai'
+      preLoaderRoute: typeof PortFinancePembayaranMaskapaiRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/pembayaran-tunai': {
+      id: '/$port/finance/pembayaran-tunai'
+      path: '/pembayaran-tunai'
+      fullPath: '/$port/finance/pembayaran-tunai'
+      preLoaderRoute: typeof PortFinancePembayaranTunaiRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/pembayaran-vendor': {
+      id: '/$port/finance/pembayaran-vendor'
+      path: '/pembayaran-vendor'
+      fullPath: '/$port/finance/pembayaran-vendor'
+      preLoaderRoute: typeof PortFinancePembayaranVendorRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/penagihan-loading': {
+      id: '/$port/finance/penagihan-loading'
+      path: '/penagihan-loading'
+      fullPath: '/$port/finance/penagihan-loading'
+      preLoaderRoute: typeof PortFinancePenagihanLoadingRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/penagihan-maskapai': {
+      id: '/$port/finance/penagihan-maskapai'
+      path: '/penagihan-maskapai'
+      fullPath: '/$port/finance/penagihan-maskapai'
+      preLoaderRoute: typeof PortFinancePenagihanMaskapaiRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/penagihan-outgoing': {
+      id: '/$port/finance/penagihan-outgoing'
+      path: '/penagihan-outgoing'
+      fullPath: '/$port/finance/penagihan-outgoing'
+      preLoaderRoute: typeof PortFinancePenagihanOutgoingRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/penagihan-smu': {
+      id: '/$port/finance/penagihan-smu'
+      path: '/penagihan-smu'
+      fullPath: '/$port/finance/penagihan-smu'
+      preLoaderRoute: typeof PortFinancePenagihanSmuRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/penagihan-vendor': {
+      id: '/$port/finance/penagihan-vendor'
+      path: '/penagihan-vendor'
+      fullPath: '/$port/finance/penagihan-vendor'
+      preLoaderRoute: typeof PortFinancePenagihanVendorRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/penagihan-wh-incoming': {
+      id: '/$port/finance/penagihan-wh-incoming'
+      path: '/penagihan-wh-incoming'
+      fullPath: '/$port/finance/penagihan-wh-incoming'
+      preLoaderRoute: typeof PortFinancePenagihanWhIncomingRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
+    }
+    '/$port/finance/penagihan-wh-outgoing': {
+      id: '/$port/finance/penagihan-wh-outgoing'
+      path: '/penagihan-wh-outgoing'
+      fullPath: '/$port/finance/penagihan-wh-outgoing'
+      preLoaderRoute: typeof PortFinancePenagihanWhOutgoingRouteImport
+      parentRoute: typeof PortFinanceRouteRoute
     }
     '/$port/master-data/akun': {
       id: '/$port/master-data/akun'
@@ -962,6 +1516,27 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface PortAccountingRouteRouteChildren {
+  PortAccountingBankRoute: typeof PortAccountingBankRoute
+  PortAccountingDefaultAkunRoute: typeof PortAccountingDefaultAkunRoute
+  PortAccountingHistoryAkunRoute: typeof PortAccountingHistoryAkunRoute
+  PortAccountingJurnalUmumRoute: typeof PortAccountingJurnalUmumRoute
+  PortAccountingKasRoute: typeof PortAccountingKasRoute
+  PortAccountingRekonsiliasiBankRoute: typeof PortAccountingRekonsiliasiBankRoute
+}
+
+const PortAccountingRouteRouteChildren: PortAccountingRouteRouteChildren = {
+  PortAccountingBankRoute: PortAccountingBankRoute,
+  PortAccountingDefaultAkunRoute: PortAccountingDefaultAkunRoute,
+  PortAccountingHistoryAkunRoute: PortAccountingHistoryAkunRoute,
+  PortAccountingJurnalUmumRoute: PortAccountingJurnalUmumRoute,
+  PortAccountingKasRoute: PortAccountingKasRoute,
+  PortAccountingRekonsiliasiBankRoute: PortAccountingRekonsiliasiBankRoute,
+}
+
+const PortAccountingRouteRouteWithChildren =
+  PortAccountingRouteRoute._addFileChildren(PortAccountingRouteRouteChildren)
+
 interface PortCargoRouteRouteChildren {
   PortCargoChecklistIncomingRoute: typeof PortCargoChecklistIncomingRoute
   PortCargoChecklistOutgoingRoute: typeof PortCargoChecklistOutgoingRoute
@@ -991,6 +1566,55 @@ const PortCargoRouteRouteChildren: PortCargoRouteRouteChildren = {
 const PortCargoRouteRouteWithChildren = PortCargoRouteRoute._addFileChildren(
   PortCargoRouteRouteChildren,
 )
+
+interface PortFinanceRouteRouteChildren {
+  PortFinanceChecklistDoIncomingRoute: typeof PortFinanceChecklistDoIncomingRoute
+  PortFinanceChecklistDoOutgoingRoute: typeof PortFinanceChecklistDoOutgoingRoute
+  PortFinanceChecklistDoRaRoute: typeof PortFinanceChecklistDoRaRoute
+  PortFinanceChecklistMaskapaiRoute: typeof PortFinanceChecklistMaskapaiRoute
+  PortFinanceDepositKonsumenRoute: typeof PortFinanceDepositKonsumenRoute
+  PortFinanceDepositMaskapaiRoute: typeof PortFinanceDepositMaskapaiRoute
+  PortFinanceDepositRaRoute: typeof PortFinanceDepositRaRoute
+  PortFinanceDepositWarehouseRoute: typeof PortFinanceDepositWarehouseRoute
+  PortFinancePembayaranKonsumenRoute: typeof PortFinancePembayaranKonsumenRoute
+  PortFinancePembayaranLoadingRoute: typeof PortFinancePembayaranLoadingRoute
+  PortFinancePembayaranMaskapaiRoute: typeof PortFinancePembayaranMaskapaiRoute
+  PortFinancePembayaranTunaiRoute: typeof PortFinancePembayaranTunaiRoute
+  PortFinancePembayaranVendorRoute: typeof PortFinancePembayaranVendorRoute
+  PortFinancePenagihanLoadingRoute: typeof PortFinancePenagihanLoadingRoute
+  PortFinancePenagihanMaskapaiRoute: typeof PortFinancePenagihanMaskapaiRoute
+  PortFinancePenagihanOutgoingRoute: typeof PortFinancePenagihanOutgoingRoute
+  PortFinancePenagihanSmuRoute: typeof PortFinancePenagihanSmuRoute
+  PortFinancePenagihanVendorRoute: typeof PortFinancePenagihanVendorRoute
+  PortFinancePenagihanWhIncomingRoute: typeof PortFinancePenagihanWhIncomingRoute
+  PortFinancePenagihanWhOutgoingRoute: typeof PortFinancePenagihanWhOutgoingRoute
+}
+
+const PortFinanceRouteRouteChildren: PortFinanceRouteRouteChildren = {
+  PortFinanceChecklistDoIncomingRoute: PortFinanceChecklistDoIncomingRoute,
+  PortFinanceChecklistDoOutgoingRoute: PortFinanceChecklistDoOutgoingRoute,
+  PortFinanceChecklistDoRaRoute: PortFinanceChecklistDoRaRoute,
+  PortFinanceChecklistMaskapaiRoute: PortFinanceChecklistMaskapaiRoute,
+  PortFinanceDepositKonsumenRoute: PortFinanceDepositKonsumenRoute,
+  PortFinanceDepositMaskapaiRoute: PortFinanceDepositMaskapaiRoute,
+  PortFinanceDepositRaRoute: PortFinanceDepositRaRoute,
+  PortFinanceDepositWarehouseRoute: PortFinanceDepositWarehouseRoute,
+  PortFinancePembayaranKonsumenRoute: PortFinancePembayaranKonsumenRoute,
+  PortFinancePembayaranLoadingRoute: PortFinancePembayaranLoadingRoute,
+  PortFinancePembayaranMaskapaiRoute: PortFinancePembayaranMaskapaiRoute,
+  PortFinancePembayaranTunaiRoute: PortFinancePembayaranTunaiRoute,
+  PortFinancePembayaranVendorRoute: PortFinancePembayaranVendorRoute,
+  PortFinancePenagihanLoadingRoute: PortFinancePenagihanLoadingRoute,
+  PortFinancePenagihanMaskapaiRoute: PortFinancePenagihanMaskapaiRoute,
+  PortFinancePenagihanOutgoingRoute: PortFinancePenagihanOutgoingRoute,
+  PortFinancePenagihanSmuRoute: PortFinancePenagihanSmuRoute,
+  PortFinancePenagihanVendorRoute: PortFinancePenagihanVendorRoute,
+  PortFinancePenagihanWhIncomingRoute: PortFinancePenagihanWhIncomingRoute,
+  PortFinancePenagihanWhOutgoingRoute: PortFinancePenagihanWhOutgoingRoute,
+}
+
+const PortFinanceRouteRouteWithChildren =
+  PortFinanceRouteRoute._addFileChildren(PortFinanceRouteRouteChildren)
 
 interface PortMasterDataRouteRouteChildren {
   PortMasterDataAkunRoute: typeof PortMasterDataAkunRoute
@@ -1085,7 +1709,9 @@ const PortSistemRouteRouteWithChildren = PortSistemRouteRoute._addFileChildren(
 )
 
 interface PortRouteRouteChildren {
+  PortAccountingRouteRoute: typeof PortAccountingRouteRouteWithChildren
   PortCargoRouteRoute: typeof PortCargoRouteRouteWithChildren
+  PortFinanceRouteRoute: typeof PortFinanceRouteRouteWithChildren
   PortMasterDataRouteRoute: typeof PortMasterDataRouteRouteWithChildren
   PortPreferencesRouteRoute: typeof PortPreferencesRouteRouteWithChildren
   PortRatesRouteRoute: typeof PortRatesRouteRouteWithChildren
@@ -1095,7 +1721,9 @@ interface PortRouteRouteChildren {
 }
 
 const PortRouteRouteChildren: PortRouteRouteChildren = {
+  PortAccountingRouteRoute: PortAccountingRouteRouteWithChildren,
   PortCargoRouteRoute: PortCargoRouteRouteWithChildren,
+  PortFinanceRouteRoute: PortFinanceRouteRouteWithChildren,
   PortMasterDataRouteRoute: PortMasterDataRouteRouteWithChildren,
   PortPreferencesRouteRoute: PortPreferencesRouteRouteWithChildren,
   PortRatesRouteRoute: PortRatesRouteRouteWithChildren,

@@ -78,6 +78,13 @@ function HalamanLogin() {
     <main className="flex min-h-svh items-center justify-center bg-muted p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
+          <span className="mb-2 w-fit rounded-md bg-white px-2 py-1 ring-1 ring-foreground/10">
+            <img
+              src="/logo-dmk.png"
+              alt="DMK Cargo & Freight Forwarding"
+              className="h-10 w-auto"
+            />
+          </span>
           <CardTitle className="text-lg">Masuk ke DMK</CardTitle>
           <CardDescription>Gunakan akun yang diberikan admin.</CardDescription>
         </CardHeader>
