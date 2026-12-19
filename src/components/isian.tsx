@@ -20,10 +20,22 @@ export function Isian({
     <Field data-invalid={Boolean(galat)}>
       <FieldLabel htmlFor={id}>
         {label}
-        {wajib && " *"}
+        {wajib && (
+          <span className="text-destructive" aria-label="wajib diisi">
+            {" *"}
+          </span>
+        )}
       </FieldLabel>
       {children}
       <FieldError errors={[galat]} />
     </Field>
+  )
+}
+
+export function KeteranganWajib() {
+  return (
+    <p className="text-xs text-muted-foreground">
+      <span className="text-destructive">*</span> wajib diisi
+    </p>
   )
 }

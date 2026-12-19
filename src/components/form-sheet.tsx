@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { KeteranganWajib } from "@/components/isian"
 import { Konfirmasi } from "@/components/konfirmasi"
 import { Button } from "@/components/ui/button"
 import {
@@ -58,6 +59,7 @@ export function FormSheet({
           <SheetHeader>
             <SheetTitle>{judul}</SheetTitle>
             {deskripsi && <SheetDescription>{deskripsi}</SheetDescription>}
+            {bisaSimpan && <KeteranganWajib />}
           </SheetHeader>
           <form
             onSubmit={onSubmit}

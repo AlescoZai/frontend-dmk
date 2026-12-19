@@ -470,6 +470,7 @@ function FormTt({ rekam }: { rekam: TT | null }) {
             label: "Email",
             maks: 100,
             tipe: "email",
+            wajib: true,
           })}
           <Field>
             <FieldLabel>Jenis Cargo</FieldLabel>
@@ -504,7 +505,7 @@ function FormTt({ rekam }: { rekam: TT | null }) {
             </p>
           </Field>
           {bidang(
-            { jenis: "teks-panjang", nama: "penerima_alamat", label: "Alamat" },
+            { jenis: "teks-panjang", nama: "penerima_alamat", label: "Alamat", wajib: true },
             "md:col-span-3"
           )}
         </div>

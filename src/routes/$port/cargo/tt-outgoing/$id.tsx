@@ -394,7 +394,7 @@ function FormTt({ rekam }: { rekam: TT | null }) {
       fk(`area_${ujung}_id`, "Area", "area", {
         filterDari: { kota_id: `kota_${ujung}_id` },
       } as Partial<IsianMaster>),
-      { jenis: "teks", nama: `${sisi}_nama`, label: "Nama", maks: 150 },
+      { jenis: "teks", nama: `${sisi}_nama`, label: "Nama", maks: 150, wajib: true },
       {
         jenis: "teks",
         nama: `${sisi}_telp`,
@@ -408,7 +408,7 @@ function FormTt({ rekam }: { rekam: TT | null }) {
         label: "No. HP",
         maks: 30,
         tipe: "tel",
-        wajib: sisi === "pengirim",
+        wajib: true,
       },
       {
         jenis: "teks",
@@ -416,6 +416,7 @@ function FormTt({ rekam }: { rekam: TT | null }) {
         label: "Email",
         maks: 100,
         tipe: "email",
+        wajib: true,
       },
     ] as IsianMaster[]
   }
@@ -619,6 +620,7 @@ function FormTt({ rekam }: { rekam: TT | null }) {
                 jenis: "teks-panjang",
                 nama: "pengirim_alamat",
                 label: "Alamat",
+                wajib: true,
               },
               "md:col-span-2"
             )}
@@ -642,6 +644,7 @@ function FormTt({ rekam }: { rekam: TT | null }) {
                 jenis: "teks-panjang",
                 nama: "penerima_alamat",
                 label: "Alamat",
+                wajib: true,
               },
               "md:col-span-2"
             )}

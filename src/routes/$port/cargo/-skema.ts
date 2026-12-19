@@ -1,6 +1,12 @@
 import { z } from "zod"
 
-import { ANGKA, PERSEN } from "@/lib/form"
+import {
+  ANGKA,
+  PERSEN,
+  PESAN_TELEPON,
+  emailValid,
+  teleponValid,
+} from "@/lib/form"
 import { tanggalOpsional, teksOpsional } from "@/lib/format"
 
 const wajib = (label: string, maks: number) =>
@@ -14,10 +20,20 @@ const ADA = z
   .nullable()
   .refine((v) => v !== null, "Wajib diisi")
   .transform((v) => v ?? "0")
-const email = teksOpsional(100).refine(
-  (v) => !v || z.email().safeParse(v).success,
-  "Format email tidak valid"
-)
+// Data sensitif pengirim/penerima wajib diisi (permintaan bos).
+const emailWajib = z
+  .string()
+  .trim()
+  .min(1, "Email wajib diisi")
+  .max(100, "Maksimal 100 karakter")
+  .refine(emailValid, "Format email tidak valid")
+const teleponWajib = (label: string, maks: number) =>
+  wajib(label, maks).refine(teleponValid, PESAN_TELEPON)
+const teleponOpsional = (maks: number) =>
+  teksOpsional(maks).refine(
+    (v) => !v || teleponValid(v),
+    PESAN_TELEPON
+  )
 
 export const SKEMA_TTO = z
   .object({
@@ -37,16 +53,16 @@ export const SKEMA_TTO = z
     kota_tujuan_id: z.number({ error: "Kota Tujuan wajib dipilih" }),
     area_tujuan_id: z.number().nullable(),
     is_transit: z.boolean(),
-    pengirim_nama: teksOpsional(150),
-    pengirim_alamat: teksOpsional(65535),
-    pengirim_telp: teksOpsional(50),
-    pengirim_hp: wajib("No. HP", 30),
-    pengirim_email: email,
-    penerima_nama: teksOpsional(150),
-    penerima_alamat: teksOpsional(65535),
-    penerima_telp: teksOpsional(50),
-    penerima_hp: teksOpsional(30),
-    penerima_email: email,
+    pengirim_nama: wajib("Nama Pengirim", 150),
+    pengirim_alamat: wajib("Alamat Pengirim", 65535),
+    pengirim_telp: teleponOpsional(50),
+    pengirim_hp: teleponWajib("No. HP", 30),
+    pengirim_email: emailWajib,
+    penerima_nama: wajib("Nama Penerima", 150),
+    penerima_alamat: wajib("Alamat Penerima", 65535),
+    penerima_telp: teleponOpsional(50),
+    penerima_hp: teleponWajib("No. HP", 30),
+    penerima_email: emailWajib,
     catatan: teksOpsional(65535),
     barang: z
       .array(
@@ -92,13 +108,10 @@ export const SKEMA_TTI = z.object({
   updated_at: z.string().nullable(),
   tgl_incoming: tanggalOpsional,
   penerima_nama: wajib("Penerima", 150),
-  penerima_alamat: teksOpsional(65535),
-  penerima_telp: teksOpsional(50),
-  penerima_hp: wajib("No. HP", 30),
-  penerima_email: teksOpsional(100).refine(
-    (v) => !v || z.email().safeParse(v).success,
-    "Format email tidak valid"
-  ),
+  penerima_alamat: wajib("Alamat Penerima", 65535),
+  penerima_telp: teleponOpsional(50),
+  penerima_hp: teleponWajib("No. HP", 30),
+  penerima_email: emailWajib,
   catatan: teksOpsional(65535),
   is_pph_dipotong: z.boolean(),
   smu: z

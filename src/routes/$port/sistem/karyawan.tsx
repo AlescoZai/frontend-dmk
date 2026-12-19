@@ -46,7 +46,7 @@ import { toast } from "@/components/ui/toast"
 import { api, apiDaftar, ApiError } from "@/lib/api"
 import type { components } from "@/lib/api-schema"
 import { formatTanggal, tanggalOpsional, teksOpsional } from "@/lib/format"
-import { KONFLIK, terapkanError } from "@/lib/form"
+import { KONFLIK, terapkanError, PESAN_TELEPON, emailValid, teleponValid } from "@/lib/form"
 import { useIzin } from "@/lib/izin"
 
 type Karyawan = components["schemas"]["employee"]
@@ -246,11 +246,18 @@ const skema = z
     port_id: z.number({ error: "Port wajib dipilih" }),
     jabatan: teksOpsional(100),
     supervisor_id: z.number().nullable(),
-    no_hp: teksOpsional(30),
-    email: teksOpsional(100).refine(
-      (s) => s === null || z.email().safeParse(s).success,
-      "Format email tidak valid"
-    ),
+    no_hp: z
+      .string()
+      .trim()
+      .min(1, "No. HP wajib diisi")
+      .max(30, "Maksimal 30 karakter")
+      .refine(teleponValid, PESAN_TELEPON),
+    email: z
+      .string()
+      .trim()
+      .min(1, "Email wajib diisi")
+      .max(100, "Maksimal 100 karakter")
+      .refine(emailValid, "Format email tidak valid"),
     tgl_masuk: tanggalOpsional,
     tgl_keluar: tanggalOpsional,
     is_aktif: z.boolean(),
@@ -431,7 +438,7 @@ function FormKaryawan({
               )}
             />
           </Isian>
-          <Isian id="no_hp" label="No. HP" galat={errors.no_hp}>
+          <Isian id="no_hp" label="No. HP" wajib galat={errors.no_hp}>
             <Input
               id="no_hp"
               type="tel"
@@ -439,7 +446,7 @@ function FormKaryawan({
               {...form.register("no_hp")}
             />
           </Isian>
-          <Isian id="email" label="Email" galat={errors.email}>
+          <Isian id="email" label="Email" wajib galat={errors.email}>
             <Input
               id="email"
               type="email"

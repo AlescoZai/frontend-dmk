@@ -56,7 +56,12 @@ import {
   teksOpsional,
   uraiTanggal,
 } from "@/lib/format"
-import { KONFLIK, terapkanError } from "@/lib/form"
+import {
+  KONFLIK,
+  PESAN_TELEPON,
+  teleponValid,
+  terapkanError,
+} from "@/lib/form"
 import { useIzin } from "@/lib/izin"
 
 export type Rekam = { id?: number; updated_at?: string | null } & Record<
@@ -156,6 +161,9 @@ export function skemaDari(isian: IsianMaster[]) {
           (v) => !v || z.email().safeParse(v).success,
           "Format email tidak valid"
         )
+      }
+      if (i.jenis === "teks" && i.tipe === "tel") {
+        s = s.refine((v) => !v || teleponValid(v as string), PESAN_TELEPON)
       }
       bentuk[i.nama] = s
     } else if (i.jenis === "fk") {
@@ -647,12 +655,34 @@ export function Bidang({
 
 export const strip = (v: unknown) => (v == null || v === "" ? "—" : String(v))
 
+// Data sensitif wajib diisi (permintaan bos): telepon, nama kontak,
+// email, dan No. HP 1. Fax dan No. HP 2 tetap opsional.
 export const ISIAN_KONTAK: IsianMaster[] = [
-  { jenis: "teks", nama: "telp", label: "Telp", maks: 50, tipe: "tel" },
+  { jenis: "teks", nama: "telp", label: "Telp", maks: 50, tipe: "tel", wajib: true },
   { jenis: "teks", nama: "fax", label: "Fax", maks: 50, tipe: "tel" },
-  { jenis: "teks", nama: "kontak_person", label: "Kontak Person", maks: 100 },
-  { jenis: "teks", nama: "email", label: "E-mail", maks: 100, tipe: "email" },
-  { jenis: "teks", nama: "no_hp1", label: "No. HP 1", maks: 30, tipe: "tel" },
+  {
+    jenis: "teks",
+    nama: "kontak_person",
+    label: "Kontak Person",
+    maks: 100,
+    wajib: true,
+  },
+  {
+    jenis: "teks",
+    nama: "email",
+    label: "E-mail",
+    maks: 100,
+    tipe: "email",
+    wajib: true,
+  },
+  {
+    jenis: "teks",
+    nama: "no_hp1",
+    label: "No. HP 1",
+    maks: 30,
+    tipe: "tel",
+    wajib: true,
+  },
   { jenis: "teks", nama: "no_hp2", label: "No. HP 2", maks: 30, tipe: "tel" },
 ]
 
